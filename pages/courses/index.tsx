@@ -4,7 +4,7 @@ import Main from '../../layouts/main';
 export default function Courses() {
   return (
     <Main>
-      <Typography>body</Typography>
+      <Typography>body1</Typography>
     </Main>
   );
 }
