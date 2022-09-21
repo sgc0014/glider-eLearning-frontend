@@ -24,11 +24,18 @@ declare module '@mui/material/Button' {
 }
 const palette: PaletteOptions = {
   primary: {
-    main: primary
+    main: primary,
+    light: 'rgba(0, 100, 83, 0.4)'
   },
 
   custom: {
     main: '#33373D'
+  },
+  grey: {
+    '100': '#333333',
+    '200': '#4F4F4F',
+    '300': '#828282',
+    '400': '#BDBDBD'
   }
 };
 

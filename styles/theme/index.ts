@@ -5,7 +5,16 @@ import { createTheme } from '@mui/material';
 // Create a theme instance.
 const theme = createTheme({
   palette,
-  typography
+  typography,
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        contained: {
+          textTransform: 'capitalize'
+        }
+      }
+    }
+  }
 });
 
 export default theme;

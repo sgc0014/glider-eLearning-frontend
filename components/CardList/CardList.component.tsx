@@ -1,0 +1,199 @@
+import {
+  Button,
+  Divider,
+  Grid,
+  List,
+  ListItemText,
+  styled,
+  Typography,
+  TypographyProps
+} from '@mui/material';
+import { Box } from '@mui/system';
+import Image from 'next/image';
+import React from 'react';
+import Popover from '@mui/material/Popover';
+interface IProps {
+  card?: any;
+  list?: any[];
+}
+
+const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '13px',
+  lineHeight: '15.73px',
+  fontWeight: '600'
+}));
+const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '13px',
+  lineHeight: '15.73px',
+  fontWeight: '400'
+}));
+const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '16px',
+  lineHeight: '19.36px',
+  fontWeight: '600'
+}));
+function CardList({ card, list }: IProps) {
+  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(
+    null
+  );
+
+  const handleClick = (event: any) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  return (
+    <Grid container spacing={2}>
+      <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} />
+      {list &&
+        list.map((item, index) => (
+          <Grid key={index} item>
+            <Box width={'310px'} onClick={(e) => handleClick(e)}>
+              <Image
+                src={'/images/test.png'}
+                width={'310px'}
+                alt={'main'}
+                height={'181px'}
+                objectFit={'cover'}
+                style={{ borderRadius: '12px 12px 0px 0px' }}
+              />
+              <Box
+                sx={{
+                  borderRadius: '0 0 6px 6px',
+                  border: '1px solid #BADBFF',
+                  marginTop: '-5px'
+                }}
+                p={'16px'}
+              >
+                <Box
+                  display={'flex'}
+                  mb={'17px'}
+                  justifyContent={'space-between'}
+                >
+                  <StyledTypo color={'primary'}>{item?.session}</StyledTypo>
+                  <StyledTypo1 color={'primary'}>
+                    {item?.lectureCount} Lectures
+                  </StyledTypo1>
+                </Box>
+                <StyledTypo2 color={'grey.100'}>{item?.name} |</StyledTypo2>
+
+                <Box mt={'34px'} display={'flex'} gap={'5px'}>
+                  <StyledTypo1 color={'grey.300'}>{item?.author} |</StyledTypo1>
+                  <StyledTypo1 color={'primary'}>{item?.runtime} </StyledTypo1>
+                </Box>
+              </Box>
+            </Box>
+          </Grid>
+        ))}
+
+      <Grid item></Grid>
+    </Grid>
+  );
+}
+const PopCard = ({ list, anchorEl, handleClose }: any) => {
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+  return (
+    list.length && (
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left'
+        }}
+      >
+        <Box
+          sx={{
+            boxShadow: ' 0px 54px 82px 8px rgba(0, 0, 0, 0.1)',
+            borderRadius: '12px'
+          }}
+          width={'380px'}
+          height={'100%'}
+          display={'flex'}
+          flexDirection={'column'}
+        >
+          <Box
+            padding={'13px 19px'}
+            display={'flex'}
+            justifyContent={'space-between'}
+          >
+            <StyledTypo1 color={'primary'}>{list[0].session}</StyledTypo1>
+            <StyledTypo1 color={'primary'}>
+              Lectures {list[0].lectureCount}
+            </StyledTypo1>
+          </Box>
+          <Box
+            sx={{
+              background:
+                ' linear-gradient(0deg, rgba(28, 137, 255, 0.3), rgba(28, 137, 255, 0.3)),url(/images/test.png)',
+              backgroundSize: 'cover'
+            }}
+            width={'380px'}
+            height={'106px'}
+          ></Box>
+          <Box
+            p={'16px'}
+            display={'flex'}
+            flexDirection={'column'}
+            gap={'13px'}
+          >
+            <StyledTypo2 color={'primary'}>{list[0].name}</StyledTypo2>
+            <StyledTypo1 color={'grey.300'}>
+              Time: {list[0].runtime}
+            </StyledTypo1>
+          </Box>
+          <Divider />
+          <Box p={'21px'}>
+            <Box>
+              <StyledTypo color={'grey.100'}>For whom</StyledTypo>
+              <List>
+                {list[0].for.map((item: any) => (
+                  <ListItemText key={item}>
+                    <StyledTypo1 color={'grey.300'}>-{item}</StyledTypo1>
+                  </ListItemText>
+                ))}
+              </List>
+            </Box>
+            <Box pt={'30px'}>
+              <StyledTypo color={'grey.100'}>What will you learn</StyledTypo>
+              <List>
+                {list[0].objective.map((item: any) => (
+                  <ListItemText key={item}>
+                    <StyledTypo1 color={'grey.300'}>-{item}</StyledTypo1>
+                  </ListItemText>
+                ))}
+              </List>
+            </Box>
+            <Box pt={'30px'} display={'flex'} gap={'6px'}>
+              <StyledTypo1
+                sx={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                color={'primary'}
+              >
+                See More Details
+              </StyledTypo1>
+              <Box>
+                <Image
+                  src={'/images/topbar/circleArrow.svg'}
+                  width={'16px'}
+                  height={'16px'}
+                  style={{ transform: 'rotateX(190px)' }}
+                />
+              </Box>
+            </Box>
+            <Box pt={'31px'}>
+              <Button fullWidth variant={'contained'} color={'primary'}>
+                Enroll Now
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+      </Popover>
+    )
+  );
+};
+export default CardList;

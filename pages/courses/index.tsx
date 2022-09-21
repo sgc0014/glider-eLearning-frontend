@@ -1,10 +1,10 @@
-import { Box, Typography } from '@mui/material';
+import Courses from 'views/Courses/Courses';
 import Main from '../../layouts/main';
 
-export default function Courses() {
+export default function CoursesPage() {
   return (
     <Main>
-      <Typography>body1</Typography>
+      <Courses />
     </Main>
   );
 }

@@ -19,11 +19,15 @@ import ListItemText from '@mui/material/ListItemText';
 import InboxIcon from '@mui/icons-material/MoveToInbox';
 import MailIcon from '@mui/icons-material/Mail';
 import Image from 'next/image';
-import { Button, InputAdornment, OutlinedInput } from '@mui/material';
+import {
+  Button as MuiButton,
+  InputAdornment,
+  OutlinedInput as MuiOutlinedInput
+} from '@mui/material';
 import { SearchOutlined } from '@mui/icons-material';
 import ArrowCircleRightOutlinedIcon from '@mui/icons-material/ArrowCircleRightOutlined';
 
-const drawerWidth = 240;
+const drawerWidth = 215;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -98,6 +102,27 @@ const Drawer = styled(MuiDrawer, {
     '& .MuiDrawer-paper': closedMixin(theme)
   })
 }));
+const OutlinedInput = styled(MuiOutlinedInput, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme }) => ({
+  width: '483.28px',
+  padding: '0 38.8px',
+  height: '50px'
+  // border: `1px solid ${theme.palette.grey[400]}`
+}));
+const Button = styled(MuiButton, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme }) => ({
+  fontSize: '12px',
+  lineHeight: '15px'
+}));
+const StyledListItemButton = styled(ListItemButton, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme }) => ({
+  ':hover': {
+    background: theme.palette.primary.light
+  }
+}));
 
 export default function MiniDrawer() {
   const theme = useTheme();
@@ -112,8 +137,14 @@ export default function MiniDrawer() {
   };
   const tabsList = [
     {
+      name: 'Dashboard',
+      path: '/dashboard',
+      icon: '/images/topbar/dashboard.svg'
+    },
+    {
       name: 'Courses',
-      path: '/courses'
+      path: '/courses',
+      icon: '/images/topbar/course.svg'
     }
   ];
   return (
@@ -129,7 +160,6 @@ export default function MiniDrawer() {
           >
             <Box
               display={'flex'}
-              justifyContent={'center'}
               alignItems={'center'}
               width={'100%'}
               gap={'64px'}
@@ -141,12 +171,25 @@ export default function MiniDrawer() {
                 onChange={() => {}}
                 endAdornment={
                   <InputAdornment position="end">
-                    <SearchOutlined />
+                    <Image
+                      src={'/images/topbar/search.svg'}
+                      width={'19px'}
+                      height={'19px'}
+                      alt={'image'}
+                    />
                   </InputAdornment>
                 }
                 placeholder={'search here for health Tips, Lectures & Courses'}
               />
-              <Typography>Browse</Typography>
+              <Box display={'flex'} gap={'9px'} alignItems={'center'}>
+                <Typography color={'grey.200'}>Browse</Typography>
+                <Image
+                  src={'/images/topbar/arrow.svg'}
+                  width={'9.7px'}
+                  height={'4.2px'}
+                  alt={'image'}
+                />
+              </Box>
               <Button
                 variant="contained"
                 endIcon={<ArrowCircleRightOutlinedIcon fontSize="small" />}
@@ -161,12 +204,20 @@ export default function MiniDrawer() {
                 width={'38px'}
                 height={'38px'}
               />
-              <Image
-                src={'/avatar.svg'}
-                alt={'notify'}
-                width={'56px'}
-                height={'56px'}
-              />
+              <Box display={'flex'} gap={'9px'} alignItems={'center'}>
+                <Image
+                  src={'/avatar.svg'}
+                  alt={'notify'}
+                  width={'56px'}
+                  height={'56px'}
+                />
+                <Image
+                  src={'/images/topbar/arrow.svg'}
+                  width={'9.7px'}
+                  height={'4.2px'}
+                  alt={'image'}
+                />
+              </Box>
             </Box>
           </Box>
         </Toolbar>
@@ -183,10 +234,9 @@ export default function MiniDrawer() {
         <List>
           {tabsList.map((tab, index) => (
             <ListItem key={index} disablePadding sx={{ display: 'block' }}>
-              <ListItemButton
+              <StyledListItemButton
                 sx={{
                   minHeight: 48,
-                  justifyContent: open ? 'initial' : 'center',
                   px: 2.5
                 }}
               >
@@ -197,13 +247,10 @@ export default function MiniDrawer() {
                     justifyContent: 'center'
                   }}
                 >
-                  {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+                  <Image src={tab?.icon} width={'27px'} height={'28px'} />
                 </ListItemIcon>
-                <ListItemText
-                  primary={tab?.name}
-                  sx={{ opacity: open ? 1 : 0 }}
-                />
-              </ListItemButton>
+                <ListItemText primary={tab?.name} />
+              </StyledListItemButton>
             </ListItem>
           ))}
         </List>
