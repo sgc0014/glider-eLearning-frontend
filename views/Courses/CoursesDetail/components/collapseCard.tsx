@@ -64,7 +64,7 @@ const StyledBox = styled(Box, {
 }));
 
 function CollapseCard() {
-  const [collapse, setCollapse] = React.useState(false);
+  const [collapse, setCollapse] = React.useState(true);
   return (
     <Box width={'381px'}>
       <Box

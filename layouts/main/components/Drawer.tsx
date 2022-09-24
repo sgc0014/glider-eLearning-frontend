@@ -23,6 +23,7 @@ import {
   Button as MuiButton,
   InputAdornment,
   OutlinedInput as MuiOutlinedInput,
+  Popover,
   TextField,
   TextFieldProps
 } from '@mui/material';
@@ -137,6 +138,16 @@ const StyledTypography = styled(Typography, {
     borderBottom: '3px solid #006453'
   })
 }));
+const StyledTypography1 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})<IProps>(({ theme, active }: any) => ({
+  ...(active && {
+    fontSize: '16px',
+    fontWeight: 600,
+    lineHeight: '19.36px',
+    color: theme.palette.grey[300]
+  })
+}));
 
 export default function MiniDrawer() {
   const theme = useTheme();
@@ -177,6 +188,21 @@ export default function MiniDrawer() {
       );
     }
   }, [router.pathname]);
+
+  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(
+    null
+  );
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const modalOpen = Boolean(anchorEl);
+  const id = modalOpen ? 'simple-popover' : undefined;
 
   return (
     <Box sx={{ display: 'flex' }}>
@@ -263,20 +289,65 @@ export default function MiniDrawer() {
                 width={'38px'}
                 height={'38px'}
               />
-              <Box display={'flex'} gap={'9px'} alignItems={'center'}>
-                <Image
-                  src={'/avatar.svg'}
-                  alt={'notify'}
-                  width={'56px'}
-                  height={'56px'}
-                />
-                <Image
-                  src={'/images/topbar/arrow.svg'}
-                  width={'9.7px'}
-                  height={'4.2px'}
-                  alt={'image'}
-                />
-              </Box>
+              <Button onClick={handleClick}>
+                <Box display={'flex'} gap={'9px'} alignItems={'center'}>
+                  <Image
+                    src={'/avatar.svg'}
+                    alt={'notify'}
+                    width={'56px'}
+                    height={'56px'}
+                  />
+                  <Image
+                    src={'/images/topbar/arrow.svg'}
+                    width={'9.7px'}
+                    height={'4.2px'}
+                    alt={'image'}
+                  />
+                </Box>
+              </Button>
+              <Popover
+                id={id}
+                open={modalOpen}
+                anchorEl={anchorEl}
+                onClose={handleClose}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left'
+                }}
+                sx={{
+                  borderRadius: '10px',
+                  boxShadow: 'none'
+                }}
+              >
+                <List>
+                  <ListItem disablePadding>
+                    <ListItemButton>
+                      <ListItemIcon>
+                        <Image
+                          width={'26px'}
+                          height={'26px'}
+                          src={'/images/user.svg'}
+                          alt={'icon'}
+                        />
+                      </ListItemIcon>
+                      <ListItemText primary="User Profile" />
+                    </ListItemButton>
+                  </ListItem>
+                  <ListItem disablePadding>
+                    <ListItemButton>
+                      <ListItemIcon>
+                        <Image
+                          width={'26px'}
+                          height={'26px'}
+                          src={'/images/settings.svg'}
+                          alt={'icon'}
+                        />
+                      </ListItemIcon>
+                      <ListItemText primary="Settings" />
+                    </ListItemButton>
+                  </ListItem>
+                </List>
+              </Popover>
             </Box>
           </Box>
         </Toolbar>
