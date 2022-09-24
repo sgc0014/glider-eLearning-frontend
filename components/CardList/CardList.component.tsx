@@ -12,6 +12,7 @@ import { Box } from '@mui/system';
 import Image from 'next/image';
 import React from 'react';
 import Popover from '@mui/material/Popover';
+import Link from 'next/link';
 interface IProps {
   card?: any;
   list?: any[];
@@ -186,9 +187,11 @@ const PopCard = ({ list, anchorEl, handleClose }: any) => {
               </Box>
             </Box>
             <Box pt={'31px'}>
-              <Button fullWidth variant={'contained'} color={'primary'}>
-                Enroll Now
-              </Button>
+              <Link href={'/courses/123'} passHref>
+                <Button fullWidth variant={'contained'} color={'primary'}>
+                  Enroll Now
+                </Button>
+              </Link>
             </Box>
           </Box>
         </Box>
