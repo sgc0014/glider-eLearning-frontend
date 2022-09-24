@@ -15,7 +15,8 @@ const StyledTypo3 = styled(Typography)<TypographyProps>(({ theme }) => ({
   lineHeight: '19.15px',
   fontWeight: '700',
   color: theme.palette.common.black,
-  opacity: 0.8
+  opacity: 0.8,
+  fontFamily: 'Montserrat'
 }));
 const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '12px',
@@ -41,7 +42,25 @@ const StyledTypo6 = styled(Typography)<TypographyProps>(({ theme }) => ({
 const StyledBox = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'collapse'
 })<any>(({ theme, collapse }) => ({
-  background: collapse ? theme.palette.primary.main : 'transparent'
+  background: 'transparent',
+  '&:hover': {
+    background: theme.palette.primary.main,
+    cursor: 'pointer',
+    '& > span >svg': {
+      fill: '#fff'
+    },
+    '& > span ': {
+      color: theme.palette.primary.main
+    },
+    '& >div >p': {
+      color: '#fff',
+      opacity: 1
+    },
+    '& >div>div >p': {
+      color: '#fff',
+      opacity: 0.8
+    }
+  }
 }));
 
 function CollapseCard() {

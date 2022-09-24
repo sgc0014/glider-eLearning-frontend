@@ -6,7 +6,7 @@ import MuiAppBar, { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import List from '@mui/material/List';
 import CssBaseline from '@mui/material/CssBaseline';
-import Typography from '@mui/material/Typography';
+import Typography, { TypographyProps } from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -22,10 +22,14 @@ import Image from 'next/image';
 import {
   Button as MuiButton,
   InputAdornment,
-  OutlinedInput as MuiOutlinedInput
+  OutlinedInput as MuiOutlinedInput,
+  TextField,
+  TextFieldProps
 } from '@mui/material';
 import { SearchOutlined } from '@mui/icons-material';
 import ArrowCircleRightOutlinedIcon from '@mui/icons-material/ArrowCircleRightOutlined';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 const drawerWidth = 215;
 
@@ -74,16 +78,16 @@ const AppBar = styled(MuiAppBar, {
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
-  }),
-
-  ...(open && {
-    marginLeft: drawerWidth,
-    width: `calc(100% - ${drawerWidth}px)`,
-    transition: theme.transitions.create(['width', 'margin'], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.enteringScreen
-    })
   })
+
+  // ...(open && {
+  //   marginLeft: drawerWidth,
+  //   width: `calc(100% - ${drawerWidth}px)`,
+  //   transition: theme.transitions.create(['width', 'margin'], {
+  //     easing: theme.transitions.easing.sharp,
+  //     duration: theme.transitions.duration.enteringScreen
+  //   })
+  // })
 }));
 
 const Drawer = styled(MuiDrawer, {
@@ -120,13 +124,38 @@ const StyledListItemButton = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme }) => ({
   ':hover': {
-    background: theme.palette.primary.light
+    background: 'transparent'
   }
+}));
+interface IProps extends TypographyProps {
+  active?: boolean;
+}
+const StyledTypography = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})<IProps>(({ theme, active }: any) => ({
+  ...(active && {
+    borderBottom: '3px solid #006453'
+  })
 }));
 
 export default function MiniDrawer() {
   const theme = useTheme();
+  const router = useRouter();
   const [open, setOpen] = React.useState(true);
+  const [tabsList, setTabsList] = React.useState([
+    {
+      name: 'Dashboard',
+      path: '/dashboard',
+      icon: '/images/topbar/dashboard.svg',
+      active: false
+    },
+    {
+      name: 'Courses',
+      path: '/courses',
+      icon: '/images/topbar/course.svg',
+      active: false
+    }
+  ]);
 
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -135,18 +164,20 @@ export default function MiniDrawer() {
   const handleDrawerClose = () => {
     setOpen(false);
   };
-  const tabsList = [
-    {
-      name: 'Dashboard',
-      path: '/dashboard',
-      icon: '/images/topbar/dashboard.svg'
-    },
-    {
-      name: 'Courses',
-      path: '/courses',
-      icon: '/images/topbar/course.svg'
+  React.useEffect(() => {
+    console.log(router.pathname);
+    if (router.pathname) {
+      setTabsList(
+        tabsList.map((tab) => {
+          return {
+            ...tab,
+            active: router.pathname.includes(tab.path)
+          };
+        })
+      );
     }
-  ];
+  }, [router.pathname]);
+
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
@@ -158,11 +189,18 @@ export default function MiniDrawer() {
             alignItems={'center'}
             width={'100%'}
           >
+            <Image
+              src={'/logo.png'}
+              width={'102px'}
+              height={'102px'}
+              alt={'logo'}
+            />
             <Box
               display={'flex'}
               alignItems={'center'}
               width={'100%'}
-              gap={'64px'}
+              gap={'43px'}
+              justifyContent={'center'}
             >
               <OutlinedInput
                 id="outlined-adornment-password"
@@ -181,21 +219,42 @@ export default function MiniDrawer() {
                 }
                 placeholder={'search here for health Tips, Lectures & Courses'}
               />
-              <Box display={'flex'} gap={'9px'} alignItems={'center'}>
-                <Typography color={'grey.200'}>Browse</Typography>
-                <Image
-                  src={'/images/topbar/arrow.svg'}
-                  width={'9.7px'}
-                  height={'4.2px'}
-                  alt={'image'}
-                />
-              </Box>
-              <Button
-                variant="contained"
-                endIcon={<ArrowCircleRightOutlinedIcon fontSize="small" />}
-              >
-                Upgrade
-              </Button>
+              <List style={{ display: 'flex' }}>
+                {tabsList.map((tab, index) => (
+                  <Link key={index} href={tab?.path} passHref>
+                    <ListItem disablePadding sx={{ display: 'block' }}>
+                      <StyledListItemButton
+                        sx={{
+                          minHeight: 48,
+                          px: 2.5
+                        }}
+                        disableRipple
+                      >
+                        <ListItemIcon
+                          sx={{
+                            minWidth: 0,
+                            mr: open ? 3 : 'auto',
+                            justifyContent: 'center'
+                          }}
+                        >
+                          <Image
+                            src={tab?.icon}
+                            width={'27px'}
+                            height={'28px'}
+                          />
+                        </ListItemIcon>
+                        <ListItemText
+                          primary={
+                            <StyledTypography active={tab?.active}>
+                              {tab?.name}
+                            </StyledTypography>
+                          }
+                        />
+                      </StyledListItemButton>
+                    </ListItem>
+                  </Link>
+                ))}
+              </List>
             </Box>
             <Box display={'flex'} gap={'34px'}>
               <Image
@@ -222,7 +281,7 @@ export default function MiniDrawer() {
           </Box>
         </Toolbar>
       </AppBar>
-      <Drawer variant="permanent" open={open}>
+      {/* <Drawer variant="permanent" open={open}>
         <DrawerHeader>
           <Image
             src={'/logo.png'}
@@ -254,7 +313,7 @@ export default function MiniDrawer() {
             </ListItem>
           ))}
         </List>
-      </Drawer>
+      </Drawer> */}
     </Box>
   );
 }

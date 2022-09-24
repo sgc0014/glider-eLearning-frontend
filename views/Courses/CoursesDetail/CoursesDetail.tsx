@@ -1,11 +1,17 @@
 import {
   BoxProps,
+  Button,
   Checkbox,
   Collapse,
   Divider,
   MenuItem,
   Select,
   SelectProps,
+  Tab,
+  TabProps,
+  Tabs,
+  TextField,
+  TextFieldProps,
   Typography,
   TypographyProps
 } from '@mui/material';
@@ -15,6 +21,8 @@ import CardList from 'components/CardList';
 import Image from 'next/image';
 import ReactPlayer from 'react-player';
 import CollapseCard from './components/collapseCard';
+import React from 'react';
+
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
   lineHeight: '24.2px',
@@ -37,12 +45,33 @@ const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main,
   padding: '17px 20px'
 }));
+const StyledTab = styled(Tab)<TabProps>(({ theme }) => ({
+  fontFamily: 'Montserrat',
+  fontSize: '15px',
+  lineHeight: '18.29px',
+  fontWeight: 700,
+  padding: '44px'
+}));
+const StyledTextField = styled(TextField)<TextFieldProps>(({ theme }) => ({
+  background: '#FAFBFC',
+  borderRadius: '3px',
+  color: '#494949',
+  fontFamily: 'Hind'
+}));
 
 export default function Courses() {
+  const [value, setValue] = React.useState(0);
+  const [notes, setNotes] = React.useState('');
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
   return (
-    <Box>
-      <Box>
-        {/* <ReactPlayer
+    <Box display={'flex'} gap={'4px'}>
+      <Box width={'100%'}>
+        <Box display={'flex'}>
+          <Box width={'100%'}>
+            {/* <ReactPlayer
           ref={this.ref}
           className="react-player"
           width="100%"
@@ -54,50 +83,117 @@ export default function Courses() {
           onSeek={(e) => console.log('onSeek', e)}
           onError={(e) => console.log('onError', e)}
         /> */}
-        <Box width={'100%'} height={'458px'} position={'relative'}>
-          <Image
-            layout="fill"
-            src={'/images/test.png'}
-            alt={'thumbnail'}
-            objectFit={'cover'}
-          />
-        </Box>
-        <StyledBox width={'100%'} height={'111px'}>
-          <Box
-            display={'flex'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-          >
-            <StyledTypo>Fighting Corona Virus with Water</StyledTypo>
-            <Box display={'flex'} alignItems={'center'} gap={'20px'}>
+            <Box width={'100%'} height={'458px'} position={'relative'}>
               <Image
-                src={'/images/clock.svg'}
-                width={'22px'}
-                height={'22px'}
-                alt={'icon'}
+                layout="fill"
+                src={'/images/test.png'}
+                alt={'thumbnail'}
+                objectFit={'cover'}
               />
-              <StyledTypo1>15 days remaining</StyledTypo1>
             </Box>
+            <StyledBox width={'100%'} height={'111px'}>
+              <Box
+                display={'flex'}
+                justifyContent={'space-between'}
+                alignItems={'center'}
+              >
+                <StyledTypo>Fighting Corona Virus with Water</StyledTypo>
+                <Box display={'flex'} alignItems={'center'} gap={'20px'}>
+                  <Image
+                    src={'/images/clock.svg'}
+                    width={'22px'}
+                    height={'22px'}
+                    alt={'icon'}
+                  />
+                  <StyledTypo1>15 days remaining</StyledTypo1>
+                </Box>
+              </Box>
+              <Box
+                display={'flex'}
+                mt={'22px'}
+                gap={'22px'}
+                alignItems={'center'}
+              >
+                <StyledTypo2>Dr. Neil Nedley</StyledTypo2>
+                <Divider
+                  sx={{ width: '1px', height: '22px', background: '#fff' }}
+                />
+                <StyledTypo2>Session - 02</StyledTypo2>
+                <Divider
+                  sx={{ width: '1px', height: '22px', background: '#fff' }}
+                />
+                <StyledTypo2>Lecture - 02</StyledTypo2>
+                <Divider
+                  sx={{ width: '1px', height: '22px', background: '#fff' }}
+                />
+              </Box>
+            </StyledBox>
           </Box>
-          <Box display={'flex'} mt={'22px'} gap={'22px'} alignItems={'center'}>
-            <StyledTypo2>Dr. Neil Nedley</StyledTypo2>
-            <Divider
-              sx={{ width: '1px', height: '22px', background: '#fff' }}
-            />
-            <StyledTypo2>Session - 02</StyledTypo2>
-            <Divider
-              sx={{ width: '1px', height: '22px', background: '#fff' }}
-            />
-            <StyledTypo2>Lecture - 02</StyledTypo2>
-            <Divider
-              sx={{ width: '1px', height: '22px', background: '#fff' }}
-            />
+        </Box>
+        <Box p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+          <Box sx={{ width: '100%' }}>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <Tabs
+                value={value}
+                onChange={handleChange}
+                aria-label="basic tabs example"
+              >
+                <StyledTab label="Item One" />
+                <StyledTab label="Item Two" />
+                <StyledTab label="Item Three" />
+              </Tabs>
+            </Box>
+            <TabPanel value={value} index={0}>
+              <StyledTextField
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                fullWidth
+                multiline
+                minRows={10}
+                className="sdsd"
+              />
+              <Box mt={'50px'}>
+                <Button
+                  variant="contained"
+                  sx={{ borderRadius: '6px', padding: '14px 40px' }}
+                >
+                  Save Notes
+                </Button>
+              </Box>
+            </TabPanel>
+            <TabPanel value={value} index={1}>
+              Item Two
+            </TabPanel>
+            <TabPanel value={value} index={2}>
+              Item Three
+            </TabPanel>
           </Box>
-        </StyledBox>
+        </Box>
       </Box>
-      <CollapseCard />
-      <CollapseCard />
-      <CollapseCard />
+      <Box>
+        <CollapseCard />
+        <CollapseCard />
+        <CollapseCard />
+      </Box>
     </Box>
+  );
+}
+function TabPanel(props: any) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
   );
 }

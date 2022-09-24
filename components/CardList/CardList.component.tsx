@@ -45,7 +45,7 @@ function CardList({ card, list }: IProps) {
     setAnchorEl(null);
   };
   return (
-    <Grid container spacing={2}>
+    <Grid container justifyContent={'space-between'} spacing={3}>
       <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} />
       {list &&
         list.map((item, index) => (

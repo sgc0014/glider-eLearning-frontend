@@ -2,7 +2,7 @@ import { TypographyOptions } from '@mui/material/styles/createTypography';
 import palette from './palette';
 
 const typography: TypographyOptions = {
-  fontFamily: ['Inter', 'Roboto Slab', 'sans-serif'].join(','),
+  fontFamily: ['Inter', 'Roboto Slab', 'sans-serif', 'Montserrat'].join(','),
   allVariants: {},
   h1: {
     fontWeight: 400,

@@ -6,12 +6,7 @@ function Main({ children }: { children: React.ReactNode }) {
   return (
     <React.Fragment>
       <MiniDrawer />
-      <Box
-        ml={'225px'}
-        mt={'110px'}
-        component="main"
-        sx={{ flexGrow: 1, p: 3 }}
-      >
+      <Box mt={'110px'} component="main" sx={{ flexGrow: 1, p: 3 }}>
         {children}
       </Box>
     </React.Fragment>
