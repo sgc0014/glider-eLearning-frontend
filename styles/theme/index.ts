@@ -13,6 +13,14 @@ const theme = createTheme({
           textTransform: 'capitalize'
         }
       }
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          padding: '23px',
+          boxShadow: 'none'
+        }
+      }
     }
   }
 });

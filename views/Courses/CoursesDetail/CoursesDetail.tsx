@@ -150,7 +150,6 @@ export default function Courses() {
                 fullWidth
                 multiline
                 minRows={10}
-                className="sdsd"
               />
               <Box mt={'50px'}>
                 <Button
@@ -178,6 +177,7 @@ export default function Courses() {
     </Box>
   );
 }
+
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
 
@@ -189,11 +189,7 @@ function TabPanel(props: any) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
+      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
     </div>
   );
 }
