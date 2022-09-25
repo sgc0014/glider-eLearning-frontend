@@ -175,7 +175,7 @@ export const ActionCard = ({ title, info, Img }: any) => {
       >
         {Img}
       </Box>
-      <Box display={'flex'} flexDirection={'column'}>
+      <Box display={'flex'} gap={'4px'} flexDirection={'column'}>
         <StyledTypo color={'primary'}>{title}</StyledTypo>
         <StyledTypo1>{info}</StyledTypo1>
       </Box>

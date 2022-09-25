@@ -10,6 +10,8 @@ import { Box, BoxProps, styled, TypographyProps } from '@mui/system';
 import Image from 'next/image';
 import React from 'react';
 import Curriculum from './Curriculum';
+import Publish from './Publish';
+import Settings from './Settings';
 
 const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main
@@ -76,10 +78,13 @@ export default function AddCourses() {
           <Curriculum />
         </TabPanel>
         <TabPanel value={value} index={1}>
-          Item Two
+          <Settings />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          Item Three
+          <Publish />
+        </TabPanel>
+        <TabPanel value={value} index={3}>
+          <Publish />
         </TabPanel>
       </Box>
     </Box>
