@@ -3,19 +3,14 @@ import {
   Button,
   Card,
   FormControlLabel,
-  FormLabel,
   Grid,
-  IconButton,
   Radio,
   RadioGroup,
   styled,
-  TextField,
   Typography,
   TypographyProps
 } from '@mui/material';
 import { Box } from '@mui/system';
-import Image from 'next/image';
-import React from 'react';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -24,13 +19,7 @@ const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '14px',
-  lineHeight: '17px',
-  fontWeight: '400',
-  fontFamily: 'Inter',
-  color: theme.palette.common.black
-}));
+
 const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
   lineHeight: '16.94px',
@@ -38,33 +27,6 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black,
   textTransform: 'capitalize'
-}));
-const StyledTypo3 = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '14px',
-  lineHeight: '16.94px',
-  fontWeight: '500',
-  fontFamily: 'Inter',
-  color: theme.palette.common.white,
-  textTransform: 'capitalize'
-}));
-const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '14px',
-  lineHeight: '16.94px',
-  fontWeight: '600',
-  fontFamily: 'Inter',
-  textTransform: 'capitalize'
-}));
-const StyledTypo5 = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '14.52px',
-  fontWeight: '300',
-  fontFamily: 'Inter',
-  color: theme.palette.common.black,
-  textTransform: 'capitalize',
-  marginTop: '10px'
-}));
-const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
-  background: theme.palette.primary.main
 }));
 function Publish() {
   return (
