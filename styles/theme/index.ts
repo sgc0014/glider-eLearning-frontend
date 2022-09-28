@@ -10,7 +10,19 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         contained: {
-          textTransform: 'capitalize'
+          textTransform: 'capitalize',
+          borderRadius: '5px'
+        },
+        containedPrimary: {
+          background: '#006453',
+          color: '#fff'
+        },
+        containedSecondary: {
+          background: '#fff',
+          color: '#000',
+          '&:hover': {
+            background: 'rgba(255,255,255,0.4)'
+          }
         }
       }
     },
@@ -18,7 +30,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           padding: '23px',
-          boxShadow: 'none'
+          boxShadow: 'none',
+          borderRadius: '10px'
         }
       }
     }
