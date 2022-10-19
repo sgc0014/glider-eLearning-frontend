@@ -8,11 +8,13 @@ import {
   FormLabel,
   Grid,
   styled,
-  TextField,
+  TextField as MuiTextfield,
   Typography,
   TypographyProps
 } from '@mui/material';
 import Upload from 'components/Upload';
+import { Field } from 'formik';
+import { TextField } from 'formik-mui';
 import React from 'react';
 import Wrapper from '../Wrapper';
 
@@ -23,22 +25,44 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-function Video() {
+function Video({
+  handleClose,
+  activeChapterIndex,
+  chapters,
+  values
+}: {
+  handleClose: any;
+  activeChapterIndex: any;
+  chapters: any;
+  values: any;
+}) {
   return (
-    <Wrapper>
+    <Wrapper handleClose={handleClose}>
       <Card>
+        {console.log(values)}
+
         <Grid container spacing={2}>
           <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Title</StyledTypo1>
             </FormLabel>
-            <TextField fullWidth />
+            <Field
+              component={TextField}
+              name={`lessons.${values.activeIndex}.title`}
+              fullWidth
+              placeholder="Select a video file "
+            />
           </Grid>
           <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Videos from your library</StyledTypo1>
             </FormLabel>
-            <TextField fullWidth placeholder="Select a video file " />
+            <Field
+              component={TextField}
+              name={`lessons.${values.activeIndex}.videoUrl`}
+              fullWidth
+              placeholder="Select a video file "
+            />
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />

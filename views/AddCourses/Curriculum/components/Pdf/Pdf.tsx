@@ -23,9 +23,9 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-function Pdf() {
+function Pdf({ handleClose, activeChapterIndex, chapters }: any) {
   return (
-    <Wrapper>
+    <Wrapper handleClose={handleClose}>
       <Card>
         <Grid container spacing={2}>
           <Grid item xs={12}>

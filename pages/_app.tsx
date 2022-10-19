@@ -5,6 +5,8 @@ import { ThemeProvider, createTheme } from '@mui/material';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from '../styles/theme';
 import '../styles/globals.css';
+import { ApolloProvider } from '@apollo/client';
+import client from 'apollo/apollo-client';
 
 export default function MyApp(props: any) {
   const { Component, pageProps } = props;
@@ -29,7 +31,9 @@ export default function MyApp(props: any) {
         />
       </Head>
       <ThemeProvider theme={theme}>
-        <Component {...pageProps} />
+        <ApolloProvider client={client}>
+          <Component {...pageProps} />
+        </ApolloProvider>
       </ThemeProvider>
     </React.Fragment>
   );

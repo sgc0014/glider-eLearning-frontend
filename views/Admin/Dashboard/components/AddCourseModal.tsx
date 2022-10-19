@@ -1,3 +1,4 @@
+import { useMutation } from '@apollo/client';
 import {
   BoxProps,
   Button,
@@ -11,6 +12,7 @@ import {
   TypographyProps
 } from '@mui/material';
 import { Box } from '@mui/system';
+import { CREATE_COURSE } from 'apollo/query';
 import { Field, Form, Formik, FormikProps } from 'formik';
 import { TextField } from 'formik-mui';
 import Image from 'next/image';
@@ -58,7 +60,8 @@ function AddCourseModal() {
   const handleOpen = () => {
     setModalOpen(true);
   };
-  const handleSaveCourse = () => {};
+  // const [createCourse, { data, loading, error }] = useMutation(CREATE_COURSE);
+
   return (
     <Fragment>
       <Button
@@ -83,8 +86,15 @@ function AddCourseModal() {
             image: '',
             description: ''
           }}
-          onSubmit={(values, actions) => {
+          onSubmit={async (values, actions) => {
             console.log('d');
+            try {
+              // const data = await createCourse({
+              //   variables: {
+              //     ...values
+              //   }
+              // });
+            } catch (error) {}
           }}
         >
           {(props: FormikProps<any>) => (

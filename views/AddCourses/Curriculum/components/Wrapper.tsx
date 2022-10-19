@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Wrapper({ children, title }: any) {
+function Wrapper({ children, title, handleClose }: any) {
   return (
     <Box>
       <Box
@@ -31,7 +31,7 @@ function Wrapper({ children, title }: any) {
               label="Draft"
             />
           </FormGroup>
-          <Button variant="contained" color={'secondary'}>
+          <Button variant="contained" onClick={handleClose} color={'secondary'}>
             Discard changes
           </Button>
           <Button variant="contained" color={'primary'}>
@@ -53,7 +53,7 @@ function Wrapper({ children, title }: any) {
             label="Draft"
           />
         </FormGroup>
-        <Button variant="contained" color={'secondary'}>
+        <Button onClick={handleClose} variant="contained" color={'secondary'}>
           Discard changes
         </Button>
         <Button variant="contained" color={'primary'}>
