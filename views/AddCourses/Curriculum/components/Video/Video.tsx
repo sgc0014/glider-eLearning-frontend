@@ -39,7 +39,6 @@ function Video({
   return (
     <Wrapper handleClose={handleClose}>
       <Card>
-        {console.log(values)}
 
         <Grid container spacing={2}>
           <Grid item xs={12}>

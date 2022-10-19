@@ -177,7 +177,7 @@ function Curriculum() {
                     </Box>
                     {values.lessons &&
                     values.activeIndex !== null &&
-                    values.lessons[values.activeIndex]?.type ? (
+                    values.lessons[values.activeIndex]['type'] ? (
                       <CardContent
                         selected={values.lessons[values.activeIndex]}
                         values={values}
