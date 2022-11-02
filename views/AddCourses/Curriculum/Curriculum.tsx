@@ -13,7 +13,12 @@ import Image from 'next/image';
 import { Formik, Form, Field, FieldArray } from 'formik';
 import Video from './components/Video';
 import Pdf from './components/Pdf';
+import Wrapper from './components/Wrapper';
+
 import { isEmpty, uniqueId } from 'lodash';
+import { useMutation } from '@apollo/client';
+import { CREATE_COURSE } from 'apollo/query';
+import { TextField } from 'formik-mui';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -30,25 +35,41 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function Curriculum() {
-  const [activeChapter, setActiveChapter] = React.useState<number>(0);
+  const [createCourse] = useMutation(CREATE_COURSE);
+  const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
   const [activeLesson, setActiveLesson] = React.useState<number>(0);
 
-  const handleClose = () => {};
+  const handleDelete = () => {};
 
   return (
     <Formik
       initialValues={{
         chapters: [
           {
-            id: uniqueId()
+            id: uniqueId(),
+            title: 'Untitled Chapter 1',
+            order: 1,
+            lessons: [],
+            isCreate: true
           }
         ],
-        lessons: [],
-        activeIndex: null
+        lessons: []
       }}
-      onSubmit={(values, { setSubmitting }) => {}}
+      onSubmit={(values, { setSubmitting, setFieldValue }) => {
+        if (activeChapter !== null) {
+          console.log('create chapter');
+          let oldChapters = values.chapters;
+          oldChapters[activeChapter].isCreate = false;
+
+          setFieldValue('chapters', oldChapters);
+          setActiveChapter(null);
+        } else {
+        }
+        setSubmitting(false);
+      }}
     >
-      {({ values, setFieldValue }) => {
+      {({ values, setFieldValue, submitForm, errors }) => {
+        console.log(values);
         return (
           <Form>
             <FieldArray
@@ -57,18 +78,19 @@ function Curriculum() {
                 <div>
                   <Box display={'flex'}>
                     <Box
-                      minHeight={'487px'}
                       borderRight={'1px solid #E0E0E0'}
                       flex={0.4}
                       display={'flex'}
                       flexDirection={'column'}
-                      justifyContent={'space-between'}
+                      sx={{ minWidth: '34%' }}
                     >
                       <Box
                         p={'25px 50px 20px 20px'}
                         display={'flex'}
                         flexDirection={'column'}
                         gap={'10px'}
+                        height={'387px'}
+                        overflow={'auto'}
                       >
                         {values.chapters.map((item, index) => (
                           <Card
@@ -91,9 +113,15 @@ function Curriculum() {
                                 display={'flex'}
                                 alignItems={'center'}
                                 justifyContent={'space-between'}
+                                sx={{ cursor: 'pointer' }}
+                                onClick={() => setActiveChapter(index)}
                               >
                                 <Typography>Draft</Typography>
-                                <Typography>Chapter {index + 1}</Typography>
+                                <Typography>
+                                  {item?.title
+                                    ? item?.title
+                                    : `Chapter ${index + 1}`}
+                                </Typography>
                               </Box>
                               {values?.lessons &&
                                 values?.lessons
@@ -108,7 +136,8 @@ function Curriculum() {
                                     >
                                       <Button
                                         onClick={() => {
-                                          setFieldValue('activeIndex', i);
+                                          // setFieldValue('activeLesson', i);
+                                          setActiveLesson(i);
                                         }}
                                       >
                                         <Typography
@@ -121,29 +150,31 @@ function Curriculum() {
                                       </Button>
                                     </Box>
                                   ))}
-                              <Box>
-                                <Button
-                                  startIcon={<AddIcon />}
-                                  sx={{ borderRadius: '0', width: '166px' }}
-                                  variant={'contained'}
-                                  onClick={() => {
-                                    setFieldValue('lessons', [
-                                      ...values.lessons,
-                                      {
-                                        id: uniqueId(),
-                                        type: null,
-                                        name: `Lesson `,
-                                        title: '',
-                                        order: values.lessons.length + 1,
-                                        videoUrl: '',
-                                        parentId: item?.id
-                                      }
-                                    ]);
-                                  }}
-                                >
-                                  ADD LESSON
-                                </Button>
-                              </Box>
+                              {!item.isCreate && (
+                                <Box>
+                                  <Button
+                                    startIcon={<AddIcon />}
+                                    sx={{ borderRadius: '0', width: '166px' }}
+                                    variant={'contained'}
+                                    onClick={() => {
+                                      setFieldValue('lessons', [
+                                        ...values.lessons,
+                                        {
+                                          id: uniqueId(),
+                                          type: null,
+                                          name: `Untitled Lesson `,
+                                          title: '',
+                                          order: values.lessons.length + 1,
+                                          videoUrl: '',
+                                          parentId: item?.id
+                                        }
+                                      ]);
+                                    }}
+                                  >
+                                    ADD LESSON
+                                  </Button>
+                                </Box>
+                              )}
                             </Box>
                           </Card>
                         ))}
@@ -161,13 +192,12 @@ function Curriculum() {
                           onClick={() =>
                             arrayHelpers.push({
                               id: uniqueId(),
-                              lessons: [
-                                {
-                                  id: uniqueId(),
-                                  type: null,
-                                  name: 'Lesson '
-                                }
-                              ]
+                              lessons: [],
+                              title: `Untitled Chapter ${
+                                values.chapters.length + 1
+                              }`,
+                              order: values.chapters.length + 1,
+                              isCreate: true
                             })
                           }
                         >
@@ -175,18 +205,35 @@ function Curriculum() {
                         </Button>
                       </Box>
                     </Box>
-                    {values.lessons &&
-                    values.activeIndex !== null &&
-                    values.lessons[values.activeIndex]['type'] ? (
+                    {activeChapter !== null ? (
+                      <Box flex={0.6} p={'20px 36px'}>
+                        <Wrapper
+                          submitForm={submitForm}
+                          values={values}
+                          handleClose={handleDelete}
+                        >
+                          <Field
+                            component={TextField}
+                            name={`chapters.${activeChapter}.title`}
+                            fullWidth
+                            placeholder="Select a video file "
+                          />
+                        </Wrapper>
+                      </Box>
+                    ) : values.lessons &&
+                      activeLesson !== null &&
+                      values.lessons[activeLesson] &&
+                      values.lessons[activeLesson]['type'] ? (
                       <CardContent
-                        selected={values.lessons[values.activeIndex]}
+                        selected={values.lessons[activeLesson]}
                         values={values}
                         chapters={values.chapters}
                         activeChapter={activeChapter}
-                        handleClose={handleClose}
+                        activeLesson={activeLesson}
+                        handleDelete={handleDelete}
+                        submitForm={submitForm}
                       />
-                    ) : values.activeIndex !== null &&
-                      !isEmpty(values.lessons) ? (
+                    ) : activeLesson !== null && !isEmpty(values.lessons) ? (
                       <Box flex={0.6} p={'20px 36px'}>
                         <Box
                           display={'flex'}
@@ -207,9 +254,9 @@ function Curriculum() {
                             item
                             xs={6}
                             onClick={() => {
-                              if (values.activeIndex !== null) {
+                              if (activeLesson !== null) {
                                 let oldLessons: any = values.lessons;
-                                oldLessons[values.activeIndex].type = 'video';
+                                oldLessons[activeLesson].type = 'video';
                                 setFieldValue('lessons', oldLessons);
                               }
                             }}
@@ -233,9 +280,9 @@ function Curriculum() {
                             item
                             xs={6}
                             onClick={() => {
-                              if (values.activeIndex !== null) {
+                              if (activeLesson !== null) {
                                 let oldLessons: any = values.lessons;
-                                oldLessons[values.activeIndex].type = 'pdf';
+                                oldLessons[activeLesson].type = 'pdf';
                                 setFieldValue('lessons', oldLessons);
                               }
                             }}
@@ -290,14 +337,18 @@ export const CardContent = ({
   activeChapter,
   chapters,
   selected,
-  handleClose,
-  values
+  handleDelete,
+  values,
+  submitForm,
+  activeLesson
 }: {
   selected: any;
   activeChapter: number | null;
   chapters: any;
-  handleClose: any;
+  handleDelete: any;
   values: any;
+  submitForm: any;
+  activeLesson: any;
 }) => {
   return (
     <Box flex={0.6} p={'20px 36px'}>
@@ -305,14 +356,19 @@ export const CardContent = ({
         <Video
           chapters={chapters}
           activeChapterIndex={activeChapter}
-          handleClose={handleClose}
+          activeLesson={activeLesson}
+          handleDelete={handleDelete}
           values={values}
+          submitForm={submitForm}
         />
       ) : (
         <Pdf
           chapters={chapters}
           activeChapterIndex={activeChapter}
-          handleClose={handleClose}
+          handleDelete={handleDelete}
+          values={values}
+          submitForm={submitForm}
+          activeLesson={activeLesson}
         />
       )}
     </Box>

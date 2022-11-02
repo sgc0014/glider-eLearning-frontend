@@ -26,20 +26,23 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.common.black
 }));
 function Video({
-  handleClose,
+  handleDelete,
   activeChapterIndex,
   chapters,
-  values
+  values,
+  submitForm,
+  activeLesson
 }: {
-  handleClose: any;
+  handleDelete: any;
   activeChapterIndex: any;
   chapters: any;
   values: any;
+  submitForm: any;
+  activeLesson:any
 }) {
   return (
-    <Wrapper handleClose={handleClose}>
+    <Wrapper submitForm={submitForm} values={values} handleDelete={handleDelete}>
       <Card>
-
         <Grid container spacing={2}>
           <Grid item xs={12}>
             <FormLabel>
@@ -47,7 +50,7 @@ function Video({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${values.activeIndex}.title`}
+              name={`lessons.${activeLesson}.title`}
               fullWidth
               placeholder="Select a video file "
             />
@@ -58,7 +61,7 @@ function Video({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${values.activeIndex}.videoUrl`}
+              name={`lessons.${activeLesson}.videoUrl`}
               fullWidth
               placeholder="Select a video file "
             />

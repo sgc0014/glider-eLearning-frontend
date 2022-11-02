@@ -8,11 +8,12 @@ import {
   FormLabel,
   Grid,
   styled,
-  TextField,
   Typography,
   TypographyProps
 } from '@mui/material';
 import Upload from 'components/Upload';
+import { Field } from 'formik';
+import { TextField } from 'formik-mui';
 import React from 'react';
 import Wrapper from '../Wrapper';
 
@@ -23,16 +24,28 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-function Pdf({ handleClose, activeChapterIndex, chapters }: any) {
+function Pdf({
+  handleClose,
+  activeChapterIndex,
+  chapters,
+  values,
+  submitForm,
+  activeLesson
+}: any) {
   return (
-    <Wrapper handleClose={handleClose}>
+    <Wrapper submitForm={submitForm} values={values} handleClose={handleClose}>
       <Card>
         <Grid container spacing={2}>
           <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Title</StyledTypo1>
             </FormLabel>
-            <TextField fullWidth />
+            <Field
+              component={TextField}
+              name={`lessons.${activeLesson}.title`}
+              fullWidth
+              placeholder="Select a video file "
+            />
           </Grid>
 
           <Grid item xs={12}>

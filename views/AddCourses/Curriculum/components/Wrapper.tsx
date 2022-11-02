@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Wrapper({ children, title, handleClose }: any) {
+function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
   return (
     <Box>
       <Box
@@ -31,10 +31,16 @@ function Wrapper({ children, title, handleClose }: any) {
               label="Draft"
             />
           </FormGroup>
-          <Button variant="contained" onClick={handleClose} color={'secondary'}>
-            Discard changes
+          <Button variant="contained" onClick={handleDelete} color={'secondary'}>
+            Delete
           </Button>
-          <Button variant="contained" color={'primary'}>
+          <Button
+            onClick={() => {
+              submitForm();
+            }}
+            variant="contained"
+            color={'primary'}
+          >
             Save
           </Button>
         </Box>
@@ -53,10 +59,10 @@ function Wrapper({ children, title, handleClose }: any) {
             label="Draft"
           />
         </FormGroup>
-        <Button onClick={handleClose} variant="contained" color={'secondary'}>
+        <Button onClick={handleDelete} variant="contained" color={'secondary'}>
           Discard changes
         </Button>
-        <Button variant="contained" color={'primary'}>
+        <Button onClick={submitForm} variant="contained" color={'primary'}>
           Save
         </Button>
       </Box>
