@@ -98,14 +98,14 @@ function AddCourseModal() {
           }}
         >
           {(props: FormikProps<any>) => (
-            <Form>
-              <Box
-                maxWidth={'817px'}
-                padding={'20px 0'}
-                borderRadius={'10px'}
-                pt={'60px'}
-                margin={'0 auto'}
-              >
+            <Box
+              maxWidth={'817px'}
+              padding={'20px 0'}
+              borderRadius={'10px'}
+              pt={'60px'}
+              margin={'0 auto'}
+            >
+              <Form>
                 <Card>
                   <Grid container spacing={4}>
                     <Grid container item xs={6}>
@@ -243,8 +243,8 @@ function AddCourseModal() {
                     </Grid>
                   </Grid>
                 </Card>
-              </Box>
-            </Form>
+              </Form>
+            </Box>
           )}
         </Formik>
       </Modal>

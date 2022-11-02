@@ -137,7 +137,13 @@ function Curriculum() {
                                       <Button
                                         onClick={() => {
                                           // setFieldValue('activeLesson', i);
-                                          setActiveLesson(i);
+                                          const lessonIndex =
+                                            values?.lessons.findIndex(
+                                              (elem: any) =>
+                                                elem.id === lesson.id
+                                            );
+                                          lessonIndex !== -1 &&
+                                            setActiveLesson(lessonIndex);
                                         }}
                                       >
                                         <Typography

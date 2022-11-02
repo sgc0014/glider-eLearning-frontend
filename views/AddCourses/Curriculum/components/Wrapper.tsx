@@ -25,13 +25,17 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
           gap={'15px'}
           mt={'10px'}
         >
-          <FormGroup>
+          {/* <FormGroup>
             <FormControlLabel
               control={<Checkbox defaultChecked />}
               label="Draft"
             />
-          </FormGroup>
-          <Button variant="contained" onClick={handleDelete} color={'secondary'}>
+          </FormGroup> */}
+          <Button
+            variant="contained"
+            onClick={handleDelete}
+            color={'secondary'}
+          >
             Delete
           </Button>
           <Button
@@ -53,16 +57,22 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
         gap={'15px'}
         mt={'10px'}
       >
-        <FormGroup>
+        {/* <FormGroup>
           <FormControlLabel
             control={<Checkbox defaultChecked />}
             label="Draft"
           />
-        </FormGroup>
-        <Button onClick={handleDelete} variant="contained" color={'secondary'}>
-          Discard changes
+        </FormGroup> */}
+        <Button variant="contained" onClick={handleDelete} color={'secondary'}>
+          Delete
         </Button>
-        <Button onClick={submitForm} variant="contained" color={'primary'}>
+        <Button
+          onClick={() => {
+            submitForm();
+          }}
+          variant="contained"
+          color={'primary'}
+        >
           Save
         </Button>
       </Box>

@@ -7,6 +7,7 @@ import Tab from '@mui/material/Tab';
 import { Button, Grid, InputAdornment, OutlinedInput } from '@mui/material';
 import Image from 'next/image';
 import AddCourseModal from './components/AddCourseModal';
+import Link from 'next/link';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -113,30 +114,37 @@ function Dashboard() {
 }
 export const Courses = () => {
   return (
-    <Box width={'100%'} borderRadius={'5px'} overflow={'hidden'}>
+    <Link href={'/admin/courses/9/add-chapter'} passHref>
       <Box
+        sx={{ cursor: 'pointer' }}
         width={'100%'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'center'}
-        height={'173px'}
-        bgcolor={'grey.500'}
-        borderRadius={'5px 5px 0 0'}
+        borderRadius={'5px'}
+        overflow={'hidden'}
       >
-        <Image
-          alt={'emty'}
-          width={'90px'}
-          height={'90px'}
-          src={'/images/empty.svg'}
-        />
+        <Box
+          width={'100%'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'center'}
+          height={'173px'}
+          bgcolor={'grey.500'}
+          borderRadius={'5px 5px 0 0'}
+        >
+          <Image
+            alt={'emty'}
+            width={'90px'}
+            height={'90px'}
+            src={'/images/empty.svg'}
+          />
+        </Box>
+        <Box bgcolor={'grey.600'} p={'15px 23px'}>
+          <StyledTypo1>First</StyledTypo1>
+        </Box>
+        <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
+          <StyledTypo2>DRAFT</StyledTypo2>
+        </Box>
       </Box>
-      <Box bgcolor={'grey.600'} p={'15px 23px'}>
-        <StyledTypo1>First</StyledTypo1>
-      </Box>
-      <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
-        <StyledTypo2>DRAFT</StyledTypo2>
-      </Box>
-    </Box>
+    </Link>
   );
 };
 export default Dashboard;
