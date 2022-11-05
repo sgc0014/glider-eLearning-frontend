@@ -5,7 +5,8 @@ import {
   Dialog,
   FormLabel,
   Grid,
-  IconButton, styled,
+  IconButton,
+  styled,
   Typography,
   TypographyProps
 } from '@mui/material';
@@ -98,8 +99,9 @@ function AddCourseModal() {
             try {
               mutation.mutate(values, {
                 onSuccess: (data: any) => {
-                  // resetForm();
+                  resetForm();
                   courseCreateSuccess(data);
+                  handleClose();
                 }
               });
             } catch (error) {}

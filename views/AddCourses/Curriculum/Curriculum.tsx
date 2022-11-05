@@ -17,6 +17,11 @@ import Wrapper from './components/Wrapper';
 
 import { TextField } from 'formik-mui';
 import { isEmpty, uniqueId } from 'lodash';
+import { useRouter } from 'next/router';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { useMutation } from '@tanstack/react-query';
+import { createChapter, createLesson } from 'api/api';
+import useFetchChapter from 'hooks/useFetchChapter';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -33,6 +38,29 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function Curriculum() {
+  const router = useRouter();
+  const courseId = router.query.slug;
+  console.log(router.query);
+
+  useFetchChapter({ id: courseId });
+
+  const { chapters } = useStoreState((actions: any) => actions.adminCourses);
+  const { courseCreateSuccess } = useStoreActions(
+    (actions: any) => actions.adminCourses
+  );
+
+  const mutation: any = useMutation({
+    mutationFn: (params) => {
+      return createChapter(params);
+    }
+  });
+
+  const createLessonMutation: any = useMutation({
+    mutationFn: (params) => {
+      return createLesson(params);
+    }
+  });
+
   const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
   const [activeLesson, setActiveLesson] = React.useState<number>(0);
 
@@ -54,19 +82,66 @@ function Curriculum() {
       }}
       onSubmit={(values, { setSubmitting, setFieldValue }) => {
         if (activeChapter !== null) {
-          console.log('create chapter');
           let oldChapters = values.chapters;
-          oldChapters[activeChapter].isCreate = false;
+          console.log('create chapter', oldChapters[activeChapter]);
 
-          setFieldValue('chapters', oldChapters);
+          mutation.mutate(
+            {
+              courseId: courseId,
+              order: oldChapters[activeChapter].order,
+              title: oldChapters[activeChapter].title
+            },
+            {
+              onSuccess: (data: any) => {
+                courseCreateSuccess(data);
+                oldChapters[activeChapter].isCreate = false;
+
+                setFieldValue('chapters', oldChapters);
+              }
+            }
+          );
+
           setActiveChapter(null);
         } else {
+          let oldLessons = values.lessons;
+          console.log('create chapter', oldLessons[activeLesson]);
+          // oldLessons[activeLesson].isCreate = false;
+
+          setFieldValue('lessons', oldLessons);
+          mutation.mutate(oldLessons[activeLesson], {
+            onSuccess: (data: any) => {}
+          });
         }
         setSubmitting(false);
       }}
     >
       {({ values, setFieldValue, submitForm, errors }) => {
         console.log(values);
+
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        React.useEffect(() => {
+          if (!!chapters.length) {
+            let newChapters = chapters.map(
+              (item: any) => (item['isCreate'] = false)
+            );
+            setFieldValue('chapters', newChapters);
+          } else {
+            setFieldValue(
+              'chapters',
+
+              [
+                {
+                  id: uniqueId(),
+                  title: 'Untitled Chapter 1',
+                  order: 1,
+                  lessons: [],
+                  isCreate: true
+                }
+              ]
+            );
+          }
+        }, [chapters]);
+
         return (
           <Form>
             <FieldArray
@@ -89,7 +164,7 @@ function Curriculum() {
                         height={'387px'}
                         overflow={'auto'}
                       >
-                        {values.chapters.map((item, index) => (
+                        {values.chapters.map((item: any, index: any) => (
                           <Card
                             key={item?.id}
                             elevation={0}
@@ -200,7 +275,8 @@ function Curriculum() {
                                 values.chapters.length + 1
                               }`,
                               order: values.chapters.length + 1,
-                              isCreate: true
+                              isCreate: true,
+                              courseId: courseId
                             })
                           }
                         >
