@@ -7,10 +7,12 @@ const model = {
   courses: coursesModel,
   adminCourses: adminCoursesModel,
   auth: authModel,
-  todo: []
+  todo: [],
+  loading: false,
+  
 };
 const store = createStore({
-  model
+  ...model
 });
 
 export default store;

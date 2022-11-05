@@ -1,1 +1,1 @@
-export {} from './api'
+export { createCourse } from './api';

@@ -1,18 +1,18 @@
-import { useMutation } from '@apollo/client';
 import {
   BoxProps,
   Button,
   Card,
+  Dialog,
   FormLabel,
   Grid,
-  IconButton,
-  Modal,
-  styled,
+  IconButton, styled,
   Typography,
   TypographyProps
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { CREATE_COURSE } from 'apollo/query';
+import { useMutation } from '@tanstack/react-query';
+import { createCourse } from 'api';
+import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik, FormikProps } from 'formik';
 import { TextField } from 'formik-mui';
 import Image from 'next/image';
@@ -53,6 +53,16 @@ const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main
 }));
 function AddCourseModal() {
+  const { courseCreateSuccess } = useStoreActions(
+    (actions: any) => actions.adminCourses
+  );
+
+  const mutation: any = useMutation({
+    mutationFn: (params) => {
+      return createCourse(params);
+    }
+  });
+
   const [modalOpen, setModalOpen] = React.useState(false);
   const handleClose = () => {
     setModalOpen(false);
@@ -60,8 +70,6 @@ function AddCourseModal() {
   const handleOpen = () => {
     setModalOpen(true);
   };
-  // const [createCourse, { data, loading, error }] = useMutation(CREATE_COURSE);
-
   return (
     <Fragment>
       <Button
@@ -72,7 +80,7 @@ function AddCourseModal() {
       >
         NEW COURSE
       </Button>
-      <Modal
+      <Dialog
         open={modalOpen}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -80,20 +88,20 @@ function AddCourseModal() {
       >
         <Formik
           initialValues={{
-            name: '',
-            url: '',
-            instructor: '',
-            image: '',
+            title: '',
+            // url: '',
+            instructors: '',
+            imageUrl: '',
             description: ''
           }}
-          onSubmit={async (values, actions) => {
-            console.log('d');
+          onSubmit={async (values, { resetForm }) => {
             try {
-              // const data = await createCourse({
-              //   variables: {
-              //     ...values
-              //   }
-              // });
+              mutation.mutate(values, {
+                onSuccess: (data: any) => {
+                  // resetForm();
+                  courseCreateSuccess(data);
+                }
+              });
             } catch (error) {}
           }}
         >
@@ -118,11 +126,11 @@ function AddCourseModal() {
                           </Box>
                           <Field
                             component={TextField}
-                            name="name"
+                            name="title"
                             placeholder="Your First Course"
                           />
                         </Grid>
-                        <Grid item xs={12}>
+                        {/* <Grid item xs={12}>
                           <Box pb={'10px'}>
                             <FormLabel>
                               <StyledTypo1>Course Url</StyledTypo1>
@@ -141,7 +149,7 @@ function AddCourseModal() {
                               }
                             </StyledTypo1>
                           </Box>
-                        </Grid>
+                        </Grid> */}
                       </Grid>
                       <Grid item xs={12}>
                         <Box>
@@ -151,7 +159,7 @@ function AddCourseModal() {
                         </Box>
                         <Field
                           component={TextField}
-                          name="instructor"
+                          name="instructors"
                           placeholder="John Doe"
                           sx={{ height: '41px' }}
                         />
@@ -247,7 +255,7 @@ function AddCourseModal() {
             </Box>
           )}
         </Formik>
-      </Modal>
+      </Dialog>
     </Fragment>
   );
 }

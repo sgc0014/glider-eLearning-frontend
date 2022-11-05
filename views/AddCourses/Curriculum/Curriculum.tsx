@@ -1,3 +1,4 @@
+import AddIcon from '@mui/icons-material/Add';
 import {
   Box,
   Button,
@@ -7,18 +8,15 @@ import {
   Typography,
   TypographyProps
 } from '@mui/material';
-import React from 'react';
-import AddIcon from '@mui/icons-material/Add';
+import { Field, FieldArray, Form, Formik } from 'formik';
 import Image from 'next/image';
-import { Formik, Form, Field, FieldArray } from 'formik';
-import Video from './components/Video';
+import React from 'react';
 import Pdf from './components/Pdf';
+import Video from './components/Video';
 import Wrapper from './components/Wrapper';
 
-import { isEmpty, uniqueId } from 'lodash';
-import { useMutation } from '@apollo/client';
-import { CREATE_COURSE } from 'apollo/query';
 import { TextField } from 'formik-mui';
+import { isEmpty, uniqueId } from 'lodash';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -35,7 +33,6 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function Curriculum() {
-  const [createCourse] = useMutation(CREATE_COURSE);
   const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
   const [activeLesson, setActiveLesson] = React.useState<number>(0);
 

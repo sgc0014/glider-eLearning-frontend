@@ -1,10 +1,8 @@
-import { ApolloProvider } from '@apollo/client';
 import { ThemeProvider } from '@mui/material';
 import {
   QueryClient,
   QueryClientProvider
 } from '@tanstack/react-query';
-import client from 'apollo/apollo-client';
 import { StoreProvider } from 'easy-peasy';
 import Head from 'next/head';
 import PropTypes from 'prop-types';
@@ -37,13 +35,11 @@ export default function MyApp(props: any) {
         />
       </Head>
       <ThemeProvider theme={theme}>
-        <ApolloProvider client={client}>
         <QueryClientProvider client={queryClient}>
         <StoreProvider store={store}>
           <Component {...pageProps} />
           </StoreProvider>
           </QueryClientProvider>
-        </ApolloProvider>
       </ThemeProvider>
     </React.Fragment>
   );

@@ -71,26 +71,28 @@ export default function Courses() {
       <Box width={'100%'}>
         <Box display={'flex'}>
           <Box width={'100%'}>
-            {/* <ReactPlayer
-          ref={this.ref}
-          className="react-player"
-          width="100%"
-          height="100%"
-          controls={true}
-          onReady={() => console.log('onReady')}
-          onStart={() => console.log('onStart')}
-          onBuffer={() => console.log('onBuffer')}
-          onSeek={(e) => console.log('onSeek', e)}
-          onError={(e) => console.log('onError', e)}
-        /> */}
-            <Box width={'100%'} height={'458px'} position={'relative'}>
+            <ReactPlayer
+              className="react-player"
+              url={
+                'https://player.vimeo.com/video/524933864?h=1ac4fd9fb4&title=0&byline=0&portrait=0'
+              }
+              width="100%"
+              height="100%"
+              controls={true}
+              onReady={() => console.log('onReady')}
+              onStart={() => console.log('onStart')}
+              onBuffer={() => console.log('onBuffer')}
+              onSeek={(e) => console.log('onSeek', e)}
+              onError={(e) => console.log('onError', e)}
+            />
+            {/* <Box width={'100%'} height={'458px'} position={'relative'}>
               <Image
                 layout="fill"
                 src={'/images/test.png'}
                 alt={'thumbnail'}
                 objectFit={'cover'}
               />
-            </Box>
+            </Box> */}
             <StyledBox width={'100%'} height={'111px'}>
               <Box
                 display={'flex'}

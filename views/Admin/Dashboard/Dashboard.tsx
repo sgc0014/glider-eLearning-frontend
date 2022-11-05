@@ -8,6 +8,8 @@ import { Button, Grid, InputAdornment, OutlinedInput } from '@mui/material';
 import Image from 'next/image';
 import AddCourseModal from './components/AddCourseModal';
 import Link from 'next/link';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import useFetchCourse from 'hooks/useFetchCourse';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -58,6 +60,9 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   opacity: 0.6
 }));
 function Dashboard() {
+  useFetchCourse();
+  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
@@ -100,9 +105,11 @@ function Dashboard() {
             />
           </Box>
           <Grid container spacing={2}>
-            <Grid item xs={4}>
-              <Courses />
-            </Grid>
+            {courses.map((course: any) => (
+              <Grid key={course?.id} item xs={4}>
+                <Courses course={course} />
+              </Grid>
+            ))}
           </Grid>
         </Box>
       </TabPanel>
@@ -112,9 +119,9 @@ function Dashboard() {
     </Box>
   );
 }
-export const Courses = () => {
+export const Courses = ({ course }: any) => {
   return (
-    <Link href={'/admin/courses/9/add-chapter'} passHref>
+    <Link href={`/admin/courses/${course.id}/add-chapter`} passHref>
       <Box
         sx={{ cursor: 'pointer' }}
         width={'100%'}
@@ -134,11 +141,15 @@ export const Courses = () => {
             alt={'emty'}
             width={'90px'}
             height={'90px'}
-            src={'/images/empty.svg'}
+            src={
+              course?.imageUrl && course.imageUrl.includes('http')
+                ? course?.imageUrl
+                : '/images/empty.svg'
+            }
           />
         </Box>
         <Box bgcolor={'grey.600'} p={'15px 23px'}>
-          <StyledTypo1>First</StyledTypo1>
+          <StyledTypo1>{course?.title ?? ''}</StyledTypo1>
         </Box>
         <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
           <StyledTypo2>DRAFT</StyledTypo2>
