@@ -46,20 +46,26 @@ function CardList({ card, list }: IProps) {
     setAnchorEl(null);
   };
   return (
-    <Grid container justifyContent={'space-between'} spacing={3}>
+    <Grid container justifyContent={'space-between'} spacing={1}>
       <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} />
       {list &&
         list.map((item, index) => (
-          <Grid key={index} item>
-            <Box width={'310px'} onClick={(e) => handleClick(e)}>
-              <Image
-                src={'/images/test.png'}
-                width={'310px'}
-                alt={'main'}
-                height={'181px'}
-                objectFit={'cover'}
-                style={{ borderRadius: '12px 12px 0px 0px' }}
-              />
+          <Grid key={index} item sm={6} md={4}>
+            <Box
+              width={'100%'}
+              position={'relative'}
+              onClick={(e) => handleClick(e)}
+            >
+              <Box position={'relative'} height={'181px'} width={'100%'}>
+                <Image
+                  src={'/images/test.png'}
+                  alt={'main'}
+                  objectFit={'cover'}
+                  layout={'fill'}
+                  style={{ borderRadius: '12px 12px 0px 0px' }}
+                />
+              </Box>
+
               <Box
                 sx={{
                   borderRadius: '0 0 6px 6px',

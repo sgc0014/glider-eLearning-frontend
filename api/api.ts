@@ -60,7 +60,7 @@ export const fetchLesons = async (chapterId: any) => {
 };
 
 export const createLesson = async (params: any) => {
-  const { data } = await instance.post('/lesson', params);
+  const { data } = await instance.post('/lesson/create', params);
   return data;
 };
 

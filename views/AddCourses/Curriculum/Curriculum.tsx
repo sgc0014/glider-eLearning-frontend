@@ -68,6 +68,7 @@ function Curriculum() {
 
   const lessonMutation: any = useMutation({
     mutationFn: (params: any) => {
+      console.log('params', params);
       if (params?.isCreate) {
         return createLesson(params);
       }
@@ -133,13 +134,15 @@ function Curriculum() {
               id: oldLessons[activeLesson].isCreate
                 ? null
                 : oldLessons[activeLesson].id,
-                video:oldLessons[activeLesson].video ?? null,
-                pdf:oldLessons[activeLesson].pdf ?? null,
+              video: oldLessons[activeLesson].video ?? null,
+              pdf: oldLessons[activeLesson].pdf ?? null,
+              type: oldLessons[activeLesson].type ?? null
             },
             {
               onSuccess: (data: any) => {
                 courseLessonSuccess(data);
                 oldLessons[activeLesson].isCreate = false;
+                setFieldValue('lessons', oldLessons);
               }
             }
           );
@@ -160,9 +163,21 @@ function Curriculum() {
 
               return item;
             });
-            console.log('newChapters', newChapters);
 
             setFieldValue('chapters', orderBy(newChapters, ['orderNo']));
+
+            let allLessons: any = [];
+
+            course.chapters.forEach((item: any) => {
+              allLessons = [...allLessons, ...item.lessons];
+            });
+            let newLessons = allLessons.map((item: any) => {
+              item['isCreate'] = false;
+
+              return item;
+            });
+
+            setFieldValue('lessons', orderBy(newLessons, ['orderNo']));
           } else {
             setFieldValue(
               'chapters',
@@ -210,7 +225,8 @@ function Curriculum() {
                             sx={{
                               borderRadius: '10px',
                               minHeight: '132px',
-                              padding: '23px'
+                              padding: '23px',
+                              overflow: 'auto'
                             }}
                           >
                             <Box
@@ -261,7 +277,11 @@ function Curriculum() {
                                         <Typography
                                           textTransform={'capitalize'}
                                         >
-                                          {lesson?.title}
+                                          {!lesson?.type
+                                            ? 'Lesson' + values.lessons.length
+                                            : lesson?.video.title
+                                            ? lesson?.video.title
+                                            : lesson?.video[0]?.title}
                                         </Typography>
                                       </Button>
                                     </Box>
@@ -278,7 +298,6 @@ function Curriculum() {
                                         {
                                           id: 'lesson' + uniqueId(),
                                           type: null,
-                                          title: `Untitled Lesson `,
                                           orderNo: values.lessons.length + 1,
                                           chapterId: item?.id,
                                           isCreate: true
@@ -375,7 +394,7 @@ function Curriculum() {
                                 oldLessons[activeLesson].type = 'video';
                                 oldLessons[activeLesson].video = {
                                   title: '',
-                                  url: ''
+                                  videoUrl: ''
                                 };
 
                                 setFieldValue('lessons', oldLessons);
@@ -502,7 +521,12 @@ export const CardContent = ({
 };
 export const ActionCard = ({ title, info, Img }: any) => {
   return (
-    <Box display={'flex'} alignItems={'center'} gap={'18px'}>
+    <Box
+      display={'flex'}
+      alignItems={'center'}
+      gap={'18px'}
+      sx={{ cursor: 'pointer' }}
+    >
       <Box
         sx={{
           background: '#fff',
