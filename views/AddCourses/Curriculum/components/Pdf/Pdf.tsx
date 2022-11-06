@@ -42,19 +42,30 @@ function Pdf({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${activeLesson}.title`}
+              name={`lessons.${activeLesson}.pdf.title`}
+              fullWidth
+              placeholder="Select a video file "
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <FormLabel>
+              <StyledTypo1>Url</StyledTypo1>
+            </FormLabel>
+            <Field
+              component={TextField}
+              name={`lessons.${activeLesson}.pdf.url`}
               fullWidth
               placeholder="Select a video file "
             />
           </Grid>
 
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <Upload
               type="pdf"
               infoText="You can upload files with the extension: pdf
 There is a file size limit of 25mb"
             />
-          </Grid>
+          </Grid> */}
         </Grid>
       </Card>
     </Wrapper>

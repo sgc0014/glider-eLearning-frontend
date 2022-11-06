@@ -18,6 +18,16 @@ export const createCourse = async (params: any) => {
   const { data } = await instance.post('/course/create', params);
   return data;
 };
+
+export const updateCourse = async (params: any) => {
+  const { data } = await instance.post(`/course/${params?.id}/update`, params);
+  return data;
+};
+
+export const deleteCourse = async (id: any) => {
+  const { data } = await instance.post(`/course/${id}/delete`);
+  return data;
+};
 //Course
 
 //Chapter

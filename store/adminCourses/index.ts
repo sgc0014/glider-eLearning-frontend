@@ -12,6 +12,10 @@ const adminCoursesModel = {
   fetchCourseDetailsSuccess: action((state: any, payload) => {
     state.course = payload[0];
   }),
+  courseDeleteSuccess: action((state: any, payload) => {
+    state.course = {};
+    state.courses = state.courses.filter((item: any) => item.id !== payload.id);
+  }),
 
   chapters: [],
   fetchChapterSuccess: action((state: any, payload) => {

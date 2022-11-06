@@ -1,9 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchCourseDetails } from 'api/api';
-import { useStoreActions } from 'easy-peasy';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 
 const useFetchCourseDetails = (props: any) => {
   const courseId = props.courseId ?? '';
+
+  const { course } = useStoreState((state: any) => state.adminCourses);
+
   const { fetchCourseDetailsSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
@@ -15,7 +19,8 @@ const useFetchCourseDetails = (props: any) => {
 
     onSuccess: (data) => {
       fetchCourseDetailsSuccess(data);
-    }
+    },
+    enabled: isEmpty(course) || courseId !== course?.id
   });
 
   return { isLoading, error, data };

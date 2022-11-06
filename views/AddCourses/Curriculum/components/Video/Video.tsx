@@ -38,10 +38,14 @@ function Video({
   chapters: any;
   values: any;
   submitForm: any;
-  activeLesson:any
+  activeLesson: any;
 }) {
   return (
-    <Wrapper submitForm={submitForm} values={values} handleDelete={handleDelete}>
+    <Wrapper
+      submitForm={submitForm}
+      values={values}
+      handleDelete={handleDelete}
+    >
       <Card>
         <Grid container spacing={2}>
           <Grid item xs={12}>
@@ -50,12 +54,23 @@ function Video({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${activeLesson}.title`}
+              name={`lessons.${activeLesson}.video.title`}
               fullWidth
               placeholder="Select a video file "
             />
           </Grid>
           <Grid item xs={12}>
+            <FormLabel>
+              <StyledTypo1>URL</StyledTypo1>
+            </FormLabel>
+            <Field
+              component={TextField}
+              name={`lessons.${activeLesson}.video.url`}
+              fullWidth
+              placeholder="Select a video file "
+            />
+          </Grid>
+          {/* <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Videos from your library</StyledTypo1>
             </FormLabel>
@@ -68,7 +83,7 @@ function Video({
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />
-          </Grid>
+          </Grid> */}
         </Grid>
       </Card>
     </Wrapper>

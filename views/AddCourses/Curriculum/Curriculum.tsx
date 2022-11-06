@@ -126,13 +126,15 @@ function Curriculum() {
           delete oldLessons[activeLesson].id;
           lessonMutation.mutate(
             {
-              courseId: courseId,
+              chapterId: oldLessons[activeLesson].chapterId,
               orderNo: oldLessons[activeLesson].orderNo,
               title: oldLessons[activeLesson].title,
               isCreate: oldLessons[activeLesson].isCreate,
               id: oldLessons[activeLesson].isCreate
                 ? null
-                : oldLessons[activeLesson].id
+                : oldLessons[activeLesson].id,
+                video:oldLessons[activeLesson].video ?? null,
+                pdf:oldLessons[activeLesson].pdf ?? null,
             },
             {
               onSuccess: (data: any) => {
@@ -278,7 +280,6 @@ function Curriculum() {
                                           type: null,
                                           title: `Untitled Lesson `,
                                           orderNo: values.lessons.length + 1,
-                                          videoUrl: '',
                                           chapterId: item?.id,
                                           isCreate: true
                                         }
@@ -372,6 +373,11 @@ function Curriculum() {
                               if (activeLesson !== null) {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'video';
+                                oldLessons[activeLesson].video = {
+                                  title: '',
+                                  url: ''
+                                };
+
                                 setFieldValue('lessons', oldLessons);
                               }
                             }}
@@ -398,6 +404,11 @@ function Curriculum() {
                               if (activeLesson !== null) {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'pdf';
+                                oldLessons[activeLesson].pdf = {
+                                  title: '',
+                                  url: ''
+                                };
+
                                 setFieldValue('lessons', oldLessons);
                               }
                             }}

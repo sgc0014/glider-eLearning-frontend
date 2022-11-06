@@ -1,10 +1,13 @@
-import Admin from 'layouts/Admin';
-import Dashboard from 'views/Admin/Dashboard';
+import { Container } from '@mui/system';
+import Courses from 'views/Courses';
+import Main from 'layouts/main';
 
-export default function DashboardPage() {
+export default function CoursesPage() {
   return (
-    <Admin>
-      <Dashboard />
-    </Admin>
+    <Main>
+      <Container maxWidth={'lg'}>
+        <Courses />
+      </Container>
+    </Main>
   );
 }
