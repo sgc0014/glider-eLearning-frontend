@@ -5,7 +5,12 @@ const instance = axios.create({
 });
 //Course
 export const fetchCourse = async () => {
-  const { data } = await instance.get('/course');
+  const { data } = await instance.get('/course/list');
+  return data;
+};
+
+export const fetchCourseDetails = async (id: string) => {
+  const { data } = await instance.get(`/course/${id}/details`);
   return data;
 };
 
@@ -17,7 +22,7 @@ export const createCourse = async (params: any) => {
 
 //Chapter
 export const fetchCourseChapter = async (courseId: any) => {
-  const { data } = await instance.get('/chapter/' + courseId);
+  const { data } = await instance.get(`/chapter/${courseId}`);
   return data;
 };
 
@@ -28,8 +33,15 @@ export const createChapter = async (params: any) => {
   );
   return data;
 };
-//Chapter
 
+export const updateChapter = async (params: any) => {
+  const { data } = await axios.post(
+    process.env.API_URL + '/chapter/update',
+    params
+  );
+  return data;
+};
+//Chapter
 
 //Lessons
 export const fetchLesons = async (chapterId: any) => {
@@ -38,6 +50,11 @@ export const fetchLesons = async (chapterId: any) => {
 };
 
 export const createLesson = async (params: any) => {
-  const { data } = await instance.post('/lesson/create', params);
+  const { data } = await instance.post('/lesson', params);
+  return data;
+};
+
+export const updateLesson = async (params: any) => {
+  const { data } = await instance.post('/lesson/update', params);
   return data;
 };

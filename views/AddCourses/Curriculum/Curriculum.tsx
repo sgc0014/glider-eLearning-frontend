@@ -16,12 +16,18 @@ import Video from './components/Video';
 import Wrapper from './components/Wrapper';
 
 import { TextField } from 'formik-mui';
-import { isEmpty, uniqueId } from 'lodash';
+import { isEmpty, orderBy, uniqueId } from 'lodash';
 import { useRouter } from 'next/router';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { useMutation } from '@tanstack/react-query';
-import { createChapter, createLesson } from 'api/api';
+import {
+  createChapter,
+  createLesson,
+  updateChapter,
+  updateLesson
+} from 'api/api';
 import useFetchChapter from 'hooks/useFetchChapter';
+import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -40,24 +46,32 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
 function Curriculum() {
   const router = useRouter();
   const courseId = router.query.slug;
-  console.log(router.query);
 
-  useFetchChapter({ id: courseId });
+  useFetchCourseDetails({ courseId: courseId });
 
-  const { chapters } = useStoreState((actions: any) => actions.adminCourses);
-  const { courseCreateSuccess } = useStoreActions(
+  const { chapters, course } = useStoreState(
+    (state: any) => state.adminCourses
+  );
+  const { courseCreateSuccess, courseLessonSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
 
-  const mutation: any = useMutation({
-    mutationFn: (params) => {
-      return createChapter(params);
+  const chapterMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      console.log(params);
+      if (params?.isCreate) {
+        return createChapter(params);
+      }
+      return updateChapter(params);
     }
   });
 
-  const createLessonMutation: any = useMutation({
-    mutationFn: (params) => {
-      return createLesson(params);
+  const lessonMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      if (params?.isCreate) {
+        return createLesson(params);
+      }
+      return updateLesson(params);
     }
   });
 
@@ -71,9 +85,9 @@ function Curriculum() {
       initialValues={{
         chapters: [
           {
-            id: uniqueId(),
+            id: 'course' + uniqueId() + uniqueId(),
             title: 'Untitled Chapter 1',
-            order: 1,
+            orderNo: 1,
             lessons: [],
             isCreate: true
           }
@@ -83,13 +97,16 @@ function Curriculum() {
       onSubmit={(values, { setSubmitting, setFieldValue }) => {
         if (activeChapter !== null) {
           let oldChapters = values.chapters;
-          console.log('create chapter', oldChapters[activeChapter]);
-
-          mutation.mutate(
+          console.log(activeChapter, oldChapters);
+          chapterMutation.mutate(
             {
               courseId: courseId,
-              order: oldChapters[activeChapter].order,
-              title: oldChapters[activeChapter].title
+              orderNo: oldChapters[activeChapter].orderNo,
+              title: oldChapters[activeChapter].title,
+              isCreate: oldChapters[activeChapter].isCreate,
+              id: oldChapters[activeChapter].isCreate
+                ? null
+                : oldChapters[activeChapter].id
             },
             {
               onSuccess: (data: any) => {
@@ -103,14 +120,27 @@ function Curriculum() {
 
           setActiveChapter(null);
         } else {
-          let oldLessons = values.lessons;
-          console.log('create chapter', oldLessons[activeLesson]);
-          // oldLessons[activeLesson].isCreate = false;
+          let oldLessons: any = values.lessons;
 
           setFieldValue('lessons', oldLessons);
-          mutation.mutate(oldLessons[activeLesson], {
-            onSuccess: (data: any) => {}
-          });
+          delete oldLessons[activeLesson].id;
+          lessonMutation.mutate(
+            {
+              courseId: courseId,
+              orderNo: oldLessons[activeLesson].orderNo,
+              title: oldLessons[activeLesson].title,
+              isCreate: oldLessons[activeLesson].isCreate,
+              id: oldLessons[activeLesson].isCreate
+                ? null
+                : oldLessons[activeLesson].id
+            },
+            {
+              onSuccess: (data: any) => {
+                courseLessonSuccess(data);
+                oldLessons[activeLesson].isCreate = false;
+              }
+            }
+          );
         }
         setSubmitting(false);
       }}
@@ -120,11 +150,17 @@ function Curriculum() {
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
-          if (!!chapters.length) {
-            let newChapters = chapters.map(
-              (item: any) => (item['isCreate'] = false)
-            );
-            setFieldValue('chapters', newChapters);
+          console.log('course', course);
+
+          if (!isEmpty(course) && !isEmpty(course.chapters)) {
+            let newChapters = course.chapters.map((item: any) => {
+              item['isCreate'] = false;
+
+              return item;
+            });
+            console.log('newChapters', newChapters);
+
+            setFieldValue('chapters', orderBy(newChapters, ['orderNo']));
           } else {
             setFieldValue(
               'chapters',
@@ -133,14 +169,15 @@ function Curriculum() {
                 {
                   id: uniqueId(),
                   title: 'Untitled Chapter 1',
-                  order: 1,
+                  orderNo: 1,
                   lessons: [],
                   isCreate: true
                 }
               ]
             );
           }
-        }, [chapters]);
+        }, [course]);
+        console.log(activeChapter, activeChapter);
 
         return (
           <Form>
@@ -198,7 +235,7 @@ function Curriculum() {
                               {values?.lessons &&
                                 values?.lessons
                                   .filter(
-                                    (elem: any) => elem.parentId === item.id
+                                    (elem: any) => elem.chapterId === item.id
                                   )
                                   .map((lesson: any, i) => (
                                     <Box
@@ -216,14 +253,13 @@ function Curriculum() {
                                             );
                                           lessonIndex !== -1 &&
                                             setActiveLesson(lessonIndex);
+                                          setActiveChapter(null);
                                         }}
                                       >
                                         <Typography
                                           textTransform={'capitalize'}
                                         >
-                                          {lesson?.title
-                                            ? lesson?.title
-                                            : lesson?.name}
+                                          {lesson?.title}
                                         </Typography>
                                       </Button>
                                     </Box>
@@ -238,13 +274,13 @@ function Curriculum() {
                                       setFieldValue('lessons', [
                                         ...values.lessons,
                                         {
-                                          id: uniqueId(),
+                                          id: 'lesson' + uniqueId(),
                                           type: null,
-                                          name: `Untitled Lesson `,
-                                          title: '',
-                                          order: values.lessons.length + 1,
+                                          title: `Untitled Lesson `,
+                                          orderNo: values.lessons.length + 1,
                                           videoUrl: '',
-                                          parentId: item?.id
+                                          chapterId: item?.id,
+                                          isCreate: true
                                         }
                                       ]);
                                     }}
@@ -269,12 +305,12 @@ function Curriculum() {
                           variant={'contained'}
                           onClick={() =>
                             arrayHelpers.push({
-                              id: uniqueId(),
+                              id: 'course' + uniqueId(),
                               lessons: [],
                               title: `Untitled Chapter ${
                                 values.chapters.length + 1
                               }`,
-                              order: values.chapters.length + 1,
+                              orderNo: values.chapters.length + 1,
                               isCreate: true,
                               courseId: courseId
                             })

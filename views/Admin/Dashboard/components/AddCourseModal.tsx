@@ -86,6 +86,7 @@ function AddCourseModal() {
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
+        
       >
         <Formik
           initialValues={{
@@ -107,7 +108,7 @@ function AddCourseModal() {
             } catch (error) {}
           }}
         >
-          {(props: FormikProps<any>) => (
+          {({ isSubmitting }: FormikProps<any>) => (
             <Box
               maxWidth={'817px'}
               padding={'20px 0'}
@@ -246,7 +247,7 @@ function AddCourseModal() {
                             sx={{ margin: '0 0 auto auto' }}
                             type="submit"
                           >
-                            Save
+                            {isSubmitting ? 'Loading' : 'Save'}
                           </Button>
                         </Box>
                       </Grid>

@@ -8,6 +8,7 @@ const useFetchCourse = (props = null) => {
   );
 
   const { isLoading, isError, data, error } = useQuery({
+    queryKey: ['fetchCourse'],
     queryFn: () => {
       return fetchCourse();
     },
