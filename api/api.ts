@@ -38,18 +38,12 @@ export const fetchCourseChapter = async (courseId: any) => {
 };
 
 export const createChapter = async (params: any) => {
-  const { data } = await axios.post(
-    process.env.API_URL + '/chapter/create',
-    params
-  );
+  const { data } = await instance.post('/chapter/create', params);
   return data;
 };
 
 export const updateChapter = async (params: any) => {
-  const { data } = await axios.post(
-    process.env.API_URL + '/chapter/update',
-    params
-  );
+  const { data } = await instance.post('/chapter/update', params);
   return data;
 };
 //Chapter
