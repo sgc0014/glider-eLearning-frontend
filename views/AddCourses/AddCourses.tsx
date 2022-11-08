@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import { Box, BoxProps, styled, TypographyProps } from '@mui/system';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 import Curriculum from './Curriculum';
 import Publish from './Publish';
@@ -47,14 +48,17 @@ export default function AddCourses() {
         justifyContent={'space-between'}
       >
         <Box display={'flex'} alignItems={'center'} gap={'16px'}>
-          <IconButton>
-            <Image
-              width={'18px'}
-              height={'18px'}
-              src={'/images/close.svg'}
-              alt={'close'}
-            />
-          </IconButton>
+          <Link href={'/dashboard'}>
+            <IconButton>
+              <Image
+                width={'18px'}
+                height={'18px'}
+                src={'/images/close.svg'}
+                alt={'close'}
+              />
+            </IconButton>
+          </Link>
+
           <Divider sx={{ width: '1px', height: '22px', background: '#fff' }} />
           <StyledTypo>Courses</StyledTypo>
         </Box>

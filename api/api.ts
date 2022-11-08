@@ -1,0 +1,70 @@
+import axios from 'axios';
+
+const instance = axios.create({
+  baseURL: process.env.API_URL
+});
+//Course
+export const fetchCourse = async () => {
+  const { data } = await instance.get('/course/list');
+  return data;
+};
+
+export const fetchCourseDetails = async (id: string) => {
+  const { data } = await instance.get(`/course/${id}/details`);
+  return data;
+};
+
+export const createCourse = async (params: any) => {
+  const { data } = await instance.post('/course/create', params);
+  return data;
+};
+
+export const updateCourse = async (params: any) => {
+  const { data } = await instance.post(`/course/${params?.id}/update`, params);
+  return data;
+};
+
+export const deleteCourse = async (id: any) => {
+  const { data } = await instance.post(`/course/${id}/delete`);
+  return data;
+};
+//Course
+
+//Chapter
+export const fetchCourseChapter = async (courseId: any) => {
+  const { data } = await instance.get(`/chapter/${courseId}`);
+  return data;
+};
+
+export const createChapter = async (params: any) => {
+  const { data } = await axios.post(
+    process.env.API_URL + '/chapter/create',
+    params
+  );
+  return data;
+};
+
+export const updateChapter = async (params: any) => {
+  const { data } = await axios.post(
+    process.env.API_URL + '/chapter/update',
+    params
+  );
+  return data;
+};
+//Chapter
+
+//Lessons
+export const fetchLesons = async (chapterId: any) => {
+  const { data } = await instance.get('/lesson/' + chapterId);
+  return data;
+};
+
+export const createLesson = async (params: any) => {
+  const { data } = await instance.post('/lesson/create', params);
+  return data;
+};
+
+export const updateLesson = async (params: any) => {
+  const { data } = await instance.post('/lesson/update', params);
+  return data;
+};

@@ -1,10 +1,15 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import { ThemeProvider } from '@mui/material';
+import {
+  QueryClient,
+  QueryClientProvider
+} from '@tanstack/react-query';
+import { StoreProvider } from 'easy-peasy';
 import Head from 'next/head';
-import { ThemeProvider, createTheme } from '@mui/material';
-import CssBaseline from '@mui/material/CssBaseline';
-import theme from '../styles/theme';
+import PropTypes from 'prop-types';
+import React from 'react';
+import store from 'store';
 import '../styles/globals.css';
+import theme from '../styles/theme';
 
 export default function MyApp(props: any) {
   const { Component, pageProps } = props;
@@ -17,7 +22,8 @@ export default function MyApp(props: any) {
     }
   }, []);
 
-  const muiTheme = createTheme();
+
+  const queryClient = new QueryClient()
 
   return (
     <React.Fragment>
@@ -29,7 +35,11 @@ export default function MyApp(props: any) {
         />
       </Head>
       <ThemeProvider theme={theme}>
-        <Component {...pageProps} />
+        <QueryClientProvider client={queryClient}>
+        <StoreProvider store={store}>
+          <Component {...pageProps} />
+          </StoreProvider>
+          </QueryClientProvider>
       </ThemeProvider>
     </React.Fragment>
   );

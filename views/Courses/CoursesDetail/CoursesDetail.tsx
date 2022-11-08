@@ -15,7 +15,7 @@ import {
   Typography,
   TypographyProps
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { makeStyles, styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
 import CardList from 'components/CardList';
 import Image from 'next/image';
@@ -58,11 +58,22 @@ const StyledTextField = styled(TextField)<TextFieldProps>(({ theme }) => ({
   color: '#494949',
   fontFamily: 'Hind'
 }));
+const StyledPlayer = styled(ReactPlayer)`
+  .player-wrapper {
+    position: relative;
+    padding-top: 56.25%; /* 720 / 1280 = 0.5625 */
+  }
 
+  .react-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+`;
 export default function Courses() {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
-
+  const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -71,26 +82,25 @@ export default function Courses() {
       <Box width={'100%'}>
         <Box display={'flex'}>
           <Box width={'100%'}>
-            {/* <ReactPlayer
-          ref={this.ref}
-          className="react-player"
-          width="100%"
-          height="100%"
-          controls={true}
-          onReady={() => console.log('onReady')}
-          onStart={() => console.log('onStart')}
-          onBuffer={() => console.log('onBuffer')}
-          onSeek={(e) => console.log('onSeek', e)}
-          onError={(e) => console.log('onError', e)}
-        /> */}
-            <Box width={'100%'} height={'458px'} position={'relative'}>
+            <StyledPlayer
+              width="1000px"
+              height="100%"
+              controls={true}
+              onReady={() => console.log('onReady')}
+              onStart={() => console.log('onStart')}
+              onBuffer={() => console.log('onBuffer')}
+              onSeek={(e) => console.log('onSeek', e)}
+              onError={(e) => console.log('onError', e)}
+              url={'https://player.vimeo.com/video/76979871?h=8272103f6e'}
+            />
+            {/* <Box width={'100%'} height={'458px'} position={'relative'}>
               <Image
                 layout="fill"
                 src={'/images/test.png'}
                 alt={'thumbnail'}
                 objectFit={'cover'}
               />
-            </Box>
+            </Box> */}
             <StyledBox width={'100%'} height={'111px'}>
               <Box
                 display={'flex'}

@@ -35,7 +35,12 @@ const palette: PaletteOptions = {
     '100': '#333333',
     '200': '#4F4F4F',
     '300': '#828282',
-    '400': '#BDBDBD'
+    '400': '#BDBDBD',
+    '500': '#6B6B6B',
+    '600': '#EDEDED',
+    '700': '#D9D9D9'
+    ,
+
   },
   error: {
     main: '#FF0000 '

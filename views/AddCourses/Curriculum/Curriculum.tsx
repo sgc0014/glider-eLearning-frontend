@@ -1,3 +1,4 @@
+import AddIcon from '@mui/icons-material/Add';
 import {
   Box,
   Button,
@@ -7,12 +8,26 @@ import {
   Typography,
   TypographyProps
 } from '@mui/material';
-import React from 'react';
-import AddIcon from '@mui/icons-material/Add';
+import { Field, FieldArray, Form, Formik } from 'formik';
 import Image from 'next/image';
-import { Formik, Form, Field } from 'formik';
-import Video from './components/Video';
+import React from 'react';
 import Pdf from './components/Pdf';
+import Video from './components/Video';
+import Wrapper from './components/Wrapper';
+
+import { TextField } from 'formik-mui';
+import { isEmpty, orderBy, uniqueId } from 'lodash';
+import { useRouter } from 'next/router';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { useMutation } from '@tanstack/react-query';
+import {
+  createChapter,
+  createLesson,
+  updateChapter,
+  updateLesson
+} from 'api/api';
+import useFetchChapter from 'hooks/useFetchChapter';
+import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -29,147 +44,489 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function Curriculum() {
+  const router = useRouter();
+  const courseId = router.query.slug;
+
+  useFetchCourseDetails({ courseId: courseId });
+
+  const { chapters, course } = useStoreState(
+    (state: any) => state.adminCourses
+  );
+  const { courseCreateSuccess, courseLessonSuccess } = useStoreActions(
+    (actions: any) => actions.adminCourses
+  );
+
+  const chapterMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      console.log(params);
+      if (params?.isCreate) {
+        return createChapter(params);
+      }
+      return updateChapter(params);
+    }
+  });
+
+  const lessonMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      console.log('params', params);
+      if (params?.isCreate) {
+        return createLesson(params);
+      }
+      return updateLesson(params);
+    }
+  });
+
+  const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
+  const [activeLesson, setActiveLesson] = React.useState<number>(0);
+
+  const handleDelete = () => {};
+
   return (
     <Formik
       initialValues={{
-        lessons: [
+        chapters: [
           {
-            type: ''
+            id: 'course' + uniqueId() + uniqueId(),
+            title: 'Untitled Chapter 1',
+            orderNo: 1,
+            lessons: [],
+            isCreate: true
           }
-        ]
+        ],
+        lessons: []
       }}
-      onSubmit={(values, { setSubmitting }) => {}}
-    >
-      <Box display={'flex'}>
-        <Box
-          minHeight={'487px'}
-          borderRight={'1px solid #E0E0E0'}
-          flex={0.4}
-          display={'flex'}
-          flexDirection={'column'}
-          justifyContent={'space-between'}
-        >
-          <Box p={'25px 50px 20px 20px'}>
-            <Card
-              elevation={0}
-              sx={{
-                borderRadius: '10px',
-                height: '132px',
-                padding: '23px'
-              }}
-            >
-              <Box
-                width={'100%'}
-                height="100%"
-                display={'flex'}
-                flexDirection={'column'}
-                justifyContent={'space-between'}
-              >
-                <Box
-                  display={'flex'}
-                  alignItems={'center'}
-                  justifyContent={'space-between'}
-                >
-                  <Typography>Draft</Typography>
-                  <Typography>Chapter 1</Typography>
-                </Box>
-                <Box>
-                  <Button
-                    startIcon={<AddIcon />}
-                    sx={{ borderRadius: '0', width: '166px' }}
-                    variant={'contained'}
-                  >
-                    ADD LESSON
-                  </Button>
-                </Box>
-              </Box>
-            </Card>
-          </Box>
+      onSubmit={(values, { setSubmitting, setFieldValue }) => {
+        if (activeChapter !== null) {
+          let oldChapters = values.chapters;
+          console.log(activeChapter, oldChapters);
+          chapterMutation.mutate(
+            {
+              courseId: courseId,
+              orderNo: oldChapters[activeChapter].orderNo,
+              title: oldChapters[activeChapter].title,
+              isCreate: oldChapters[activeChapter].isCreate,
+              id: oldChapters[activeChapter].isCreate
+                ? null
+                : oldChapters[activeChapter].id
+            },
+            {
+              onSuccess: (data: any) => {
+                courseCreateSuccess(data);
+                oldChapters[activeChapter].isCreate = false;
 
-          <Box
-            display={'flex'}
-            justifyContent={'center'}
-            p={'18px 0'}
-            borderTop={'1px solid #E0E0E0'}
-          >
-            <Button
-              sx={{ width: '313px', margin: '0 auto' }}
-              variant={'contained'}
-            >
-              ADD LESSON
-            </Button>
-          </Box>
-        </Box>
-        <Box flex={0.6} p={'20px 36px'}>
-          <Pdf />
-        </Box>
-        {/* <Box flex={0.6} p={'20px 36px'}>
-          <Box
-            display={'flex'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            mb={'45px'}
-          >
-            <StyledTypo1>Lessons</StyledTypo1>
-            <Button sx={{ background: '#fff' }}>
-              <StyledTypo1>Lessons</StyledTypo1>
-            </Button>
-          </Box>
-          <Box mb={'45px'}>
-            <StyledTypo1>Deliver learning content</StyledTypo1>
-          </Box>
-          <Grid container spacing={1}>
-            <Grid item xs={6}>
-              <ActionCard
-                title={'Video'}
-                info={'Easily upload and display your video content in Glider'}
-                Img={
-                  <Image
-                    src={'/images/video.svg'}
-                    width={'35px'}
-                    height={'20px'}
-                    alt={'video'}
-                  />
+                setFieldValue('chapters', oldChapters);
+              }
+            }
+          );
+
+          setActiveChapter(null);
+        } else {
+          let oldLessons: any = values.lessons;
+
+          setFieldValue('lessons', oldLessons);
+          delete oldLessons[activeLesson].id;
+          lessonMutation.mutate(
+            {
+              chapterId: oldLessons[activeLesson].chapterId,
+              orderNo: oldLessons[activeLesson].orderNo,
+              title: oldLessons[activeLesson].title,
+              isCreate: oldLessons[activeLesson].isCreate,
+              id: oldLessons[activeLesson].isCreate
+                ? null
+                : oldLessons[activeLesson].id,
+              video: oldLessons[activeLesson].video ?? null,
+              pdf: oldLessons[activeLesson].pdf ?? null,
+              type: oldLessons[activeLesson].type ?? null
+            },
+            {
+              onSuccess: (data: any) => {
+                courseLessonSuccess(data);
+                oldLessons[activeLesson].isCreate = false;
+                setFieldValue('lessons', oldLessons);
+              }
+            }
+          );
+        }
+        setSubmitting(false);
+      }}
+    >
+      {({ values, setFieldValue, submitForm, errors }) => {
+        console.log(values);
+
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        React.useEffect(() => {
+          console.log('course', course);
+
+          if (!isEmpty(course) && !isEmpty(course.chapters)) {
+            let newChapters = course.chapters.map((item: any) => {
+              item['isCreate'] = false;
+
+              return item;
+            });
+
+            setFieldValue('chapters', orderBy(newChapters, ['orderNo']));
+
+            let allLessons: any = [];
+
+            course.chapters.forEach((item: any) => {
+              allLessons = [...allLessons, ...item.lessons];
+            });
+            let newLessons = allLessons.map((item: any) => {
+              item['isCreate'] = false;
+
+              return item;
+            });
+
+            setFieldValue('lessons', orderBy(newLessons, ['orderNo']));
+          } else {
+            setFieldValue(
+              'chapters',
+
+              [
+                {
+                  id: uniqueId(),
+                  title: 'Untitled Chapter 1',
+                  orderNo: 1,
+                  lessons: [],
+                  isCreate: true
                 }
-              />
-            </Grid>
-            <Grid item xs={6}>
-              <ActionCard
-                title={'Pdf'}
-                info={'Easily upload and display your video content in Glider'}
-                Img={
-                  <Image
-                    src={'/images/pdf.svg'}
-                    width={'30px'}
-                    height={'35px'}
-                    alt={'video'}
-                  />
-                }
-              />
-            </Grid>
-            <Grid item xs={6}>
-              <ActionCard
-                title={'Quiz'}
-                info={'Easily upload and display your video content in Glider'}
-                Img={
-                  <Image
-                    src={'/images/quiz.svg'}
-                    width={'32px'}
-                    height={'32px'}
-                    alt={'video'}
-                  />
-                }
-              />
-            </Grid>
-          </Grid>
-        </Box> */}
-      </Box>
+              ]
+            );
+          }
+        }, [course]);
+        console.log(activeChapter, activeChapter);
+
+        return (
+          <Form>
+            <FieldArray
+              name="chapters"
+              render={(arrayHelpers) => (
+                <div>
+                  <Box display={'flex'}>
+                    <Box
+                      borderRight={'1px solid #E0E0E0'}
+                      flex={0.4}
+                      display={'flex'}
+                      flexDirection={'column'}
+                      sx={{ minWidth: '34%' }}
+                    >
+                      <Box
+                        p={'25px 50px 20px 20px'}
+                        display={'flex'}
+                        flexDirection={'column'}
+                        gap={'10px'}
+                        height={'387px'}
+                        overflow={'auto'}
+                      >
+                        {values.chapters.map((item: any, index: any) => (
+                          <Card
+                            key={item?.id}
+                            elevation={0}
+                            sx={{
+                              borderRadius: '10px',
+                              minHeight: '132px',
+                              padding: '23px',
+                              overflow: 'auto'
+                            }}
+                          >
+                            <Box
+                              width={'100%'}
+                              height="100%"
+                              display={'flex'}
+                              flexDirection={'column'}
+                              justifyContent={'space-between'}
+                            >
+                              <Box
+                                display={'flex'}
+                                alignItems={'center'}
+                                justifyContent={'space-between'}
+                                sx={{ cursor: 'pointer' }}
+                                onClick={() => setActiveChapter(index)}
+                              >
+                                <Typography>Draft</Typography>
+                                <Typography>
+                                  {item?.title
+                                    ? item?.title
+                                    : `Chapter ${index + 1}`}
+                                </Typography>
+                              </Box>
+                              {values?.lessons &&
+                                values?.lessons
+                                  .filter(
+                                    (elem: any) => elem.chapterId === item.id
+                                  )
+                                  .map((lesson: any, i) => (
+                                    <Box
+                                      mt={'10px'}
+                                      mb={'10px'}
+                                      key={lesson?.id}
+                                    >
+                                      <Button
+                                        onClick={() => {
+                                          // setFieldValue('activeLesson', i);
+                                          const lessonIndex =
+                                            values?.lessons.findIndex(
+                                              (elem: any) =>
+                                                elem.id === lesson.id
+                                            );
+                                          lessonIndex !== -1 &&
+                                            setActiveLesson(lessonIndex);
+                                          setActiveChapter(null);
+                                        }}
+                                      >
+                                        <Typography
+                                          textTransform={'capitalize'}
+                                        >
+                                          {!lesson?.type
+                                            ? 'Lesson' + values.lessons.length
+                                            : lesson?.video.title
+                                            ? lesson?.video.title
+                                            : lesson?.video[0]?.title}
+                                        </Typography>
+                                      </Button>
+                                    </Box>
+                                  ))}
+                              {!item.isCreate && (
+                                <Box>
+                                  <Button
+                                    startIcon={<AddIcon />}
+                                    sx={{ borderRadius: '0', width: '166px' }}
+                                    variant={'contained'}
+                                    onClick={() => {
+                                      setFieldValue('lessons', [
+                                        ...values.lessons,
+                                        {
+                                          id: 'lesson' + uniqueId(),
+                                          type: null,
+                                          orderNo: values.lessons.length + 1,
+                                          chapterId: item?.id,
+                                          isCreate: true
+                                        }
+                                      ]);
+                                    }}
+                                  >
+                                    ADD LESSON
+                                  </Button>
+                                </Box>
+                              )}
+                            </Box>
+                          </Card>
+                        ))}
+                      </Box>
+
+                      <Box
+                        display={'flex'}
+                        justifyContent={'center'}
+                        p={'18px 0'}
+                        borderTop={'1px solid #E0E0E0'}
+                      >
+                        <Button
+                          sx={{ width: '313px', margin: '0 auto' }}
+                          variant={'contained'}
+                          onClick={() =>
+                            arrayHelpers.push({
+                              id: 'course' + uniqueId(),
+                              lessons: [],
+                              title: `Untitled Chapter ${
+                                values.chapters.length + 1
+                              }`,
+                              orderNo: values.chapters.length + 1,
+                              isCreate: true,
+                              courseId: courseId
+                            })
+                          }
+                        >
+                          ADD CHAPTER
+                        </Button>
+                      </Box>
+                    </Box>
+                    {activeChapter !== null ? (
+                      <Box flex={0.6} p={'20px 36px'}>
+                        <Wrapper
+                          submitForm={submitForm}
+                          values={values}
+                          handleClose={handleDelete}
+                        >
+                          <Field
+                            component={TextField}
+                            name={`chapters.${activeChapter}.title`}
+                            fullWidth
+                            placeholder="Select a video file "
+                          />
+                        </Wrapper>
+                      </Box>
+                    ) : values.lessons &&
+                      activeLesson !== null &&
+                      values.lessons[activeLesson] &&
+                      values.lessons[activeLesson]['type'] ? (
+                      <CardContent
+                        selected={values.lessons[activeLesson]}
+                        values={values}
+                        chapters={values.chapters}
+                        activeChapter={activeChapter}
+                        activeLesson={activeLesson}
+                        handleDelete={handleDelete}
+                        submitForm={submitForm}
+                      />
+                    ) : activeLesson !== null && !isEmpty(values.lessons) ? (
+                      <Box flex={0.6} p={'20px 36px'}>
+                        <Box
+                          display={'flex'}
+                          justifyContent={'space-between'}
+                          alignItems={'center'}
+                          mb={'45px'}
+                        >
+                          <StyledTypo1>Lessons</StyledTypo1>
+                          <Button sx={{ background: '#fff' }}>
+                            <StyledTypo1>Lessons</StyledTypo1>
+                          </Button>
+                        </Box>
+                        <Box mb={'45px'}>
+                          <StyledTypo1>Deliver learning content</StyledTypo1>
+                        </Box>
+                        <Grid container spacing={1}>
+                          <Grid
+                            item
+                            xs={6}
+                            onClick={() => {
+                              if (activeLesson !== null) {
+                                let oldLessons: any = values.lessons;
+                                oldLessons[activeLesson].type = 'video';
+                                oldLessons[activeLesson].video = {
+                                  title: '',
+                                  videoUrl: ''
+                                };
+
+                                setFieldValue('lessons', oldLessons);
+                              }
+                            }}
+                          >
+                            <ActionCard
+                              title={'Video'}
+                              info={
+                                'Easily upload and display your video content in Glider'
+                              }
+                              Img={
+                                <Image
+                                  src={'/images/video.svg'}
+                                  width={'35px'}
+                                  height={'20px'}
+                                  alt={'video'}
+                                />
+                              }
+                            />
+                          </Grid>
+                          <Grid
+                            item
+                            xs={6}
+                            onClick={() => {
+                              if (activeLesson !== null) {
+                                let oldLessons: any = values.lessons;
+                                oldLessons[activeLesson].type = 'pdf';
+                                oldLessons[activeLesson].pdf = {
+                                  title: '',
+                                  url: ''
+                                };
+
+                                setFieldValue('lessons', oldLessons);
+                              }
+                            }}
+                          >
+                            <ActionCard
+                              title={'Pdf'}
+                              info={
+                                'Easily upload and display your video content in Glider'
+                              }
+                              Img={
+                                <Image
+                                  src={'/images/pdf.svg'}
+                                  width={'30px'}
+                                  height={'35px'}
+                                  alt={'video'}
+                                />
+                              }
+                            />
+                          </Grid>
+                          <Grid item xs={6}>
+                            <ActionCard
+                              title={'Quiz'}
+                              info={
+                                'Easily upload and display your video content in Glider'
+                              }
+                              Img={
+                                <Image
+                                  src={'/images/quiz.svg'}
+                                  width={'32px'}
+                                  height={'32px'}
+                                  alt={'video'}
+                                />
+                              }
+                            />
+                          </Grid>
+                        </Grid>
+                      </Box>
+                    ) : (
+                      <EmptyCard />
+                    )}
+                  </Box>
+                </div>
+              )}
+            />
+          </Form>
+        );
+      }}
     </Formik>
   );
 }
+export const CardContent = ({
+  activeChapter,
+  chapters,
+  selected,
+  handleDelete,
+  values,
+  submitForm,
+  activeLesson
+}: {
+  selected: any;
+  activeChapter: number | null;
+  chapters: any;
+  handleDelete: any;
+  values: any;
+  submitForm: any;
+  activeLesson: any;
+}) => {
+  return (
+    <Box flex={0.6} p={'20px 36px'}>
+      {selected.type && selected.type === 'video' ? (
+        <Video
+          chapters={chapters}
+          activeChapterIndex={activeChapter}
+          activeLesson={activeLesson}
+          handleDelete={handleDelete}
+          values={values}
+          submitForm={submitForm}
+        />
+      ) : (
+        <Pdf
+          chapters={chapters}
+          activeChapterIndex={activeChapter}
+          handleDelete={handleDelete}
+          values={values}
+          submitForm={submitForm}
+          activeLesson={activeLesson}
+        />
+      )}
+    </Box>
+  );
+};
 export const ActionCard = ({ title, info, Img }: any) => {
   return (
-    <Box display={'flex'} alignItems={'center'} gap={'18px'}>
+    <Box
+      display={'flex'}
+      alignItems={'center'}
+      gap={'18px'}
+      sx={{ cursor: 'pointer' }}
+    >
       <Box
         sx={{
           background: '#fff',

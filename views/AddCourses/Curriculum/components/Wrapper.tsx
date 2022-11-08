@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Wrapper({ children, title }: any) {
+function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
   return (
     <Box>
       <Box
@@ -25,16 +25,26 @@ function Wrapper({ children, title }: any) {
           gap={'15px'}
           mt={'10px'}
         >
-          <FormGroup>
+          {/* <FormGroup>
             <FormControlLabel
               control={<Checkbox defaultChecked />}
               label="Draft"
             />
-          </FormGroup>
-          <Button variant="contained" color={'secondary'}>
-            Discard changes
+          </FormGroup> */}
+          <Button
+            variant="contained"
+            onClick={handleDelete}
+            color={'secondary'}
+          >
+            Delete
           </Button>
-          <Button variant="contained" color={'primary'}>
+          <Button
+            onClick={() => {
+              submitForm();
+            }}
+            variant="contained"
+            color={'primary'}
+          >
             Save
           </Button>
         </Box>
@@ -47,16 +57,22 @@ function Wrapper({ children, title }: any) {
         gap={'15px'}
         mt={'10px'}
       >
-        <FormGroup>
+        {/* <FormGroup>
           <FormControlLabel
             control={<Checkbox defaultChecked />}
             label="Draft"
           />
-        </FormGroup>
-        <Button variant="contained" color={'secondary'}>
-          Discard changes
+        </FormGroup> */}
+        <Button variant="contained" onClick={handleDelete} color={'secondary'}>
+          Delete
         </Button>
-        <Button variant="contained" color={'primary'}>
+        <Button
+          onClick={() => {
+            submitForm();
+          }}
+          variant="contained"
+          color={'primary'}
+        >
           Save
         </Button>
       </Box>
