@@ -28,6 +28,7 @@ import {
 } from 'api/api';
 import useFetchChapter from 'hooks/useFetchChapter';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import * as Yup from 'yup';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -95,6 +96,15 @@ function Curriculum() {
         ],
         lessons: []
       }}
+      validationSchema={Yup.object({
+        chapters: Yup.array().of(
+          Yup.object().shape({
+            title: Yup.string()
+              .required('Title is required')
+              .max(160, 'Maximum 160 characters allowed')
+          })
+        )
+      })}
       onSubmit={(values, { setSubmitting, setFieldValue }) => {
         if (activeChapter !== null) {
           let oldChapters = values.chapters;
@@ -151,7 +161,7 @@ function Curriculum() {
       }}
     >
       {({ values, setFieldValue, submitForm, errors }) => {
-        console.log(values);
+        console.log('test ===>', values, errors);
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
