@@ -1,14 +1,10 @@
-import { useMutation } from '@apollo/client';
 import { Box, Button, FormGroup, FormLabel, Typography } from '@mui/material';
-import { LOGIN } from 'apollo/query';
 import { Field, Form, Formik } from 'formik';
 import { TextField } from 'formik-mui';
 import Link from 'next/link';
 import React from 'react';
 
 function Login() {
-  const [loginUser] = useMutation(LOGIN);
-
   return (
     <Box
       display={'flex'}
@@ -28,11 +24,6 @@ function Login() {
           password: ''
         }}
         onSubmit={(values, { setSubmitting, setFieldValue }) => {
-          loginUser({
-            variables: {
-              ...values
-            }
-          });
           setSubmitting(false);
         }}
       >
