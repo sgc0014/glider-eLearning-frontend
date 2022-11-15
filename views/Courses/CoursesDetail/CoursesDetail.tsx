@@ -22,6 +22,10 @@ import Image from 'next/image';
 import ReactPlayer from 'react-player';
 import CollapseCard from './components/collapseCard';
 import React from 'react';
+import { useRouter } from 'next/router';
+import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import { useStoreState } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -73,10 +77,34 @@ const StyledPlayer = styled(ReactPlayer)`
 export default function Courses() {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
+  const [selectedLessons, setSelectedLessons] = React.useState<any>(null);
+  console.log(selectedLessons);
   const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
+  const router = useRouter();
+  const courseId = router.query.slug;
+
+  useFetchCourseDetails({ courseId: courseId });
+
+  const { chapters, course } = useStoreState(
+    (state: any) => state.adminCourses
+  );
+
+  React.useEffect(() => {
+    if (
+      !isEmpty(course) &&
+      !isEmpty(course.chapters) &&
+      !isEmpty(course.chapters[0].lessons) &&
+      !isEmpty(course.chapters[0].lessons[0].video[0]) &&
+      !isEmpty(course.chapters[0].lessons[0].video[0].videoUrl)
+    ) {
+      setSelectedLessons(course.chapters[0].lessons[0]);
+    }
+  }, [course]);
+
   return (
     <Box display={'flex'} gap={'4px'}>
       <Box width={'100%'}>
@@ -91,7 +119,13 @@ export default function Courses() {
               onBuffer={() => console.log('onBuffer')}
               onSeek={(e) => console.log('onSeek', e)}
               onError={(e) => console.log('onError', e)}
-              url={'https://player.vimeo.com/video/76979871?h=8272103f6e'}
+              url={
+                selectedLessons
+                  ? selectedLessons.type === 'video'
+                    ? selectedLessons?.video[0]?.videoUrl
+                    : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
+                  : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
+              }
             />
             {/* <Box width={'100%'} height={'458px'} position={'relative'}>
               <Image
@@ -107,7 +141,7 @@ export default function Courses() {
                 justifyContent={'space-between'}
                 alignItems={'center'}
               >
-                <StyledTypo>Fighting Corona Virus with Water</StyledTypo>
+                <StyledTypo>{course?.title ?? ''}</StyledTypo>
                 <Box display={'flex'} alignItems={'center'} gap={'20px'}>
                   <Image
                     src={'/images/clock.svg'}
@@ -140,7 +174,7 @@ export default function Courses() {
             </StyledBox>
           </Box>
         </Box>
-        <Box p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+        {/* <Box p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
           <Box sx={{ width: '100%' }}>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs
@@ -177,12 +211,17 @@ export default function Courses() {
               Item Three
             </TabPanel>
           </Box>
-        </Box>
+        </Box> */}
       </Box>
       <Box>
-        <CollapseCard />
-        <CollapseCard />
-        <CollapseCard />
+        {course?.chapters &&
+          course.chapters.map((chapter: any) => (
+            <CollapseCard
+              setSelectedLessons={setSelectedLessons}
+              chapter={chapter}
+              key={chapter?.id}
+            />
+          ))}
       </Box>
     </Box>
   );

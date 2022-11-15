@@ -23,7 +23,11 @@ export default function MyApp(props: any) {
   }, []);
 
 
-  const queryClient = new QueryClient()
+  const queryClient = new QueryClient({
+    defaultOptions:{
+      
+    }
+  })
 
   return (
     <React.Fragment>

@@ -288,7 +288,7 @@ function Curriculum() {
                                           textTransform={'capitalize'}
                                         >
                                           {!lesson?.type
-                                            ? 'Lesson' + values.lessons.length
+                                            ? 'Lesson' + ' ' + (i + 1)
                                             : lesson?.video.title
                                             ? lesson?.video.title
                                             : lesson?.video[0]?.title}
@@ -403,8 +403,8 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'video';
                                 oldLessons[activeLesson].video = {
-                                  title: '',
-                                  videoUrl: ''
+                                  title: 'Lessons',
+                                  videoUrl:''
                                 };
 
                                 setFieldValue('lessons', oldLessons);
@@ -434,7 +434,7 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'pdf';
                                 oldLessons[activeLesson].pdf = {
-                                  title: '',
+                                  title: 'Lessons',
                                   url: ''
                                 };
 

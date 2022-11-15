@@ -20,7 +20,8 @@ const useFetchCourseDetails = (props: any) => {
     onSuccess: (data) => {
       fetchCourseDetailsSuccess(data);
     },
-    enabled: isEmpty(course) || courseId !== course?.id
+    enabled: isEmpty(course) || courseId !== course?.id,
+    refetchOnWindowFocus: false
   });
 
   return { isLoading, error, data };
