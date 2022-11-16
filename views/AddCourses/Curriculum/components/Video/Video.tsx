@@ -44,7 +44,7 @@ function Video({
     <Wrapper
       submitForm={submitForm}
       values={values}
-      handleDelete={handleDelete}
+      handleDelete={() => handleDelete(values.lessons[activeLesson].id)}
     >
       <Card>
         <Grid container spacing={2}>
@@ -65,7 +65,7 @@ function Video({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${activeLesson}.video.url`}
+              name={`lessons.${activeLesson}.video.videoUrl`}
               fullWidth
               placeholder="Select a video file "
             />

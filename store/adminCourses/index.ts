@@ -22,13 +22,13 @@ const adminCoursesModel = {
     state.chapters = payload;
   }),
   chapterCreateSuccess: action((state: any, payload) => {
-    const chapterExists = state.chapters.findIndex(
+    const chapterExists = state.course.chapters.findIndex(
       (elem: any) => elem.id === payload.id
     );
     if (chapterExists !== -1) {
-      state.chapters[chapterExists] = payload;
+      state.course.chapters[chapterExists] = payload;
     }
-    state.chapters.push(payload);
+    state.course.chapters.push(payload);
   }),
 
   lessons: [],
@@ -36,13 +36,28 @@ const adminCoursesModel = {
     state.lessons = payload;
   }),
   lessonsCreateSuccess: action((state: any, payload) => {
-    const lessonExists = state.lessons.findIndex(
-      (elem: any) => elem.id === payload.id
+    let chapterIndex = state.course.chapters.findIndex(
+      (elem: any) => elem.id === payload?.chapterId
     );
-    if (lessonExists !== -1) {
-      state.lessons[lessonExists] = payload;
+    if (chapterIndex !== -1) {
+      state.course.lessons =
+        state.course.chapters[chapterIndex].lessons.push(payload);
     }
-    state.lessons.push(payload);
+  }),
+  lessonDeleteSuccess: action((state: any, payload) => {
+    let chapterIndex = state.course.chapters.findIndex(
+      (elem: any) => elem.id === payload?.chapterId
+    );
+    if (chapterIndex !== -1) {
+      state.course.chapters[chapterIndex].lessons = state.course.chapters[
+        chapterIndex
+      ].lessons.filter(
+        (item: any) =>
+          item.videoId !== payload.videoId ||
+          item.pdfId !== payload.pdfId ||
+          item.quizId !== payload.quizId
+      );
+    }
   })
 };
 

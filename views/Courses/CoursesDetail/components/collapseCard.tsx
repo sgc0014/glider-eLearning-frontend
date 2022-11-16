@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import { TypographyProps } from '@mui/system';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React from 'react';
 
 const StyledTypo3 = styled(Typography)<TypographyProps>(({ theme }) => ({
@@ -66,7 +67,7 @@ const StyledBox = styled(Box, {
 function CollapseCard({ chapter, setSelectedLessons }: any) {
   const [collapse, setCollapse] = React.useState(true);
   return (
-    <Box width={'381px'}>
+    <Box minWidth={'381px'}>
       <Box
         height={'80px'}
         borderRadius={'4px'}
@@ -111,6 +112,7 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
   );
 }
 export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
+  const router = useRouter();
   return (
     <StyledBox
       collapse={collapse}
@@ -119,12 +121,22 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
       alignItems={'start'}
       gap={'23px'}
       p={'18px'}
-      onClick={() => setSelectedLessons(lesson)}
+      onClick={() => {
+        if (lesson.type === 'video') {
+          setSelectedLessons(lesson);
+        } else {
+          window.open(lesson?.pdf[0]?.pdfUrl, '_ blank');
+        }
+      }}
     >
       <Checkbox color={'primary'} defaultChecked />
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>
-          {lesson?.type === 'video' ? lesson?.video[0]?.title : ''}
+          {lesson?.type === 'video'
+            ? lesson?.video[0]?.title
+            : lesson?.pdf[0]?.title
+            ? lesson?.pdf[0]?.title
+            : ''}
         </StyledTypo5>
         <Box display={'flex'} gap={'6px'}>
           <Image

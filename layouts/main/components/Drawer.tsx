@@ -25,7 +25,8 @@ import {
   OutlinedInput as MuiOutlinedInput,
   Popover,
   TextField,
-  TextFieldProps
+  TextFieldProps,
+  useMediaQuery
 } from '@mui/material';
 import { SearchOutlined } from '@mui/icons-material';
 import ArrowCircleRightOutlinedIcon from '@mui/icons-material/ArrowCircleRightOutlined';
@@ -79,7 +80,12 @@ const AppBar = styled(MuiAppBar, {
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
-  })
+  }),
+  [theme.breakpoints.down(768)]: {
+    backgroundColor: theme.palette.primary.main,
+    borderRadius: '0 0 20px 20px',
+    height: '180px'
+  }
 
   // ...(open && {
   //   marginLeft: drawerWidth,
@@ -110,9 +116,15 @@ const Drawer = styled(MuiDrawer, {
 const OutlinedInput = styled(MuiOutlinedInput, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme }) => ({
-  width: '483.28px',
+  width: '100%',
   padding: '0 38.8px',
-  height: '50px'
+  height: '50px',
+  [theme.breakpoints.up(768)]: {
+    maxWidth: '484px'
+  },
+  [theme.breakpoints.down(768)]: {
+    background: '#fff'
+  }
   // border: `1px solid ${theme.palette.grey[400]}`
 }));
 const Button = styled(MuiButton, {
@@ -136,7 +148,11 @@ const StyledTypography = styled(Typography, {
 })<IProps>(({ theme, active }: any) => ({
   ...(active && {
     borderBottom: '3px solid #006453'
-  })
+  }),
+  [theme.breakpoints.down(768)]: {
+    color: '#fff',
+    fontSize: '12px'
+  }
 }));
 const StyledTypography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -145,7 +161,11 @@ const StyledTypography1 = styled(Typography, {
     fontSize: '16px',
     fontWeight: 600,
     lineHeight: '19.36px',
-    color: theme.palette.grey[300]
+    color: theme.palette.grey[300],
+    [theme.breakpoints.down(768)]: {
+      borderBottom: '3px solid #fff',
+      color: '#fff'
+    }
   })
 }));
 
@@ -203,31 +223,130 @@ export default function MiniDrawer() {
 
   const modalOpen = Boolean(anchorEl);
   const id = modalOpen ? 'simple-popover' : undefined;
-
+  const smallScreen = useMediaQuery(theme.breakpoints.down(768));
+  console.log(smallScreen);
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar sx={{ height: '100%' }}>
-          <Box
-            display={'flex'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            width={'100%'}
-          >
-            <Image
-              src={'/logo.png'}
-              width={'102px'}
-              height={'102px'}
-              alt={'logo'}
-            />
+          {smallScreen ? (
             <Box
-              display={'flex'}
-              alignItems={'center'}
               width={'100%'}
-              gap={'43px'}
-              justifyContent={'center'}
+              display={'flex'}
+              flexDirection={'column'}
+              gap={'30px'}
+              paddingBottom={'20px'}
             >
+              <Box
+                width={'100%'}
+                display={'flex'}
+                justifyContent={'space-around'}
+              >
+                <List style={{ display: 'flex' }}>
+                  {tabsList.map((tab, index) => (
+                    <Link key={index} href={tab?.path} passHref>
+                      <ListItem disablePadding sx={{ display: 'block' }}>
+                        <StyledListItemButton
+                          sx={{
+                            minHeight: 48,
+                            px: 2.5
+                          }}
+                          disableRipple
+                        >
+                          <ListItemIcon
+                            sx={{
+                              minWidth: 0,
+                              mr: open ? 3 : 'auto',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            <Image
+                              src={tab?.icon}
+                              width={'27px'}
+                              height={'28px'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={
+                              <StyledTypography active={tab?.active}>
+                                {tab?.name}
+                              </StyledTypography>
+                            }
+                          />
+                        </StyledListItemButton>
+                      </ListItem>
+                    </Link>
+                  ))}
+                </List>
+                <Box pl={'30px'} display={'flex'} gap={'34px'}>
+                  <Image
+                    src={'/notify.svg'}
+                    alt={'notify'}
+                    width={'38px'}
+                    height={'38px'}
+                  />
+                  <Button onClick={handleClick}>
+                    <Box display={'flex'} gap={'9px'} alignItems={'center'}>
+                      <Image
+                        src={'/avatar.svg'}
+                        alt={'notify'}
+                        width={'56px'}
+                        height={'56px'}
+                      />
+                      <Image
+                        src={'/images/topbar/arrow.svg'}
+                        width={'9.7px'}
+                        height={'4.2px'}
+                        alt={'image'}
+                      />
+                    </Box>
+                  </Button>
+                  <Popover
+                    id={id}
+                    open={modalOpen}
+                    anchorEl={anchorEl}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                      vertical: 'bottom',
+                      horizontal: 'left'
+                    }}
+                    sx={{
+                      borderRadius: '10px',
+                      boxShadow: 'none'
+                    }}
+                  >
+                    <List>
+                      <ListItem disablePadding>
+                        <ListItemButton>
+                          <ListItemIcon>
+                            <Image
+                              width={'26px'}
+                              height={'26px'}
+                              src={'/images/user.svg'}
+                              alt={'icon'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText primary="User Profile" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem disablePadding>
+                        <ListItemButton>
+                          <ListItemIcon>
+                            <Image
+                              width={'26px'}
+                              height={'26px'}
+                              src={'/images/settings.svg'}
+                              alt={'icon'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText primary="Settings" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Popover>
+                </Box>
+              </Box>
               <OutlinedInput
                 id="outlined-adornment-password"
                 type={'text'}
@@ -245,111 +364,152 @@ export default function MiniDrawer() {
                 }
                 placeholder={'search here for health Tips, Lectures & Courses'}
               />
-              <List style={{ display: 'flex' }}>
-                {tabsList.map((tab, index) => (
-                  <Link key={index} href={tab?.path} passHref>
-                    <ListItem disablePadding sx={{ display: 'block' }}>
-                      <StyledListItemButton
-                        sx={{
-                          minHeight: 48,
-                          px: 2.5
-                        }}
-                        disableRipple
-                      >
-                        <ListItemIcon
+            </Box>
+          ) : (
+            <Box
+              display={'flex'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              width={'100%'}
+            >
+              <Image
+                src={'/logo.png'}
+                width={'102px'}
+                height={'102px'}
+                alt={'logo'}
+              />
+              <Box
+                display={'flex'}
+                alignItems={'center'}
+                width={'100%'}
+                gap={'43px'}
+                justifyContent={'center'}
+              >
+                <OutlinedInput
+                  id="outlined-adornment-password"
+                  type={'text'}
+                  value={''}
+                  onChange={() => {}}
+                  endAdornment={
+                    <InputAdornment position="end">
+                      <Image
+                        src={'/images/topbar/search.svg'}
+                        width={'19px'}
+                        height={'19px'}
+                        alt={'image'}
+                      />
+                    </InputAdornment>
+                  }
+                  placeholder={
+                    'search here for health Tips, Lectures & Courses'
+                  }
+                />
+                <List style={{ display: 'flex' }}>
+                  {tabsList.map((tab, index) => (
+                    <Link key={index} href={tab?.path} passHref>
+                      <ListItem disablePadding sx={{ display: 'block' }}>
+                        <StyledListItemButton
                           sx={{
-                            minWidth: 0,
-                            mr: open ? 3 : 'auto',
-                            justifyContent: 'center'
+                            minHeight: 48,
+                            px: 2.5
                           }}
+                          disableRipple
                         >
+                          <ListItemIcon
+                            sx={{
+                              minWidth: 0,
+                              mr: open ? 3 : 'auto',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            <Image
+                              src={tab?.icon}
+                              width={'27px'}
+                              height={'28px'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={
+                              <StyledTypography active={tab?.active}>
+                                {tab?.name}
+                              </StyledTypography>
+                            }
+                          />
+                        </StyledListItemButton>
+                      </ListItem>
+                    </Link>
+                  ))}
+                </List>
+              </Box>
+              <Box pl={'30px'} display={'flex'} gap={'34px'}>
+                <Image
+                  src={'/notify.svg'}
+                  alt={'notify'}
+                  width={'38px'}
+                  height={'38px'}
+                />
+                <Button onClick={handleClick}>
+                  <Box display={'flex'} gap={'9px'} alignItems={'center'}>
+                    <Image
+                      src={'/avatar.svg'}
+                      alt={'notify'}
+                      width={'56px'}
+                      height={'56px'}
+                    />
+                    <Image
+                      src={'/images/topbar/arrow.svg'}
+                      width={'9.7px'}
+                      height={'4.2px'}
+                      alt={'image'}
+                    />
+                  </Box>
+                </Button>
+                <Popover
+                  id={id}
+                  open={modalOpen}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left'
+                  }}
+                  sx={{
+                    borderRadius: '10px',
+                    boxShadow: 'none'
+                  }}
+                >
+                  <List>
+                    <ListItem disablePadding>
+                      <ListItemButton>
+                        <ListItemIcon>
                           <Image
-                            src={tab?.icon}
-                            width={'27px'}
-                            height={'28px'}
+                            width={'26px'}
+                            height={'26px'}
+                            src={'/images/user.svg'}
+                            alt={'icon'}
                           />
                         </ListItemIcon>
-                        <ListItemText
-                          primary={
-                            <StyledTypography active={tab?.active}>
-                              {tab?.name}
-                            </StyledTypography>
-                          }
-                        />
-                      </StyledListItemButton>
+                        <ListItemText primary="User Profile" />
+                      </ListItemButton>
                     </ListItem>
-                  </Link>
-                ))}
-              </List>
+                    <ListItem disablePadding>
+                      <ListItemButton>
+                        <ListItemIcon>
+                          <Image
+                            width={'26px'}
+                            height={'26px'}
+                            src={'/images/settings.svg'}
+                            alt={'icon'}
+                          />
+                        </ListItemIcon>
+                        <ListItemText primary="Settings" />
+                      </ListItemButton>
+                    </ListItem>
+                  </List>
+                </Popover>
+              </Box>
             </Box>
-            <Box display={'flex'} gap={'34px'}>
-              <Image
-                src={'/notify.svg'}
-                alt={'notify'}
-                width={'38px'}
-                height={'38px'}
-              />
-              <Button onClick={handleClick}>
-                <Box display={'flex'} gap={'9px'} alignItems={'center'}>
-                  <Image
-                    src={'/avatar.svg'}
-                    alt={'notify'}
-                    width={'56px'}
-                    height={'56px'}
-                  />
-                  <Image
-                    src={'/images/topbar/arrow.svg'}
-                    width={'9.7px'}
-                    height={'4.2px'}
-                    alt={'image'}
-                  />
-                </Box>
-              </Button>
-              <Popover
-                id={id}
-                open={modalOpen}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'left'
-                }}
-                sx={{
-                  borderRadius: '10px',
-                  boxShadow: 'none'
-                }}
-              >
-                <List>
-                  <ListItem disablePadding>
-                    <ListItemButton>
-                      <ListItemIcon>
-                        <Image
-                          width={'26px'}
-                          height={'26px'}
-                          src={'/images/user.svg'}
-                          alt={'icon'}
-                        />
-                      </ListItemIcon>
-                      <ListItemText primary="User Profile" />
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem disablePadding>
-                    <ListItemButton>
-                      <ListItemIcon>
-                        <Image
-                          width={'26px'}
-                          height={'26px'}
-                          src={'/images/settings.svg'}
-                          alt={'icon'}
-                        />
-                      </ListItemIcon>
-                      <ListItemText primary="Settings" />
-                    </ListItemButton>
-                  </ListItem>
-                </List>
-              </Popover>
-            </Box>
-          </Box>
+          )}
         </Toolbar>
       </AppBar>
       {/* <Drawer variant="permanent" open={open}>

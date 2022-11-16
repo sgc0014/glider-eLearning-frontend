@@ -49,6 +49,21 @@ const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main,
   padding: '17px 20px'
 }));
+const StyledBox1 = styled(Box)<BoxProps>(({ theme }) => ({
+  [theme.breakpoints.down(768)]: {
+    display: 'none'
+  }
+}));
+const StyledBox2 = styled(Box)<BoxProps>(({ theme }) => ({
+  [theme.breakpoints.up(768)]: {
+    display: 'none'
+  }
+}));
+const NewWrapper = styled(Box)<BoxProps>(({ theme }) => ({
+  [theme.breakpoints.down(768)]: {
+    flexDirection: 'column'
+  }
+}));
 const StyledTab = styled(Tab)<TabProps>(({ theme }) => ({
   fontFamily: 'Montserrat',
   fontSize: '15px',
@@ -106,12 +121,12 @@ export default function Courses() {
   }, [course]);
 
   return (
-    <Box display={'flex'} gap={'4px'}>
-      <Box width={'100%'}>
-        <Box display={'flex'}>
+    <NewWrapper display={'flex'} gap={'4px'}>
+      <Box flex={'70%'} width={'100%'} >
+        <Box display={'flex'} mb={'126px'}>
           <Box width={'100%'}>
             <StyledPlayer
-              width="1000px"
+              width="100%"
               height="100%"
               controls={true}
               onReady={() => console.log('onReady')}
@@ -174,7 +189,7 @@ export default function Courses() {
             </StyledBox>
           </Box>
         </Box>
-        {/* <Box p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+        <StyledBox1 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
           <Box sx={{ width: '100%' }}>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs
@@ -211,9 +226,9 @@ export default function Courses() {
               Item Three
             </TabPanel>
           </Box>
-        </Box> */}
+        </StyledBox1>
       </Box>
-      <Box>
+      <Box flex={'30%'}>
         {course?.chapters &&
           course.chapters.map((chapter: any) => (
             <CollapseCard
@@ -223,7 +238,45 @@ export default function Courses() {
             />
           ))}
       </Box>
-    </Box>
+      <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+        <Box sx={{ width: '100%' }}>
+          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+            <Tabs
+              value={value}
+              onChange={handleChange}
+              aria-label="basic tabs example"
+            >
+              <StyledTab label="Item One" />
+              <StyledTab label="Item Two" />
+              <StyledTab label="Item Three" />
+            </Tabs>
+          </Box>
+          <TabPanel value={value} index={0}>
+            <StyledTextField
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              fullWidth
+              multiline
+              minRows={10}
+            />
+            <Box mt={'50px'}>
+              <Button
+                variant="contained"
+                sx={{ borderRadius: '6px', padding: '14px 40px' }}
+              >
+                Save Notes
+              </Button>
+            </Box>
+          </TabPanel>
+          <TabPanel value={value} index={1}>
+            Item Two
+          </TabPanel>
+          <TabPanel value={value} index={2}>
+            Item Three
+          </TabPanel>
+        </Box>
+      </StyledBox2>
+    </NewWrapper>
   );
 }
 
