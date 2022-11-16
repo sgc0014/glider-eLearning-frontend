@@ -8,6 +8,8 @@ import {
 import { styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
 import CardList from 'components/CardList';
+import { useStoreState } from 'easy-peasy';
+import useFetchCourse from 'hooks/useFetchCourse';
 import CourseCard from './component/courseCard';
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
@@ -91,6 +93,9 @@ export default function Courses() {
       ]
     }
   ];
+  useFetchCourse();
+  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+
   return (
     <Box>
       <Box
@@ -112,7 +117,7 @@ export default function Courses() {
           <MenuItem value={30}>Thirty</MenuItem>
         </StyledSelect>
       </Box>
-      <CardList card={CourseCard} list={list} />
+      <CardList card={CourseCard} list={courses} />
     </Box>
   );
 }

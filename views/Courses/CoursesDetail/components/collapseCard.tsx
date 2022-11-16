@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import { TypographyProps } from '@mui/system';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import React from 'react';
 
 const StyledTypo3 = styled(Typography)<TypographyProps>(({ theme }) => ({
@@ -63,10 +64,10 @@ const StyledBox = styled(Box, {
   }
 }));
 
-function CollapseCard() {
+function CollapseCard({ chapter, setSelectedLessons }: any) {
   const [collapse, setCollapse] = React.useState(true);
   return (
-    <Box width={'381px'}>
+    <Box minWidth={'381px'}>
       <Box
         height={'80px'}
         borderRadius={'4px'}
@@ -79,7 +80,7 @@ function CollapseCard() {
           justifyContent={'space-between'}
           alignItems={'center'}
         >
-          <StyledTypo3>Session 1 : Lecture Contents</StyledTypo3>
+          <StyledTypo3>{chapter?.title ?? ''}</StyledTypo3>
           <Image
             src={'/images/arrow.svg'}
             width={'8px'}
@@ -89,19 +90,29 @@ function CollapseCard() {
         </Box>
 
         <Box mt={'2px'}>
-          <StyledTypo4>0/6 | 45min</StyledTypo4>
+          <StyledTypo4>
+            0/{chapter?.lessons && chapter?.lessons.length} | 45min
+          </StyledTypo4>
         </Box>
       </Box>
       <Collapse in={collapse}>
         <Box display={'flex'} flexDirection={'column'}>
-          <Chapter collapse={collapse} />
-          <Chapter collapse={collapse} />
+          {chapter?.lessons &&
+            chapter?.lessons.map((lesson: any) => (
+              <Chapter
+                key={lesson?.index}
+                lesson={lesson}
+                collapse={collapse}
+                setSelectedLessons={setSelectedLessons}
+              />
+            ))}
         </Box>
       </Collapse>
     </Box>
   );
 }
-export const Chapter = ({ collapse }: any) => {
+export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
+  const router = useRouter();
   return (
     <StyledBox
       collapse={collapse}
@@ -110,10 +121,23 @@ export const Chapter = ({ collapse }: any) => {
       alignItems={'start'}
       gap={'23px'}
       p={'18px'}
+      onClick={() => {
+        if (lesson.type === 'video') {
+          setSelectedLessons(lesson);
+        } else {
+          window.open(lesson?.pdf[0]?.pdfUrl, '_ blank');
+        }
+      }}
     >
       <Checkbox color={'primary'} defaultChecked />
-      <Box display={'flex'} flexDirection={'column'} gap={'9px'}>
-        <StyledTypo5>1. Fighting Corona Virus with Vitamin-D</StyledTypo5>
+      <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
+        <StyledTypo5>
+          {lesson?.type === 'video'
+            ? lesson?.video[0]?.title
+            : lesson?.pdf[0]?.title
+            ? lesson?.pdf[0]?.title
+            : ''}
+        </StyledTypo5>
         <Box display={'flex'} gap={'6px'}>
           <Image
             src={'/images/playIcon.svg'}

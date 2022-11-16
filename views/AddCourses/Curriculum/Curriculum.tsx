@@ -19,15 +19,17 @@ import { TextField } from 'formik-mui';
 import { isEmpty, orderBy, uniqueId } from 'lodash';
 import { useRouter } from 'next/router';
 import { useStoreActions, useStoreState } from 'easy-peasy';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   createChapter,
   createLesson,
+  deleteLesson,
   updateChapter,
   updateLesson
 } from 'api/api';
 import useFetchChapter from 'hooks/useFetchChapter';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import * as Yup from 'yup';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -52,9 +54,12 @@ function Curriculum() {
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
-  const { courseCreateSuccess, courseLessonSuccess } = useStoreActions(
-    (actions: any) => actions.adminCourses
-  );
+  const {
+    courseCreateSuccess,
+    courseLessonSuccess,
+    lessonDeleteSuccess,
+    lessonsCreateSuccess
+  } = useStoreActions((actions: any) => actions.adminCourses);
 
   const chapterMutation: any = useMutation({
     mutationFn: (params: any) => {
@@ -73,13 +78,30 @@ function Curriculum() {
         return createLesson(params);
       }
       return updateLesson(params);
+    },
+    onSuccess: (data: any) => {
+      console.log('data', data);
+      data['isCreate'] = false;
+      lessonsCreateSuccess(data);
+      queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
+    }
+  });
+  const queryClient = useQueryClient();
+  const deleteLessonMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      console.log('params', params);
+
+      return deleteLesson(params);
+    },
+    onSuccess: (data: any) => {
+      console.log('ds');
+      lessonDeleteSuccess(data);
+      queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
     }
   });
 
   const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
   const [activeLesson, setActiveLesson] = React.useState<number>(0);
-
-  const handleDelete = () => {};
 
   return (
     <Formik
@@ -95,6 +117,15 @@ function Curriculum() {
         ],
         lessons: []
       }}
+      validationSchema={Yup.object({
+        chapters: Yup.array().of(
+          Yup.object().shape({
+            title: Yup.string()
+              .required('Title is required')
+              .max(160, 'Maximum 160 characters allowed')
+          })
+        )
+      })}
       onSubmit={(values, { setSubmitting, setFieldValue }) => {
         if (activeChapter !== null) {
           let oldChapters = values.chapters;
@@ -111,6 +142,7 @@ function Curriculum() {
             },
             {
               onSuccess: (data: any) => {
+                console.log('success', data);
                 courseCreateSuccess(data);
                 oldChapters[activeChapter].isCreate = false;
 
@@ -123,35 +155,24 @@ function Curriculum() {
         } else {
           let oldLessons: any = values.lessons;
 
-          setFieldValue('lessons', oldLessons);
-          delete oldLessons[activeLesson].id;
-          lessonMutation.mutate(
-            {
-              chapterId: oldLessons[activeLesson].chapterId,
-              orderNo: oldLessons[activeLesson].orderNo,
-              title: oldLessons[activeLesson].title,
-              isCreate: oldLessons[activeLesson].isCreate,
-              id: oldLessons[activeLesson].isCreate
-                ? null
-                : oldLessons[activeLesson].id,
-              video: oldLessons[activeLesson].video ?? null,
-              pdf: oldLessons[activeLesson].pdf ?? null,
-              type: oldLessons[activeLesson].type ?? null
-            },
-            {
-              onSuccess: (data: any) => {
-                courseLessonSuccess(data);
-                oldLessons[activeLesson].isCreate = false;
-                setFieldValue('lessons', oldLessons);
-              }
-            }
-          );
+          lessonMutation.mutate({
+            chapterId: oldLessons[activeLesson].chapterId,
+            orderNo: oldLessons[activeLesson].orderNo,
+            title: oldLessons[activeLesson].title,
+            isCreate: oldLessons[activeLesson].isCreate,
+            id: oldLessons[activeLesson].isCreate
+              ? null
+              : oldLessons[activeLesson].id,
+            video: oldLessons[activeLesson].video ?? null,
+            pdf: oldLessons[activeLesson].pdf ?? null,
+            type: oldLessons[activeLesson].type ?? null
+          });
         }
         setSubmitting(false);
       }}
     >
       {({ values, setFieldValue, submitForm, errors }) => {
-        console.log(values);
+        console.log('test ===>', values, errors);
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
@@ -174,7 +195,11 @@ function Curriculum() {
             let newLessons = allLessons.map((item: any) => {
               item['isCreate'] = false;
 
-              return item;
+              return {
+                ...item,
+                video: item?.type === 'video' ? item?.video[0] : null
+                // pdf: item?.type === 'pdf' ? item?.pdf[0] : null
+              };
             });
 
             setFieldValue('lessons', orderBy(newLessons, ['orderNo']));
@@ -194,8 +219,9 @@ function Curriculum() {
             );
           }
         }, [course]);
-        console.log(activeChapter, activeChapter);
-
+        const handleDelete = (id: any) => {
+          deleteLessonMutation.mutate({ id });
+        };
         return (
           <Form>
             <FieldArray
@@ -278,10 +304,12 @@ function Curriculum() {
                                           textTransform={'capitalize'}
                                         >
                                           {!lesson?.type
-                                            ? 'Lesson' + values.lessons.length
-                                            : lesson?.video.title
-                                            ? lesson?.video.title
-                                            : lesson?.video[0]?.title}
+                                            ? 'Lesson' + ' ' + (i + 1)
+                                            : lesson?.video
+                                            ? lesson?.video?.title
+                                            : lesson?.pdf
+                                            ? lesson?.pdf.title
+                                            : 'Lesson' + ' ' + (i + 1)}
                                         </Typography>
                                       </Button>
                                     </Box>
@@ -393,7 +421,7 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'video';
                                 oldLessons[activeLesson].video = {
-                                  title: '',
+                                  title: 'Lessons ' + values.lessons.length,
                                   videoUrl: ''
                                 };
 
@@ -424,8 +452,9 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'pdf';
                                 oldLessons[activeLesson].pdf = {
-                                  title: '',
-                                  url: ''
+                                  title: 'Lessons ' + values.lessons.length,
+
+                                  pdfUrl: ''
                                 };
 
                                 setFieldValue('lessons', oldLessons);

@@ -43,7 +43,15 @@ export const createChapter = async (params: any) => {
 };
 
 export const updateChapter = async (params: any) => {
-  const { data } = await instance.post('/chapter/update', params);
+  const { data } = await axios.post(
+    process.env.API_URL + `/chapter/update/${params?.id}`,
+    params
+  );
+  return data;
+};
+
+export const deleteChapter = async (params: any) => {
+  const { data } = await instance.post(`/chapter/${params?.id}/delete`);
   return data;
 };
 //Chapter
@@ -60,6 +68,11 @@ export const createLesson = async (params: any) => {
 };
 
 export const updateLesson = async (params: any) => {
-  const { data } = await instance.post('/lesson/update', params);
+  const { data } = await instance.post(`/lesson/${params?.id}/update`, params);
+  return data;
+};
+
+export const deleteLesson = async (params: any) => {
+  const { data } = await instance.post(`/lesson/${params?.id}/delete`);
   return data;
 };

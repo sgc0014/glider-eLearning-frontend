@@ -47,10 +47,10 @@ function CardList({ card, list }: IProps) {
   };
   return (
     <Grid container justifyContent={'space-between'} spacing={1}>
-      <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} />
+      {/* <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} /> */}
       {list &&
         list.map((item, index) => (
-          <Grid key={index} item sm={6} md={4}>
+          <Grid key={index} item xs={12} sm={6} md={4}>
             <Box
               width={'100%'}
               position={'relative'}
@@ -79,17 +79,58 @@ function CardList({ card, list }: IProps) {
                   mb={'17px'}
                   justifyContent={'space-between'}
                 >
-                  <StyledTypo color={'primary'}>{item?.session}</StyledTypo>
+                  <StyledTypo color={'primary'}>
+                    {item?.session ?? 'Session -01'}
+                  </StyledTypo>
                   <StyledTypo1 color={'primary'}>
                     {item?.lectureCount} Lectures
                   </StyledTypo1>
                 </Box>
-                <StyledTypo2 color={'grey.100'}>{item?.name} |</StyledTypo2>
-
-                <Box mt={'34px'} display={'flex'} gap={'5px'}>
-                  <StyledTypo1 color={'grey.300'}>{item?.author} |</StyledTypo1>
-                  <StyledTypo1 color={'primary'}>{item?.runtime} </StyledTypo1>
+                <Box
+                  mt={'34px'}
+                  display={'flex'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
+                >
+                  <StyledTypo2 color={'grey.100'}>
+                    {item?.title ?? ''} |
+                  </StyledTypo2>
+                  <Link href={`/courses/${item?.id}`} passHref>
+                    <StyledTypo1
+                      sx={{
+                        textDecoration: 'underline',
+                        textUnderlineOffset: '4px',
+                        cursor: 'pointer'
+                      }}
+                      color={'primary'}
+                    >
+                      See More Details
+                    </StyledTypo1>
+                  </Link>
                 </Box>
+
+                {/* <Box mt={'34px'} display={'flex'} gap={'5px'}>
+                  <StyledTypo1 color={'grey.300'}>
+                    {item?.author ?? ''} |
+                  </StyledTypo1>
+                  <StyledTypo1 color={'primary'}>
+                    {item?.runtime ?? ''}{' '}
+                  </StyledTypo1>
+                </Box> */}
+                {/* <Box mt={'20px'}>
+                  <Link href={`/courses/${item?.id}`} passHref>
+                    <StyledTypo1
+                      sx={{
+                        textDecoration: 'underline',
+                        textUnderlineOffset: '4px',
+                        cursor: 'pointer'
+                      }}
+                      color={'primary'}
+                    >
+                      See More Details
+                    </StyledTypo1>
+                  </Link>
+                </Box> */}
               </Box>
             </Box>
           </Grid>
@@ -159,11 +200,12 @@ const PopCard = ({ list, anchorEl, handleClose }: any) => {
             <Box>
               <StyledTypo color={'grey.100'}>For whom</StyledTypo>
               <List>
-                {list[0].for.map((item: any) => (
-                  <ListItemText key={item}>
-                    <StyledTypo1 color={'grey.300'}>-{item}</StyledTypo1>
-                  </ListItemText>
-                ))}
+                {list &&
+                  list[0].for.map((item: any) => (
+                    <ListItemText key={item}>
+                      <StyledTypo1 color={'grey.300'}>-{item}</StyledTypo1>
+                    </ListItemText>
+                  ))}
               </List>
             </Box>
             <Box pt={'30px'}>

@@ -30,10 +30,17 @@ function Pdf({
   chapters,
   values,
   submitForm,
-  activeLesson
+  activeLesson,
+  handleDelete
 }: any) {
   return (
-    <Wrapper submitForm={submitForm} values={values} handleClose={handleClose}>
+    <Wrapper
+      submitForm={submitForm}
+      values={values}
+      handleClose={handleClose}
+      activeLesson={activeLesson}
+      handleDelete={() => handleDelete(values.lessons[activeLesson].id)}
+    >
       <Card>
         <Grid container spacing={2}>
           <Grid item xs={12}>
@@ -53,7 +60,7 @@ function Pdf({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${activeLesson}.pdf.url`}
+              name={`lessons.${activeLesson}.pdf.pdfUrl`}
               fullWidth
               placeholder="Select a video file "
             />

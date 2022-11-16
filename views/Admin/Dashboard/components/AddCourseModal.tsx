@@ -18,6 +18,7 @@ import { Field, Form, Formik, FormikProps } from 'formik';
 import { TextField } from 'formik-mui';
 import Image from 'next/image';
 import React, { Fragment } from 'react';
+import * as Yup from 'yup';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -86,7 +87,6 @@ function AddCourseModal() {
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
-        
       >
         <Formik
           initialValues={{
@@ -96,6 +96,18 @@ function AddCourseModal() {
             imageUrl: '',
             description: ''
           }}
+          validationSchema={Yup.object({
+            title: Yup.string()
+              .required('Title is required')
+              .max(160, 'Maximum 160 characters allowed'),
+            instructors: Yup.string()
+              .required('Instructor is required')
+              .max(160, 'Maximum 160 characters allowed'),
+            imageUrl: Yup.string(),
+            description: Yup.string()
+              .required('Description is required')
+              .max(160, 'Maximum 160 characters allowed')
+          })}
           onSubmit={async (values, { resetForm }) => {
             try {
               mutation.mutate(values, {
@@ -108,32 +120,35 @@ function AddCourseModal() {
             } catch (error) {}
           }}
         >
-          {({ isSubmitting }: FormikProps<any>) => (
-            <Box
-              maxWidth={'817px'}
-              padding={'20px 0'}
-              borderRadius={'10px'}
-              pt={'60px'}
-              margin={'0 auto'}
-            >
-              <Form>
-                <Card>
-                  <Grid container spacing={4}>
-                    <Grid container item xs={6}>
-                      <Grid container xs={12} spacing={2}>
-                        <Grid item xs={12}>
-                          <Box pb={'10px'}>
-                            <FormLabel>
-                              <StyledTypo1>Course Name</StyledTypo1>
-                            </FormLabel>
-                          </Box>
-                          <Field
-                            component={TextField}
-                            name="title"
-                            placeholder="Your First Course"
-                          />
-                        </Grid>
-                        {/* <Grid item xs={12}>
+          {({ isSubmitting, errors }: FormikProps<any>) => {
+            console.log(errors);
+
+            return (
+              <Box
+                maxWidth={'817px'}
+                padding={'20px 0'}
+                borderRadius={'10px'}
+                pt={'60px'}
+                margin={'0 auto'}
+              >
+                <Form>
+                  <Card>
+                    <Grid container spacing={4}>
+                      <Grid container item xs={6}>
+                        <Grid container xs={12} spacing={2}>
+                          <Grid item xs={12}>
+                            <Box pb={'10px'}>
+                              <FormLabel>
+                                <StyledTypo1>Course Name</StyledTypo1>
+                              </FormLabel>
+                            </Box>
+                            <Field
+                              component={TextField}
+                              name="title"
+                              placeholder="Your First Course"
+                            />
+                          </Grid>
+                          {/* <Grid item xs={12}>
                           <Box pb={'10px'}>
                             <FormLabel>
                               <StyledTypo1>Course Url</StyledTypo1>
@@ -153,110 +168,111 @@ function AddCourseModal() {
                             </StyledTypo1>
                           </Box>
                         </Grid> */}
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Box>
-                          <FormLabel>
-                            <StyledTypo1>Choose your instructor</StyledTypo1>
-                          </FormLabel>
-                        </Box>
-                        <Field
-                          component={TextField}
-                          name="instructors"
-                          placeholder="John Doe"
-                          sx={{ height: '41px' }}
-                        />
-                      </Grid>
-                    </Grid>
-                    <Grid container item xs={6} spacing={4}>
-                      <Grid item xs={12}>
-                        <StyledTypo1>Course Image</StyledTypo1>
-                      </Grid>
-                      <Grid item xs={12}>
-                        <StyledTypo2>
-                          Suggested Dimensions: 760x420px
-                        </StyledTypo2>
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Box
-                          width={'100%'}
-                          height={'109px'}
-                          borderRadius={'5px'}
-                          sx={{ background: '#00645366' }}
-                          display={'flex'}
-                          justifyContent={'center'}
-                          alignItems={'center'}
-                          position={'relative'}
-                        >
-                          <Image
-                            src={'/images/img.svg'}
-                            width={'71px'}
-                            height={'60px'}
-                            alt={'logo'}
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box>
+                            <FormLabel>
+                              <StyledTypo1>Choose your instructor</StyledTypo1>
+                            </FormLabel>
+                          </Box>
+                          <Field
+                            component={TextField}
+                            name="instructors"
+                            placeholder="John Doe"
+                            sx={{ height: '41px' }}
                           />
-                          <StyledBox
-                            display={'flex'}
-                            alignItems={'center'}
-                            justifyContent={'space-between'}
-                            height={'28px'}
-                            position={'absolute'}
-                            bottom={'0'}
-                            left={0}
-                            right={0}
-                          >
-                            <Button>
-                              <StyledTypo3>UPLOAD</StyledTypo3>
-                            </Button>
-                            <IconButton>
-                              <Image
-                                src={'/images/del.svg'}
-                                width={'12.67px'}
-                                height={'13.3px'}
-                                alt={'del'}
-                              />
-                            </IconButton>
-                          </StyledBox>
-                        </Box>
+                        </Grid>
                       </Grid>
-                      <Grid item xs={12}>
-                        <Box pb={'10px'}>
-                          <FormLabel>
-                            <StyledTypo1>Course description</StyledTypo1>
-                          </FormLabel>
-                        </Box>
-                        <Box pb={'10px'}>
+                      <Grid container item xs={6} spacing={4}>
+                        <Grid item xs={12}>
+                          <StyledTypo1>Course Image</StyledTypo1>
+                        </Grid>
+                        <Grid item xs={12}>
                           <StyledTypo2>
-                            {'Include a brief description of your course.'}
+                            Suggested Dimensions: 760x420px
                           </StyledTypo2>
-                          <StyledTypo2>Max 250 characters.</StyledTypo2>
-                        </Box>
-                        <Field
-                          component={TextField}
-                          fullWidth
-                          placeholder="Course description"
-                          multiline
-                          minRows={4}
-                          name="description"
-                        />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Box textAlign={'right'}>
-                          <Button
-                            variant="contained"
-                            color={'primary'}
-                            sx={{ margin: '0 0 auto auto' }}
-                            type="submit"
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box
+                            width={'100%'}
+                            height={'109px'}
+                            borderRadius={'5px'}
+                            sx={{ background: '#00645366' }}
+                            display={'flex'}
+                            justifyContent={'center'}
+                            alignItems={'center'}
+                            position={'relative'}
                           >
-                            {isSubmitting ? 'Loading' : 'Save'}
-                          </Button>
-                        </Box>
+                            <Image
+                              src={'/images/img.svg'}
+                              width={'71px'}
+                              height={'60px'}
+                              alt={'logo'}
+                            />
+                            <StyledBox
+                              display={'flex'}
+                              alignItems={'center'}
+                              justifyContent={'space-between'}
+                              height={'28px'}
+                              position={'absolute'}
+                              bottom={'0'}
+                              left={0}
+                              right={0}
+                            >
+                              <Button>
+                                <StyledTypo3>UPLOAD</StyledTypo3>
+                              </Button>
+                              <IconButton>
+                                <Image
+                                  src={'/images/del.svg'}
+                                  width={'12.67px'}
+                                  height={'13.3px'}
+                                  alt={'del'}
+                                />
+                              </IconButton>
+                            </StyledBox>
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box pb={'10px'}>
+                            <FormLabel>
+                              <StyledTypo1>Course description</StyledTypo1>
+                            </FormLabel>
+                          </Box>
+                          <Box pb={'10px'}>
+                            <StyledTypo2>
+                              {'Include a brief description of your course.'}
+                            </StyledTypo2>
+                            <StyledTypo2>Max 250 characters.</StyledTypo2>
+                          </Box>
+                          <Field
+                            component={TextField}
+                            fullWidth
+                            placeholder="Course description"
+                            multiline
+                            minRows={4}
+                            name="description"
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box textAlign={'right'}>
+                            <Button
+                              variant="contained"
+                              color={'primary'}
+                              sx={{ margin: '0 0 auto auto' }}
+                              type="submit"
+                            >
+                              {isSubmitting ? 'Loading' : 'Save'}
+                            </Button>
+                          </Box>
+                        </Grid>
                       </Grid>
                     </Grid>
-                  </Grid>
-                </Card>
-              </Form>
-            </Box>
-          )}
+                  </Card>
+                </Form>
+              </Box>
+            );
+          }}
         </Formik>
       </Dialog>
     </Fragment>
