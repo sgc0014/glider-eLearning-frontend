@@ -44,7 +44,7 @@ function Video({
     <Wrapper
       submitForm={submitForm}
       values={values}
-      handleDelete={() => handleDelete(values.lessons[activeLesson].id)}
+      handleDelete={() => handleDelete(values.lessons[activeLesson])}
     >
       <Card>
         <Grid container spacing={2}>

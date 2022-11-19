@@ -212,8 +212,12 @@ function Curriculum() {
             );
           }
         }, [course]);
-        const handleDelete = (id: any) => {
-          deleteLessonMutation.mutate({ id });
+        const handleDelete = (data: any) => {
+          if (data.isCreate) {
+            lessonDeleteSuccess(data);
+          } else {
+            deleteLessonMutation.mutate({ id: data?.id });
+          }
         };
         return (
           <Form>
