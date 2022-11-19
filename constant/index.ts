@@ -1,0 +1,16 @@
+export enum Status {
+  DRAFT = 'draft',
+  ACTIVE = 'active',
+  DELETED = 'deleted',
+}
+
+export enum ChapterStatus {
+  DRAFT = 'draft',
+  PUBLISHED = 'published',
+}
+
+export enum LessonType {
+  VIDEO = 'video',
+  PDF = 'pdf',
+  QUIZ = 'quiz',
+}

@@ -39,7 +39,7 @@ function Pdf({
       values={values}
       handleClose={handleClose}
       activeLesson={activeLesson}
-      handleDelete={() => handleDelete(values.lessons[activeLesson].id)}
+      handleDelete={() => handleDelete(values.lessons[activeLesson])}
     >
       <Card>
         <Grid container spacing={2}>
