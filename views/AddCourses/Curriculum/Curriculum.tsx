@@ -49,17 +49,11 @@ function Curriculum() {
   const router = useRouter();
   const courseId = router.query.slug;
 
-  useFetchCourseDetails({ courseId: courseId });
-
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
-  const {
-    courseCreateSuccess,
-    courseLessonSuccess,
-    lessonDeleteSuccess,
-    lessonsCreateSuccess
-  } = useStoreActions((actions: any) => actions.adminCourses);
+  const { lessonDeleteSuccess, lessonsCreateSuccess, chapterCreateSuccess } =
+    useStoreActions((actions: any) => actions.adminCourses);
 
   const chapterMutation: any = useMutation({
     mutationFn: (params: any) => {
@@ -73,7 +67,6 @@ function Curriculum() {
 
   const lessonMutation: any = useMutation({
     mutationFn: (params: any) => {
-      console.log('params', params);
       if (params?.isCreate) {
         return createLesson(params);
       }
@@ -143,8 +136,8 @@ function Curriculum() {
             {
               onSuccess: (data: any) => {
                 console.log('success', data);
-                courseCreateSuccess(data);
                 oldChapters[activeChapter].isCreate = false;
+                oldChapters[activeChapter].id = data.id;
 
                 setFieldValue('chapters', oldChapters);
               }

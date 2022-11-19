@@ -46,7 +46,7 @@ export const createChapter = async (params: any) => {
 
 export const updateChapter = async (params: any) => {
   const { data } = await axios.post(
-    process.env.API_URL + `/chapter/update/${params?.id}`,
+    process.env.API_URL + `/chapter/${params?.id}/update`,
     params
   );
   return data;

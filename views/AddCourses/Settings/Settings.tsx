@@ -74,10 +74,8 @@ function Settings() {
   const router = useRouter();
   const courseId = router.query.slug;
 
-  useFetchCourseDetails({ courseId });
-
   const { course } = useStoreState((state: any) => state.adminCourses);
-  const { courseCreateSuccess,courseDeleteSuccess } = useStoreActions(
+  const { courseCreateSuccess, courseDeleteSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
 
@@ -286,7 +284,7 @@ function Settings() {
                       deleteMutation.mutate(course?.id, {
                         onSuccess: (data: any) => {
                           courseDeleteSuccess(data);
-                          router.push('/dashboard')
+                          router.push('/dashboard');
                         }
                       });
                     }}
