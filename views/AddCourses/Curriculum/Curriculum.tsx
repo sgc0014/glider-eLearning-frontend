@@ -333,7 +333,7 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'video';
                                 oldLessons[activeLesson].video = {
-                                  title: 'Lessons ' + values.lessons.length,
+                                  title: 'Lessons',
                                   videoUrl: ''
                                 };
 
@@ -364,7 +364,7 @@ function Curriculum() {
                                 let oldLessons: any = values.lessons;
                                 oldLessons[activeLesson].type = 'pdf';
                                 oldLessons[activeLesson].pdf = {
-                                  title: 'Lessons ' + values.lessons.length,
+                                  title: 'Lessons',
 
                                   pdfUrl: ''
                                 };
