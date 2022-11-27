@@ -70,7 +70,7 @@ function Video({
               placeholder="Select a video file "
             />
           </Grid>
-          {/* <Grid item xs={12}>
+          <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Videos from your library</StyledTypo1>
             </FormLabel>
@@ -83,7 +83,7 @@ function Video({
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />
-          </Grid> */}
+          </Grid>
         </Grid>
       </Card>
     </Wrapper>

@@ -36,7 +36,6 @@ const StyledTab = styled(Tab)<TabProps>(({ theme }) => ({
   opacity: 1
 }));
 export default function AddCourses() {
-
   const router = useRouter();
   const courseId = router.query.slug;
 
