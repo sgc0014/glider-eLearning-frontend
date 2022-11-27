@@ -66,13 +66,13 @@ function Pdf({
             />
           </Grid>
 
-          {/* <Grid item xs={12}>
+          <Grid item xs={12}>
             <Upload
               type="pdf"
               infoText="You can upload files with the extension: pdf
 There is a file size limit of 25mb"
             />
-          </Grid> */}
+          </Grid>
         </Grid>
       </Card>
     </Wrapper>
