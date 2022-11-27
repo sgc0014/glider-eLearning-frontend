@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import Curriculum from './Curriculum';
+import Invite from './Invite';
 import Publish from './Publish';
 import Settings from './Settings';
 
@@ -91,7 +92,7 @@ export default function AddCourses() {
           <Settings />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          <Publish />
+          <Invite />
         </TabPanel>
         <TabPanel value={value} index={3}>
           <Publish />
