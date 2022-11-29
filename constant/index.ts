@@ -14,3 +14,8 @@ export enum LessonType {
   PDF = 'pdf',
   QUIZ = 'quiz',
 }
+
+export enum QuestionType {
+  SINGLE = 'single',
+  MULTIPLE = 'multiple',
+}

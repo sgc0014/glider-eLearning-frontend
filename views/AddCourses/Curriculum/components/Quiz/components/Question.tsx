@@ -1,0 +1,202 @@
+import {
+  Button,
+  Card,
+  Checkbox,
+  FormControlLabel,
+  FormGroup,
+  FormLabel,
+  Grid,
+  MenuItem,
+  styled,
+  Typography,
+  TypographyProps
+} from '@mui/material';
+import { QuestionType } from 'constant';
+import { Field, FieldArray, FieldArrayRenderProps } from 'formik';
+import { CheckboxWithLabel, Select, TextField } from 'formik-mui';
+import usePrevious from 'hooks/usePrevious';
+import { random, uniqueId } from 'lodash';
+import React, { Fragment, useEffect } from 'react';
+
+const StyledTitle = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '18px',
+  lineHeight: '17px',
+  fontWeight: '400',
+  fontFamily: 'Inter',
+  color: theme.palette.common.black,
+  padding: '10px 0'
+}));
+const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '14px',
+  lineHeight: '17px',
+  fontWeight: '400',
+  fontFamily: 'Inter',
+  color: theme.palette.common.black
+}));
+const Question = ({
+  values,
+  question,
+  activeLesson,
+  activeQuestion,
+  setFieldValue
+}: {
+  values: any;
+  question: any;
+  activeLesson: any;
+  activeQuestion: any;
+  setFieldValue: any;
+}) => {
+  let formQuestion =
+    values.lessons[activeLesson].quiz.questions[activeQuestion];
+  const prevType = usePrevious(formQuestion.type);
+
+  const handleAddAnswer = (helper: FieldArrayRenderProps) => {
+    helper.push({
+      text: '',
+      questionId: question?.id,
+      isCorrect: false
+    });
+  };
+  return (
+    <Card sx={{ marginTop: '20px' }}>
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <StyledTitle>Question {activeQuestion + 1}</StyledTitle>
+        </Grid>
+        <Grid item xs={12}>
+          <Field
+            component={Select}
+            formHelperText={{ children: 'How old are you?' }}
+            id="type"
+            name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.type`}
+            label="Answer Type"
+          >
+            <MenuItem value={QuestionType.SINGLE}>Single</MenuItem>
+            <MenuItem value={QuestionType.MULTIPLE}>Multiple</MenuItem>
+          </Field>
+        </Grid>
+        <Grid item xs={12}>
+          <FormLabel>
+            <StyledTypo1>Question </StyledTypo1>
+          </FormLabel>
+          <Field
+            component={TextField}
+            name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.question`}
+            fullWidth
+            placeholder="What is your question?"
+            multiline
+            minRows={4}
+          />
+        </Grid>
+        <Grid container item xs={12}>
+          <FieldArray
+            name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers`}
+            render={(arrayHelpers) => (
+              <Fragment>
+                {values.lessons[activeLesson].quiz.questions[
+                  activeQuestion
+                ].answers.map((answer: any, index: any) => (
+                  <Answer
+                    key={'answer' + index}
+                    activeLesson={activeLesson}
+                    activeQuestion={activeQuestion}
+                    activeAnswer={index}
+                    values={values}
+                    setFieldValue={setFieldValue}
+                  />
+                ))}
+                <Button
+                  onClick={() => handleAddAnswer(arrayHelpers)}
+                  variant="contained"
+                >
+                  Add Choice
+                </Button>
+              </Fragment>
+            )}
+          />
+        </Grid>
+      </Grid>
+    </Card>
+  );
+};
+
+export const Answer = ({
+  activeLesson,
+  activeQuestion,
+  activeAnswer,
+  values,
+  setFieldValue
+}: any) => {
+  let formAnswer =
+    values.lessons[activeLesson].quiz.questions[activeQuestion].answers[
+      activeAnswer
+    ].isCorrect;
+  let formQuestion =
+    values.lessons[activeLesson].quiz.questions[activeQuestion];
+
+  return (
+    <Grid container>
+      <Grid item xs={12}>
+        <FormLabel>
+          <StyledTypo1>Choice {activeAnswer + 1} </StyledTypo1>
+        </FormLabel>
+        <Field
+          component={TextField}
+          name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.text`}
+          fullWidth
+          placeholder="Answer"
+          multiline
+          minRows={4}
+        />
+      </Grid>
+      <Grid item xs={12}>
+        <FormGroup>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={formAnswer}
+                onChange={(e) => {
+                  const { checked } = e.target;
+
+                  if (formQuestion.type === QuestionType.SINGLE) {
+                    let answerExists = formQuestion.answers.findIndex(
+                      (el: any) => el.isCorrect
+                    );
+                    console.log('answerExists', answerExists, checked);
+                    if (answerExists !== -1) {
+                      if (activeAnswer === answerExists) {
+                        setFieldValue(
+                          `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+                          checked
+                        );
+                      }
+                    } else {
+                      setFieldValue(
+                        `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+                        checked
+                      );
+                    }
+                  } else {
+                    setFieldValue(
+                      `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+                      checked
+                    );
+                  }
+                }}
+              />
+            }
+            label="Label"
+          />
+          <Field
+            component={CheckboxWithLabel}
+            type="checkbox"
+            name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`}
+            Label={{ label: 'This is the correct answer' }}
+          />
+        </FormGroup>
+      </Grid>
+    </Grid>
+  );
+};
+
+export default Question;
