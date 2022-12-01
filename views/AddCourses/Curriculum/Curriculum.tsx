@@ -16,7 +16,7 @@ import Video from './components/Video';
 import Wrapper from './components/Wrapper';
 
 import { TextField } from 'formik-mui';
-import { isEmpty, orderBy, uniqueId } from 'lodash';
+import { isEmpty, orderBy, random, uniqueId } from 'lodash';
 import { useRouter } from 'next/router';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -31,6 +31,7 @@ import useFetchChapter from 'hooks/useFetchChapter';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import * as Yup from 'yup';
 import Chapters from './components/Chapters';
+import Quiz from './components/Quiz';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -158,7 +159,8 @@ function Curriculum() {
               : oldLessons[activeLesson].id,
             video: oldLessons[activeLesson].video ?? null,
             pdf: oldLessons[activeLesson].pdf ?? null,
-            type: oldLessons[activeLesson].type ?? null
+            type: oldLessons[activeLesson].type ?? null,
+            quiz: oldLessons[activeLesson].quiz ?? null
           });
         }
         setSubmitting(false);
@@ -190,7 +192,9 @@ function Curriculum() {
 
               return {
                 ...item,
-                video: item?.type === 'video' ? item?.video[0] : null
+                video: item?.type === 'video' ? item?.video[0] : null,
+                quiz: item?.type === 'quiz' ? item?.quiz[0] : null
+
                 // pdf: item?.type === 'pdf' ? item?.pdf[0] : null
               };
             });
@@ -307,6 +311,7 @@ function Curriculum() {
                         activeLesson={activeLesson}
                         handleDelete={handleDelete}
                         submitForm={submitForm}
+                        setFieldValue={setFieldValue}
                       />
                     ) : activeLesson !== null && !isEmpty(values.lessons) ? (
                       <Box flex={0.6} p={'20px 36px'}>
@@ -388,7 +393,23 @@ function Curriculum() {
                               }
                             />
                           </Grid>
-                          <Grid item xs={6}>
+                          <Grid
+                            item
+                            xs={6}
+                            onClick={() => {
+                              if (activeLesson !== null) {
+                                let oldLessons: any = values.lessons;
+                                oldLessons[activeLesson].type = 'quiz';
+                                oldLessons[activeLesson].quiz = {
+                                  title: 'Quiz',
+                                  description: '',
+                                  questions: []
+                                };
+
+                                setFieldValue('lessons', oldLessons);
+                              }
+                            }}
+                          >
                             <ActionCard
                               title={'Quiz'}
                               info={
@@ -426,7 +447,8 @@ export const CardContent = ({
   handleDelete,
   values,
   submitForm,
-  activeLesson
+  activeLesson,
+  setFieldValue
 }: {
   selected: any;
   activeChapter: number | null;
@@ -435,9 +457,14 @@ export const CardContent = ({
   values: any;
   submitForm: any;
   activeLesson: any;
+  setFieldValue: any;
 }) => {
   return (
-    <Box flex={0.6} p={'20px 36px'}>
+    <Box
+      flex={0.6}
+      p={'20px 36px'}
+      sx={{ maxHeight: 'calc(100vh - 230px)', overflowX: 'auto' }}
+    >
       {selected.type && selected.type === 'video' ? (
         <Video
           chapters={chapters}
@@ -447,7 +474,7 @@ export const CardContent = ({
           values={values}
           submitForm={submitForm}
         />
-      ) : (
+      ) : selected.type && selected.type === 'pdf' ? (
         <Pdf
           chapters={chapters}
           activeChapterIndex={activeChapter}
@@ -455,6 +482,16 @@ export const CardContent = ({
           values={values}
           submitForm={submitForm}
           activeLesson={activeLesson}
+        />
+      ) : (
+        <Quiz
+          chapters={chapters}
+          activeChapterIndex={activeChapter}
+          handleDelete={handleDelete}
+          values={values}
+          submitForm={submitForm}
+          activeLesson={activeLesson}
+          setFieldValue={setFieldValue}
         />
       )}
     </Box>
@@ -486,8 +523,13 @@ export const ActionCard = ({ title, info, Img }: any) => {
 };
 export const EmptyCard = () => {
   return (
-    <Box margin={'0 auto'} textAlign={'center'}>
-      <Image width={'84px'} height={'68px'} src={'/images/create.svg'} />
+    <Box mt={'60px'} ml={'auto'} mr={'auto'} textAlign={'center'}>
+      <Image
+        width={'84px'}
+        alt={'empty'}
+        height={'68px'}
+        src={'/images/create.svg'}
+      />
       <Box p={'15px 0'}>
         <StyledTypo>Let&apos;s build your course</StyledTypo>
       </Box>

@@ -85,6 +85,8 @@ function Chapters({
                       ? lesson?.video?.title
                       : lesson?.pdf
                       ? lesson?.pdf.title
+                      : lesson?.quiz
+                      ? lesson?.quiz?.title
                       : 'Lesson'}
                   </Typography>
                 </Button>
