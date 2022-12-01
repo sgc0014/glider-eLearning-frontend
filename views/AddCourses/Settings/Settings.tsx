@@ -7,7 +7,8 @@ import {
   IconButton,
   styled,
   TypographyProps,
-  Typography
+  Typography,
+  TextField as MuiTextField
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
@@ -140,27 +141,28 @@ function Settings() {
                           name="title"
                           placeholder="Your First Course"
                           sx={{ height: '41px' }}
+                          fullWidth
                         />
                       </Grid>
-                      {/* <Grid item xs={12}>
-                    <Box pb={'10px'}>
-                      <FormLabel>
-                        <StyledTypo1>Course Url</StyledTypo1>
-                      </FormLabel>
-                    </Box>
-                    <TextField
-                      fullWidth
-                      sx={{ height: '41px' }}
-                      placeholder="Your First Course"
-                    />
-                    <Box pt={'30px'}>
-                      <StyledTypo1>
-                        {
-                          ' https://codemasters.thinkific.com/courses/ your-first-course'
-                        }
-                      </StyledTypo1>
-                    </Box>
-                  </Grid> */}
+                      <Grid item xs={12}>
+                        <Box pb={'10px'}>
+                          <FormLabel>
+                            <StyledTypo1>Course Url</StyledTypo1>
+                          </FormLabel>
+                        </Box>
+                        <MuiTextField
+                          fullWidth
+                          sx={{ height: '41px' }}
+                          placeholder="Your First Course"
+                        />
+                        <Box pt={'30px'}>
+                          <StyledTypo1>
+                            {
+                              ' https://codemasters.thinkific.com/courses/ your-first-course'
+                            }
+                          </StyledTypo1>
+                        </Box>
+                      </Grid>
                     </Grid>
                     <Grid item xs={12}>
                       <Box>
@@ -173,6 +175,7 @@ function Settings() {
                         name="instructors"
                         placeholder="John Doe"
                         sx={{ height: '41px' }}
+                        fullWidth
                       />
                     </Grid>
                   </Grid>
@@ -262,6 +265,7 @@ function Settings() {
                         multiline
                         minRows={4}
                         name="description"
+                        
                       />
                     </Grid>
                   </Grid>

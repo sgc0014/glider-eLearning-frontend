@@ -58,6 +58,7 @@ function AddCourseModal() {
   const { courseCreateSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const mutation: any = useMutation({
     mutationFn: (params) => {
@@ -87,6 +88,9 @@ function AddCourseModal() {
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
+        PaperProps={{
+          style: { maxWidth: '817px' }
+        }}
       >
         <Formik
           initialValues={{
@@ -115,6 +119,10 @@ function AddCourseModal() {
                   resetForm();
                   courseCreateSuccess(data);
                   handleClose();
+                  openAlert({
+                    severity: 'success',
+                    message: 'Course created.'
+                  });
                 }
               });
             } catch (error) {}
@@ -144,30 +152,32 @@ function AddCourseModal() {
                             </Box>
                             <Field
                               component={TextField}
+                              fullWidth
                               name="title"
                               placeholder="Your First Course"
                             />
                           </Grid>
                           <Grid item xs={12}>
-                          <Box pb={'10px'}>
-                            <FormLabel>
-                              <StyledTypo1>Course Url</StyledTypo1>
-                            </FormLabel>
-                          </Box>
-                          <Field
-                            component={TextField}
-                            name="url"
-                            placeholder="Course url"
-                          />
+                            <Box pb={'10px'}>
+                              <FormLabel>
+                                <StyledTypo1>Course Url</StyledTypo1>
+                              </FormLabel>
+                            </Box>
+                            <Field
+                              component={TextField}
+                              fullWidth
+                              name="url"
+                              placeholder="Course url"
+                            />
 
-                          <Box pt={'30px'}>
-                            <StyledTypo1>
-                              {
-                                ' https://codemasters.thinkific.com/courses/ your-first-course'
-                              }
-                            </StyledTypo1>
-                          </Box>
-                        </Grid>
+                            <Box pt={'30px'}>
+                              <StyledTypo1>
+                                {
+                                  ' https://codemasters.thinkific.com/courses/ your-first-course'
+                                }
+                              </StyledTypo1>
+                            </Box>
+                          </Grid>
                         </Grid>
                         <Grid item xs={12}>
                           <Box>
@@ -177,6 +187,7 @@ function AddCourseModal() {
                           </Box>
                           <Field
                             component={TextField}
+                            fullWidth
                             name="instructors"
                             placeholder="John Doe"
                             sx={{ height: '41px' }}

@@ -60,6 +60,8 @@ function Quiz({
       submitForm={submitForm}
       values={values}
       handleDelete={() => handleDelete(values.lessons[activeLesson])}
+      title={values.lessons[activeLesson].quiz.title ?? 'New lesson'}
+
     >
       <Card>
         <Grid container spacing={2}>

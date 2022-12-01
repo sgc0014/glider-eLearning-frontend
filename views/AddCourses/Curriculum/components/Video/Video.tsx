@@ -45,6 +45,7 @@ function Video({
       submitForm={submitForm}
       values={values}
       handleDelete={() => handleDelete(values.lessons[activeLesson])}
+      title={values.lessons[activeLesson].video.title ?? 'New lesson'}
     >
       <Card>
         <Grid container spacing={2}>

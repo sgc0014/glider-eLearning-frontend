@@ -89,7 +89,7 @@ function Invite() {
                       values.emailList.length > 0 &&
                       values.emailList.map((email, index) => (
                         <Box
-                          key={email + index}
+                          key={index}
                           display={'flex'}
                           alignItems={'center'}
                           justifyContent={'center'}
