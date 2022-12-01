@@ -148,8 +148,6 @@ function Curriculum() {
           setActiveChapter(null);
         } else {
           let oldLessons: any = values.lessons;
-          
-
 
           lessonMutation.mutate({
             chapterId: oldLessons[activeLesson].chapterId,
@@ -194,7 +192,9 @@ function Curriculum() {
 
               return {
                 ...item,
-                video: item?.type === 'video' ? item?.video[0] : null
+                video: item?.type === 'video' ? item?.video[0] : null,
+                quiz: item?.type === 'quiz' ? item?.quiz[0] : null
+
                 // pdf: item?.type === 'pdf' ? item?.pdf[0] : null
               };
             });

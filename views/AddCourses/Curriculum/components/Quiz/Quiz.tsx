@@ -76,23 +76,27 @@ function Quiz({
           </Grid>
         </Grid>
       </Card>
-
+      {console.log(
+        'values.lessons[activeLesson].quiz.questions',
+        values.lessons[activeLesson].quiz.questions
+      )}
       <FieldArray
         name={`lessons.${activeLesson}.quiz.questions`}
         render={(arrayHelpers) => (
           <Fragment>
-            {values.lessons[activeLesson].quiz.questions.map(
-              (question: any, index: number) => (
-                <Question
-                  values={values}
-                  key={'questioon'  + index}
-                  question={question}
-                  activeLesson={activeLesson}
-                  activeQuestion={index}
-                  setFieldValue={setFieldValue}
-                />
-              )
-            )}
+            {values.lessons[activeLesson].quiz.questions &&
+              values.lessons[activeLesson].quiz.questions.map(
+                (question: any, index: number) => (
+                  <Question
+                    values={values}
+                    key={'questioon' + index}
+                    question={question}
+                    activeLesson={activeLesson}
+                    activeQuestion={index}
+                    setFieldValue={setFieldValue}
+                  />
+                )
+              )}
 
             <Button
               onClick={() => handleAddQuestion(arrayHelpers)}

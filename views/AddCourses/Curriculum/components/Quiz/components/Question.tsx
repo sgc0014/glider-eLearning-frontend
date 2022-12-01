@@ -185,14 +185,14 @@ export const Answer = ({
                 }}
               />
             }
-            label="Label"
+            label="This is the correct answer"
           />
-          <Field
+          {/* <Field
             component={CheckboxWithLabel}
             type="checkbox"
             name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`}
             Label={{ label: 'This is the correct answer' }}
-          />
+          /> */}
         </FormGroup>
       </Grid>
     </Grid>
