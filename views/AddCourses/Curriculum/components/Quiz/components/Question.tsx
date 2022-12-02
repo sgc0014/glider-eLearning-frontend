@@ -12,7 +12,7 @@ import {
   TypographyProps
 } from '@mui/material';
 import { QuestionType } from 'constant';
-import { Field, FieldArray, FieldArrayRenderProps } from 'formik';
+import { FastField, Field, FieldArray, FieldArrayRenderProps } from 'formik';
 import { CheckboxWithLabel, Select, TextField } from 'formik-mui';
 import usePrevious from 'hooks/usePrevious';
 import { random, uniqueId } from 'lodash';
@@ -64,28 +64,30 @@ const Question = ({
           <StyledTitle>Question {activeQuestion + 1}</StyledTitle>
         </Grid>
         <Grid item xs={12}>
-          <Field
+          <WrappedField
             component={Select}
-            formHelperText={{ children: 'How old are you?' }}
             id="type"
             name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.type`}
             label="Answer Type"
+            setFieldValue={setFieldValue}
+            fullWidth
           >
             <MenuItem value={QuestionType.SINGLE}>Single</MenuItem>
             <MenuItem value={QuestionType.MULTIPLE}>Multiple</MenuItem>
-          </Field>
+          </WrappedField>
         </Grid>
         <Grid item xs={12}>
           <FormLabel>
             <StyledTypo1>Question </StyledTypo1>
           </FormLabel>
-          <Field
+          <WrappedField
             component={TextField}
             name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.question`}
             fullWidth
             placeholder="What is your question?"
             multiline
             minRows={4}
+            setFieldValue={setFieldValue}
           />
         </Grid>
         <Grid container item xs={12}>
@@ -140,13 +142,14 @@ export const Answer = ({
         <FormLabel>
           <StyledTypo1>Choice {activeAnswer + 1} </StyledTypo1>
         </FormLabel>
-        <Field
+        <WrappedField
           component={TextField}
           name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.text`}
           fullWidth
           placeholder="Answer"
           multiline
           minRows={4}
+          setFieldValue={setFieldValue}
         />
       </Grid>
       <Grid item xs={12}>
@@ -196,6 +199,27 @@ export const Answer = ({
         </FormGroup>
       </Grid>
     </Grid>
+  );
+};
+
+const WrappedField = (props: any) => {
+  const { id, name } = props;
+  const [value, setValue] = React.useState('');
+
+  return (
+    <Field
+      id={id}
+      name={name}
+      value={value}
+      onChange={(event: any) => {
+        setValue(event.target.value);
+      }}
+      onBlur={() => {
+        props.setFieldValue(name, value);
+      }}
+      {...props}
+      style={{ minWidth: '200px' }}
+    />
   );
 };
 
