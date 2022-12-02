@@ -290,12 +290,13 @@ function Curriculum() {
                           submitForm={submitForm}
                           values={values}
                           handleClose={handleDelete}
+                          title={chapters[activeChapter]?.title ?? 'Chapter'}
                         >
                           <Field
                             component={TextField}
                             name={`chapters.${activeChapter}.title`}
                             fullWidth
-                            placeholder="Select a video file "
+                            placeholder="Chapter title"
                           />
                         </Wrapper>
                       </Box>
@@ -523,7 +524,7 @@ export const ActionCard = ({ title, info, Img }: any) => {
 };
 export const EmptyCard = () => {
   return (
-    <Box mt={'60px'} ml={'auto'} mr={'auto'} textAlign={'center'}>
+    <Box pt={'60px'} ml={'auto'} mr={'auto'} textAlign={'center'}>
       <Image
         width={'84px'}
         alt={'empty'}

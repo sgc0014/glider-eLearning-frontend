@@ -40,6 +40,8 @@ function Pdf({
       handleClose={handleClose}
       activeLesson={activeLesson}
       handleDelete={() => handleDelete(values.lessons[activeLesson])}
+      title={values.lessons[activeLesson].pdf.title ?? 'New lesson'}
+
     >
       <Card>
         <Grid container spacing={2}>
