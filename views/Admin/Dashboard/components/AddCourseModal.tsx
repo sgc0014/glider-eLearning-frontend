@@ -96,7 +96,7 @@ function AddCourseModal() {
           initialValues={{
             title: '',
             // url: '',
-            instructors: '',
+            // instructors: '',
             imageUrl: '',
             description: ''
           }}
@@ -104,9 +104,9 @@ function AddCourseModal() {
             title: Yup.string()
               .required('Title is required')
               .max(160, 'Maximum 160 characters allowed'),
-            instructors: Yup.string()
-              .required('Instructor is required')
-              .max(160, 'Maximum 160 characters allowed'),
+            // instructors: Yup.string()
+            //   .required('Instructor is required')
+            //   .max(160, 'Maximum 160 characters allowed'),
             imageUrl: Yup.string(),
             description: Yup.string()
               .required('Description is required')
