@@ -9,6 +9,10 @@ import {
   Typography
 } from '@mui/material';
 import { Box, styled, TypographyProps } from '@mui/system';
+import { useMutation } from '@tanstack/react-query';
+import { createUsers, updateUsers } from 'api/api';
+import { UserRole } from 'constant';
+import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
 import { TextField } from 'formik-mui';
 import React, { Fragment } from 'react';
@@ -20,14 +24,33 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-function AddUser({ isStudent }: any) {
+function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
   const [open, setOpen] = React.useState(false);
+  React.useEffect(() => {
+    if (openModal) {
+      setOpen(openModal);
+    }
+  }, [openModal]);
+
   const handleClose = () => {
     setOpen(false);
+    setActiveId(null);
   };
   const handleOpen = () => {
     setOpen(true);
+    setActiveId(null);
   };
+
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
+
+  const createUserMutation: any = useMutation({
+    mutationFn: (params) => {
+      if (!activeId) {
+        return createUsers(params);
+      }
+      return updateUsers(params);
+    }
+  });
   return (
     <Fragment>
       <Button onClick={handleOpen} variant="contained">
@@ -39,14 +62,37 @@ function AddUser({ isStudent }: any) {
         <DialogContent>
           <Formik
             initialValues={{
-              name: '',
-              password: '',
-              email: '',
-              description: '',
-              phonenumber: '',
-              address: ''
+              name: activeId?.name ?? '',
+              email: activeId?.email ?? '',
+              description: activeId?.description ?? '',
+              phonenumber: activeId?.phonenumber ?? '',
+              address: activeId?.address ?? ''
             }}
-            onSubmit={(values, { setSubmitting, setFieldValue }) => {
+            onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
+              createUserMutation.mutate(
+                {
+                  ...values,
+                  role: !isStudent ? UserRole.INSTRUCTOR : UserRole.MEMBER,
+                  id: activeId ? activeId?.id : null
+                },
+                {
+                  onSuccess: (data: any) => {
+                    resetForm();
+                    handleClose();
+                    if (!activeId) {
+                      openAlert({
+                        severity: 'success',
+                        message: 'User created.'
+                      });
+                    } else {
+                      openAlert({
+                        severity: 'success',
+                        message: 'User updated.'
+                      });
+                    }
+                  }
+                }
+              );
               setSubmitting(false);
             }}
           >
