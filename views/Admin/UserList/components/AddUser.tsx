@@ -24,7 +24,13 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontFamily: 'Inter',
   color: theme.palette.common.black
 }));
-function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
+function AddUser({
+  isStudent,
+  openModal,
+  activeId,
+  setActiveId,
+  setOpenModal
+}: any) {
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
     if (openModal) {
@@ -35,13 +41,18 @@ function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
   const handleClose = () => {
     setOpen(false);
     setActiveId(null);
+    setOpenModal(null);
   };
   const handleOpen = () => {
     setOpen(true);
     setActiveId(null);
+    setOpenModal(true);
   };
 
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
+  const { editUsersSuccess, deleteUsersSuccess } = useStoreActions(
+    (actions: any) => actions.users
+  );
 
   const createUserMutation: any = useMutation({
     mutationFn: (params) => {
@@ -58,7 +69,6 @@ function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
       </Button>
 
       <Dialog onClose={handleClose} open={open}>
-        <DialogTitle>Set backup account</DialogTitle>
         <DialogContent>
           <Formik
             initialValues={{
@@ -69,6 +79,7 @@ function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
               address: activeId?.address ?? ''
             }}
             onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
+              console.log('isStudent', isStudent);
               createUserMutation.mutate(
                 {
                   ...values,
@@ -79,6 +90,7 @@ function AddUser({ isStudent, openModal, activeId, setActiveId }: any) {
                   onSuccess: (data: any) => {
                     resetForm();
                     handleClose();
+                    editUsersSuccess(activeId);
                     if (!activeId) {
                       openAlert({
                         severity: 'success',

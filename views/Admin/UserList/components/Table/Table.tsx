@@ -39,10 +39,10 @@ export default function CustomTable({
         <TableHead>
           <TableRow>
             <TableCell>S.N</TableCell>
-            <TableCell align="right">Name</TableCell>
-            <TableCell align="right">Phone Number</TableCell>
-            <TableCell align="right">Email</TableCell>
-            <TableCell align="right">Action</TableCell>
+            <TableCell>Name</TableCell>
+            <TableCell>Phone Number</TableCell>
+            <TableCell>Email</TableCell>
+            <TableCell>Action</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -64,9 +64,9 @@ export default function CustomTable({
                   <TableCell component="th" scope="row">
                     {user?.name}
                   </TableCell>
-                  <TableCell align="right">{user?.phonenumber ?? ''}</TableCell>
-                  <TableCell align="right">{user?.email ?? ''}</TableCell>
-                  <TableCell align="right">
+                  <TableCell>{user?.phonenumber ?? ''}</TableCell>
+                  <TableCell>{user?.email ?? ''}</TableCell>
+                  <TableCell>
                     <Box display={'flex'}>
                       <IconButton onClick={() => handleEdit(user)}>
                         <EditIcon />
