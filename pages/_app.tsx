@@ -1,18 +1,17 @@
 import { ThemeProvider } from '@mui/material';
-import {
-  QueryClient,
-  QueryClientProvider
-} from '@tanstack/react-query';
-import { StoreProvider } from 'easy-peasy';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { StoreProvider, useStoreActions } from 'easy-peasy';
 import Head from 'next/head';
 import PropTypes from 'prop-types';
 import React from 'react';
-import store from 'store';
+import { useStore } from 'react-redux';
+import { wrapper } from 'store';
 import '../styles/globals.css';
 import theme from '../styles/theme';
 
-export default function MyApp(props: any) {
+function MyApp(props: any) {
   const { Component, pageProps } = props;
+  const store: any = useStore();
 
   React.useEffect(() => {
     // Remove the server-side injected CSS.
@@ -22,12 +21,9 @@ export default function MyApp(props: any) {
     }
   }, []);
 
-
   const queryClient = new QueryClient({
-    defaultOptions:{
-      
-    }
-  })
+    defaultOptions: {}
+  });
 
   return (
     <React.Fragment>
@@ -40,15 +36,16 @@ export default function MyApp(props: any) {
       </Head>
       <ThemeProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
-        <StoreProvider store={store}>
-          <Component {...pageProps} />
+          <StoreProvider store={store}>
+            <Component {...pageProps} />
           </StoreProvider>
-          </QueryClientProvider>
+        </QueryClientProvider>
       </ThemeProvider>
     </React.Fragment>
   );
 }
 
+export default wrapper.withRedux(MyApp);
 MyApp.propTypes = {
   Component: PropTypes.elementType.isRequired,
   pageProps: PropTypes.object.isRequired

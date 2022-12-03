@@ -32,6 +32,7 @@ import { SearchOutlined } from '@mui/icons-material';
 import ArrowCircleRightOutlinedIcon from '@mui/icons-material/ArrowCircleRightOutlined';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { useStoreActions } from 'easy-peasy';
 
 const drawerWidth = 215;
 
@@ -182,7 +183,7 @@ export default function MiniDrawer() {
     },
     {
       name: 'Courses',
-      path: '/courses',
+      path: '/',
       icon: '/images/topbar/course.svg',
       active: false
     }
@@ -224,7 +225,13 @@ export default function MiniDrawer() {
   const modalOpen = Boolean(anchorEl);
   const id = modalOpen ? 'simple-popover' : undefined;
   const smallScreen = useMediaQuery(theme.breakpoints.down(768));
-  console.log(smallScreen);
+  const { signOutSuccess } = useStoreActions((actions: any) => actions.auth);
+
+  const handleLogout = () => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('userProfile');
+    router.push('/login');
+  };
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
@@ -503,6 +510,19 @@ export default function MiniDrawer() {
                           />
                         </ListItemIcon>
                         <ListItemText primary="Settings" />
+                      </ListItemButton>
+                    </ListItem>
+                    <ListItem disablePadding>
+                      <ListItemButton onClick={handleLogout}>
+                        <ListItemIcon>
+                          <Image
+                            width={'26px'}
+                            height={'26px'}
+                            src={'/images/settings.svg'}
+                            alt={'icon'}
+                          />
+                        </ListItemIcon>
+                        <ListItemText primary="Sign out" />
                       </ListItemButton>
                     </ListItem>
                   </List>

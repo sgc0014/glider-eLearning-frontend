@@ -121,7 +121,7 @@ function Dashboard() {
 }
 export const Courses = ({ course }: any) => {
   return (
-    <Link href={`/admin/courses/${course.id}/add-chapter`} passHref>
+    <Link href={`/manage/courses/${course.id}/add-chapter`} passHref>
       <Box
         sx={{ cursor: 'pointer' }}
         width={'100%'}

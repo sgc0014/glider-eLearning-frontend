@@ -1,8 +1,9 @@
 import { Container } from '@mui/system';
 import Courses from 'views/Courses';
 import Main from 'layouts/main';
+import withAuth from 'components/WithAuth';
 
-export default function CoursesPage() {
+function CoursesPage() {
   return (
     <Main>
       <Container maxWidth={'lg'}>
@@ -11,3 +12,5 @@ export default function CoursesPage() {
     </Main>
   );
 }
+
+export default withAuth(CoursesPage)

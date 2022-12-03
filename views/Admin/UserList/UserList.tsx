@@ -6,7 +6,6 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Button, Grid, InputAdornment, OutlinedInput } from '@mui/material';
 import Image from 'next/image';
-import AddCourseModal from './components/AddCourseModal';
 import Link from 'next/link';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourse from 'hooks/useFetchCourse';
@@ -79,7 +78,6 @@ function UserList() {
         >
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
-          <AddCourseModal />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
