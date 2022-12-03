@@ -10,6 +10,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Toolbar from '@mui/material/Toolbar';
 import { Box } from '@mui/system';
+import Link from 'next/link';
 
 const drawerWidth = 315;
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
@@ -24,7 +25,15 @@ function Sidebar({ children }: any) {
   const path = [
     {
       name: 'Courses',
-      route: '/manage/courses'
+      route: '/manage/dashboard'
+    },
+    // {
+    //   name: 'Settings',
+    //   route: '/manage/setting'
+    // },
+    {
+      name: 'User list',
+      route: '/manage/userList'
     }
   ];
   return (
@@ -48,14 +57,16 @@ function Sidebar({ children }: any) {
       <Divider sx={{ background: '#fff', marginBottom: '20px' }} />
       <List>
         {path.map((item) => (
-          <ListItem key={item.name} disablePadding>
-            <ListItemButton>
-              <ListItemIcon></ListItemIcon>
-              <ListItemText
-                primary={<Typography color={'white'}>{item.name}</Typography>}
-              />
-            </ListItemButton>
-          </ListItem>
+          <Link key={item.name} href={item?.route}>
+            <ListItem disablePadding>
+              <ListItemButton>
+                <ListItemIcon></ListItemIcon>
+                <ListItemText
+                  primary={<Typography color={'white'}>{item.name}</Typography>}
+                />
+              </ListItemButton>
+            </ListItem>
+          </Link>
         ))}
       </List>
     </Drawer>

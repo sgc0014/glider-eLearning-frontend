@@ -78,7 +78,7 @@ function Dashboard() {
           aria-label="basic tabs example"
         >
           <Tab label="Courses" {...a11yProps(0)} />
-          <Tab label="Instructors" {...a11yProps(1)} />
+          {/* <Tab label="Instructors" {...a11yProps(1)} /> */}
           <AddCourseModal />
         </Tabs>
       </Box>

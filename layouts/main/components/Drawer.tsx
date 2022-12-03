@@ -176,7 +176,7 @@ export default function MiniDrawer() {
   const [tabsList, setTabsList] = React.useState([
     {
       name: 'Dashboard',
-      path: '/dashboard',
+      path: '/manage/dashboard',
       icon: '/images/topbar/dashboard.svg',
       active: false
     },
