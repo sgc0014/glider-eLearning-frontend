@@ -9,6 +9,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourse from 'hooks/useFetchCourse';
+import CustomTable from './components/Table/Table';
+import AddUser from './components/AddUser';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -63,6 +65,14 @@ function UserList() {
   const { courses } = useStoreState((actions: any) => actions.adminCourses);
 
   const [value, setValue] = React.useState(0);
+  const [isStudent, setIsStudent] = React.useState(false);
+  React.useEffect(() => {
+    if (value === 0) {
+      setIsStudent(true);
+    } else {
+      setIsStudent(false);
+    }
+  }, [value]);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -78,10 +88,13 @@ function UserList() {
         >
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
+          <Box display={'flex'} justifyContent={'flex-end'} flex={1}>
+            <AddUser isStudent={isStudent} />
+          </Box>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <Box></Box>
+        <CustomTable />
       </TabPanel>
       <TabPanel value={value} index={1}>
         Item Two
