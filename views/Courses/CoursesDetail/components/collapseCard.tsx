@@ -133,9 +133,9 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>
           {lesson?.type === 'video'
-            ? lesson?.video[0]?.title
-            : lesson?.pdf[0]?.title
-            ? lesson?.pdf[0]?.title
+            ? lesson?.video?.title
+            : lesson?.pdf?.title
+            ? lesson?.pdf?.title
             : ''}
         </StyledTypo5>
         <Box display={'flex'} gap={'6px'}>
