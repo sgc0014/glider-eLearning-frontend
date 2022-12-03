@@ -21,15 +21,15 @@ function Chapters({
 }: IProps) {
   const chapterRef: any = React.useRef(null);
   const [initialLoad, setInitialLoad] = React.useState(false);
-  React.useEffect(() => {
-    if (chapterRef && initialLoad) {
-      //only scroll to bottom when pressed add lesson and not on inital load
-      chapterRef.current.scrollTop = chapterRef.current.scrollHeight;
-    }
-    if (!initialLoad) {
-      setInitialLoad(true);
-    }
-  }, [values.lessons, chapterRef]);
+  // React.useEffect(() => {
+  //   if (chapterRef && initialLoad) {
+  //     //only scroll to bottom when pressed add lesson and not on inital load
+  //     chapterRef.current.scrollTop = chapterRef.current.scrollHeight;
+  //   }
+  //   if (!initialLoad) {
+  //     setInitialLoad(true);
+  //   }
+  // }, [values.lessons, chapterRef]);
 
   return (
     <Card

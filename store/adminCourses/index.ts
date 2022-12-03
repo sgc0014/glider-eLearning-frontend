@@ -40,8 +40,16 @@ const adminCoursesModel = {
       (elem: any) => elem.id === payload?.chapterId
     );
     if (chapterIndex !== -1) {
-      state.course.lessons =
+      if (!payload?.isCreate) {
+        let lessonsIndex = state.course.chapters[
+          chapterIndex
+        ].lessons.findIndex((elem: any) => elem.id === payload?.id);
+        if (lessonsIndex !== -1) {
+          state.course.chapters[chapterIndex].lessons[lessonsIndex] = payload;
+        }
+      } else {
         state.course.chapters[chapterIndex].lessons.push(payload);
+      }
     }
   }),
   lessonDeleteSuccess: action((state: any, payload) => {

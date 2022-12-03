@@ -75,6 +75,7 @@ function Curriculum() {
       return updateLesson(params);
     },
     onSuccess: (data: any) => {
+      
       console.log('data', data);
       data['isCreate'] = false;
       lessonsCreateSuccess(data);
@@ -192,8 +193,8 @@ function Curriculum() {
 
               return {
                 ...item,
-                video: item?.type === 'video' ? item?.video[0] : null,
-                quiz: item?.type === 'quiz' ? item?.quiz[0] : null
+                // video: item?.type === 'video' ? item?.video[0] : null,
+                // quiz: item?.type === 'quiz' ? item?.quiz[0] : null
 
                 // pdf: item?.type === 'pdf' ? item?.pdf[0] : null
               };
