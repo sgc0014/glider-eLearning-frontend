@@ -1,21 +1,27 @@
 export enum Status {
   DRAFT = 'draft',
   ACTIVE = 'active',
-  DELETED = 'deleted',
+  DELETED = 'deleted'
 }
 
 export enum ChapterStatus {
   DRAFT = 'draft',
-  PUBLISHED = 'published',
+  PUBLISHED = 'published'
 }
 
 export enum LessonType {
   VIDEO = 'video',
   PDF = 'pdf',
-  QUIZ = 'quiz',
+  QUIZ = 'quiz'
 }
 
 export enum QuestionType {
   SINGLE = 'single',
-  MULTIPLE = 'multiple',
+  MULTIPLE = 'multiple'
+}
+
+export enum UserRole {
+  ADMIN = 'admin',
+  INSTRUCTOR = 'instructor',
+  MEMBER = 'member'
 }

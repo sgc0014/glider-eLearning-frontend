@@ -55,7 +55,7 @@ export default function AddCourses() {
         justifyContent={'space-between'}
       >
         <Box display={'flex'} alignItems={'center'} gap={'16px'}>
-          <Link href={'/dashboard'}>
+          <Link href={'/manage/dashboard'}>
             <IconButton>
               <Image
                 width={'18px'}

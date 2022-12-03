@@ -4,6 +4,17 @@ const instance = axios.create({
   baseURL: process.env.API_URL,
   withCredentials: true
 });
+
+export const setAuthToken = (token?: string) => {
+  if (token) {
+    instance.defaults.headers['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete instance.defaults.headers['Authorization'];
+  }
+};
+
+export default instance;
+
 //Course
 export const fetchCourse = async () => {
   const { data } = await instance.get('/course/list');
@@ -76,3 +87,13 @@ export const deleteLesson = async (params: any) => {
   const { data } = await instance.post(`/lesson/${params?.id}/delete`);
   return data;
 };
+//lesson
+
+//auth
+
+export const signIn = async (params: any) => {
+  const { data } = await instance.post(`/auth/login`, params);
+  return data;
+};
+
+//auth

@@ -1,4 +1,5 @@
-import { action, createStore } from 'easy-peasy';
+import { action, actionOn, createStore } from 'easy-peasy';
+import { createWrapper, HYDRATE } from 'next-redux-wrapper';
 import adminCoursesModel from './adminCourses';
 import alertModel from './alertModel';
 import authModel from './auth';
@@ -10,10 +11,16 @@ const model = {
   auth: authModel,
   todo: [],
   loading: false,
-  alert: alertModel
+  alert: alertModel,
+  ssrHydrate: actionOn(
+    () => HYDRATE,
+    (state, target) => {
+      console.log('target', target);
+      state = target.payload;
+    }
+  )
 };
-const store = createStore({
-  ...model
-});
+const initStore = () => { return createStore(model) }
 
-export default store;
+export const wrapper = createWrapper(initStore)
+

@@ -78,7 +78,7 @@ function Dashboard() {
           aria-label="basic tabs example"
         >
           <Tab label="Courses" {...a11yProps(0)} />
-          <Tab label="Instructors" {...a11yProps(1)} />
+          {/* <Tab label="Instructors" {...a11yProps(1)} /> */}
           <AddCourseModal />
         </Tabs>
       </Box>
@@ -121,7 +121,7 @@ function Dashboard() {
 }
 export const Courses = ({ course }: any) => {
   return (
-    <Link href={`/admin/courses/${course.id}/add-chapter`} passHref>
+    <Link href={`/manage/courses/${course.id}/add-chapter`} passHref>
       <Box
         sx={{ cursor: 'pointer' }}
         width={'100%'}
