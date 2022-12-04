@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import CustomAlert from 'components/CustomAlert';
-import Sidebar from './components/Sidebar';
+import Sidebar, { DrawerHeader } from './components/Sidebar';
 
 function Admin({ children }: any) {
   return (
@@ -12,6 +12,7 @@ function Admin({ children }: any) {
         component="main"
         sx={{ flexGrow: 1, bgcolor: 'background.default', p: 3 }}
       >
+        <DrawerHeader />
         {children}
       </Box>
     </Box>
