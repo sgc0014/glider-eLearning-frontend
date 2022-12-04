@@ -15,6 +15,7 @@ import useFetchUsers from 'hooks/useUsersList';
 import { useMutation } from '@tanstack/react-query';
 import { deleteUsers } from 'api/api';
 import DeleteConfirmation from './components/DeleteConfirmation';
+import { UserRole } from 'constant';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -72,7 +73,10 @@ function UserList() {
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
   const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
-
+  const { isLoading, error } = useFetchUsers({
+    role: value === 0 ? UserRole.MEMBER : UserRole.INSTRUCTOR,
+    
+  });
   const [isStudent, setIsStudent] = React.useState(false);
   React.useEffect(() => {
     if (value === 0) {

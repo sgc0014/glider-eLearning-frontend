@@ -87,6 +87,20 @@ export const deleteLesson = async (params: any) => {
   const { data } = await instance.post(`/lesson/${params?.id}/delete`);
   return data;
 };
+export const fetchStudentInCourse = async (params: any) => {
+  const { data } = await instance.get(
+    `/users/course/${params?.courseId}/list`,
+    { ...params }
+  );
+  return data;
+};
+export const assignStudentToCourse = async (params: any) => {
+  const { data } = await instance.post(
+    `/users/course/${params?.courseId}/add`,
+    { ...params }
+  );
+  return data;
+};
 //lesson
 
 //User
@@ -95,8 +109,8 @@ export const fetchStudents = async (chapterId: any) => {
   return data;
 };
 
-export const fetchUsersList = async () => {
-  const { data } = await instance.get('/users/list');
+export const fetchUsersList = async (role?: any) => {
+  const { data } = await instance.get('/users/list' + `?role=${role}`);
   return data;
 };
 

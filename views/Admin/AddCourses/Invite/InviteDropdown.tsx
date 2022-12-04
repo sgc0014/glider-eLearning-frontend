@@ -1,0 +1,138 @@
+import {
+  styled,
+  Typography,
+  TextField,
+  TypographyProps,
+  Grid,
+  Card,
+  Button
+} from '@mui/material';
+import { Box } from '@mui/system';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { assignStudentToCourse, fetchStudentInCourse } from 'api/api';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { Field, Form, Formik } from 'formik';
+import { Autocomplete } from 'formik-mui';
+import { difference } from 'lodash';
+import { useRouter } from 'next/router';
+import { useState } from 'react';
+import * as Yup from 'yup';
+
+const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '20px',
+  lineHeight: '24.2px',
+  fontWeight: '400',
+  fontFamily: 'Inter',
+  color: theme.palette.common.black
+}));
+
+const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '14px',
+  lineHeight: '16.94px',
+  fontWeight: '300',
+  fontFamily: 'Inter',
+  color: theme.palette.common.black,
+  textTransform: 'capitalize'
+}));
+function InviteDropdown() {
+  const { users } = useStoreState((actions: any) => actions.users);
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
+  const router = useRouter();
+  const { slug } = router.query;
+
+  const [studentList, setStudentList] = useState([]);
+
+  const mutation: any = useMutation({
+    mutationFn: (params) => {
+      return assignStudentToCourse(params);
+    }
+  });
+  const { isLoading, isError, data, error } = useQuery({
+    queryFn: () => {
+      return fetchStudentInCourse({ courseId: slug });
+    },
+    onSuccess: (data) => {
+      console.log('data', data);
+      setStudentList(data);
+    }
+  });
+
+  return (
+    <Formik
+      enableReinitialize
+      initialValues={{ students: studentList ?? [] }}
+      onSubmit={(values, { setSubmitting }) => {
+        mutation.mutate(
+          {
+            courseId: slug,
+            users: values.students.map((el: any) => el?.id),
+            removeUsers: difference(
+              studentList.map((el: any) => el?.id),
+              values.students.map((el: any) => el?.id)
+            )
+          },
+          {
+            onSuccess: (data: any) => {
+              openAlert({
+                severity: 'success',
+                message: 'Students assigned successfully.'
+              });
+            }
+          }
+        );
+        setSubmitting(false);
+      }}
+      // validationSchema={Yup.object({
+      //   students: Yup.array().of(
+      //     Yup.string().email('Email not valid').required('Email is required')
+      //   )
+      // })}
+    >
+      {({ values, touched, errors }) => (
+        <Form>
+          <Box
+            justifyContent={'center'}
+            textAlign={'center'}
+            p={'10px 20px'}
+            minHeight={'90vh'}
+          >
+            <Grid alignItems={'center'} justifyContent={'center'} container>
+              <Grid item xs={12}>
+                <StyledTypo>Add Students to course</StyledTypo>
+              </Grid>
+
+              <Grid item xs={12}>
+                <Field
+                  name="students"
+                  component={Autocomplete}
+                  options={users}
+                  getOptionLabel={(option: any) => option?.name}
+                  style={{ width: 500 }}
+                  multiple
+                  renderInput={(params: any) => (
+                    <TextField
+                      {...params}
+                      // We have to manually set the corresponding fields on the input component
+                      name="students"
+                      error={touched['students'] && !!errors['students']}
+                      helperText={errors['students']}
+                      label="Choose your students"
+                      variant="outlined"
+                    />
+                  )}
+                />
+              </Grid>
+              <Grid item xs={12}>
+                <Button type="submit" variant="contained">
+                  Submit
+                </Button>
+              </Grid>
+            </Grid>
+          </Box>
+        </Form>
+      )}
+    </Formik>
+  );
+}
+
+export default InviteDropdown;
