@@ -120,7 +120,6 @@ function Settings() {
         }}
       >
         {({ values }: FormikProps<any>) => {
-          console.log('values', values);
           return (
             <Card>
               <Form>

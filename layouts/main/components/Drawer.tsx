@@ -197,7 +197,6 @@ export default function MiniDrawer() {
     setOpen(false);
   };
   React.useEffect(() => {
-    console.log(router.pathname);
     if (router.pathname) {
       setTabsList(
         tabsList.map((tab) => {

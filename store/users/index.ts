@@ -6,6 +6,15 @@ const usersModel = {
     state.users = payload
       ? payload.filter((elem: any) => elem?.role !== 'admin')
       : [];
+  }),
+  editUsersSuccess: action((state: any, payload) => {
+    const index = state.users.findIndex((elem: any) => elem?.id === payload.id);
+    if (index !== -1) {
+      state.users[index] = payload;
+    }
+  }),
+  deleteUsersSuccess: action((state: any, payload) => {
+    state.users.filter((elem: any) => elem?.id === payload.id);
   })
 };
 

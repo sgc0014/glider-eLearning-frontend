@@ -93,7 +93,6 @@ export default function Courses() {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
   const [selectedLessons, setSelectedLessons] = React.useState<any>(null);
-  console.log(selectedLessons);
   const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);

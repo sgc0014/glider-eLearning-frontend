@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import { Box, styled, TypographyProps } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
-import { createUsers, updateUsers } from 'api/api';
+import { createUsers, deleteUsers, updateUsers } from 'api/api';
 import { UserRole } from 'constant';
 import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
@@ -18,18 +18,12 @@ import { TextField } from 'formik-mui';
 import React, { Fragment } from 'react';
 import DeleteIcon from '@mui/icons-material/Delete';
 
-const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '14px',
-  lineHeight: '17px',
-  fontWeight: '400',
-  fontFamily: 'Inter',
-  color: theme.palette.common.black
-}));
 function DeleteConfirmation({
   isStudent,
   openModal,
   activeId,
-  setActiveId
+  setActiveId,
+  setOpenModal
 }: any) {
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
@@ -41,22 +35,40 @@ function DeleteConfirmation({
   const handleClose = () => {
     setOpen(false);
     setActiveId(null);
+    setOpenModal(null);
   };
   const handleOpen = () => {
     setOpen(true);
     setActiveId(null);
+    setOpenModal(true);
   };
 
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
-
-  const createUserMutation: any = useMutation({
+  const { deleteUsersSuccess } = useStoreActions(
+    (actions: any) => actions.users
+  );
+  const deleteUserMutation: any = useMutation({
     mutationFn: (params) => {
-      if (!activeId) {
-        return createUsers(params);
-      }
-      return updateUsers(params);
+      return deleteUsers(params);
     }
   });
+  const handleDelete = () => {
+    deleteUserMutation.mutate(
+      {
+        ...activeId
+      },
+      {
+        onSuccess: (data: any) => {
+          deleteUsersSuccess(data);
+          openAlert({
+            severity: 'success',
+            message: 'User deleted.'
+          });
+          handleClose();
+        }
+      }
+    );
+  };
   return (
     <Fragment>
       {/* <Button onClick={handleOpen} variant="contained">
@@ -78,10 +90,12 @@ function DeleteConfirmation({
             display={'flex'}
             gap={'26px'}
           >
-            <Button color={'error'} variant="contained">
+            <Button onClick={handleDelete} color={'error'} variant="contained">
               Delete
             </Button>
-            <Button variant="contained">Cancel</Button>
+            <Button onClick={handleClose} variant="contained">
+              Cancel
+            </Button>
           </Box>
         </DialogContent>
       </Dialog>

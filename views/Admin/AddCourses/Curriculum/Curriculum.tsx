@@ -59,7 +59,6 @@ function Curriculum() {
 
   const chapterMutation: any = useMutation({
     mutationFn: (params: any) => {
-      console.log(params);
       if (params?.isCreate) {
         return createChapter(params);
       }
@@ -76,7 +75,6 @@ function Curriculum() {
     },
     onSuccess: (data: any) => {
       
-      console.log('data', data);
       data['isCreate'] = false;
       lessonsCreateSuccess(data);
       queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
@@ -85,7 +83,6 @@ function Curriculum() {
   const queryClient = useQueryClient();
   const deleteLessonMutation: any = useMutation({
     mutationFn: (params: any) => {
-      console.log('params', params);
 
       return deleteLesson(params);
     },
@@ -124,7 +121,6 @@ function Curriculum() {
       onSubmit={(values, { setSubmitting, setFieldValue }) => {
         if (activeChapter !== null) {
           let oldChapters = values.chapters;
-          console.log(activeChapter, oldChapters);
           chapterMutation.mutate(
             {
               courseId: courseId,
@@ -137,7 +133,6 @@ function Curriculum() {
             },
             {
               onSuccess: (data: any) => {
-                console.log('success', data);
                 oldChapters[activeChapter].isCreate = false;
                 oldChapters[activeChapter].id = data.id;
 
@@ -172,7 +167,6 @@ function Curriculum() {
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
-          console.log('course', course);
 
           if (!isEmpty(course) && !isEmpty(course.chapters)) {
             let newChapters = course.chapters.map((item: any) => {

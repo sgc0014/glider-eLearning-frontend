@@ -17,7 +17,6 @@ const model = {
   ssrHydrate: actionOn(
     () => HYDRATE,
     (state, target) => {
-      console.log('target', target);
       state = target.payload;
     }
   )

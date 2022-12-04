@@ -48,7 +48,6 @@ const Question = ({
 }) => {
   let formQuestion =
     values.lessons[activeLesson].quiz.questions[activeQuestion];
-  const prevType = usePrevious(formQuestion.type);
 
   const handleAddAnswer = (helper: FieldArrayRenderProps) => {
     helper.push({
@@ -57,6 +56,7 @@ const Question = ({
       isCorrect: false
     });
   };
+  
   return (
     <Card sx={{ marginTop: '20px' }}>
       <Grid container spacing={2}>
@@ -71,6 +71,9 @@ const Question = ({
             label="Answer Type"
             setFieldValue={setFieldValue}
             fullWidth
+            formikValue={
+              values.lessons[activeLesson].quiz.questions[activeQuestion].type
+            }
           >
             <MenuItem value={QuestionType.SINGLE}>Single</MenuItem>
             <MenuItem value={QuestionType.MULTIPLE}>Multiple</MenuItem>
@@ -88,6 +91,10 @@ const Question = ({
             multiline
             minRows={4}
             setFieldValue={setFieldValue}
+            formikValue={
+              values.lessons[activeLesson].quiz.questions[activeQuestion]
+                .question
+            }
           />
         </Grid>
         <Grid container item xs={12}>
@@ -150,6 +157,11 @@ export const Answer = ({
           multiline
           minRows={4}
           setFieldValue={setFieldValue}
+          formikValue={
+            values.lessons[activeLesson].quiz.questions[activeQuestion].answers[
+              activeAnswer
+            ]?.text
+          }
         />
       </Grid>
       <Grid item xs={12}>
@@ -165,7 +177,6 @@ export const Answer = ({
                     let answerExists = formQuestion.answers.findIndex(
                       (el: any) => el.isCorrect
                     );
-                    console.log('answerExists', answerExists, checked);
                     if (answerExists !== -1) {
                       if (activeAnswer === answerExists) {
                         setFieldValue(
@@ -203,9 +214,13 @@ export const Answer = ({
 };
 
 const WrappedField = (props: any) => {
-  const { id, name } = props;
+  const { id, name, formikValue } = props;
   const [value, setValue] = React.useState('');
-
+  useEffect(() => {
+    if (formikValue) {
+      setValue(formikValue);
+    }
+  }, [formikValue]);
   return (
     <Field
       id={id}

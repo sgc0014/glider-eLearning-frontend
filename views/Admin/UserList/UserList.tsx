@@ -65,10 +65,8 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   opacity: 0.6
 }));
 function UserList() {
-  useFetchCourse();
   const { users } = useStoreState((actions: any) => actions.users);
   console.log('users', users);
-  const { isLoading, error } = useFetchUsers();
 
   const [value, setValue] = React.useState(0);
   const [activeId, setActiveId] = React.useState(null);
@@ -110,12 +108,14 @@ function UserList() {
               activeId={activeId}
               isStudent={isStudent}
               setActiveId={setActiveId}
+              setOpenModal={setOpenEditModal}
             />
             <DeleteConfirmation
               openModal={openDeleteModal}
               activeId={activeId}
               isStudent={isStudent}
               setActiveId={setActiveId}
+              setOpenModal={setOpenDeleteModal}
             />
           </Box>
         </Tabs>
