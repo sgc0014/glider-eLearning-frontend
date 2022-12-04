@@ -1,4 +1,5 @@
 import { action } from 'easy-peasy';
+import { orderBy } from 'lodash';
 
 const adminCoursesModel = {
   courses: [],
@@ -48,7 +49,12 @@ const adminCoursesModel = {
           state.course.chapters[chapterIndex].lessons[lessonsIndex] = payload;
         }
       } else {
-        state.course.chapters[chapterIndex].lessons.push(payload);
+        let oldLessons = state.course.chapters[chapterIndex].lessons;
+
+        state.course.chapters[chapterIndex].lessons = orderBy(
+          [...oldLessons, payload],
+          ['orderNo']
+        );
       }
     }
   }),

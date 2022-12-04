@@ -129,7 +129,6 @@ function AddCourseModal() {
           }}
         >
           {({ isSubmitting, errors }: FormikProps<any>) => {
-            console.log(errors);
 
             return (
               <Box

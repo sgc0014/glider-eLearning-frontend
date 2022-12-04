@@ -26,7 +26,6 @@ function ForgotPassword() {
         }}
       >
         {({ values, setFieldValue, submitForm, errors }) => {
-          console.log(values);
           return (
             <Form>
               <Box
