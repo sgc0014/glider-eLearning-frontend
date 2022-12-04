@@ -11,6 +11,10 @@ import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourse from 'hooks/useFetchCourse';
 import CustomTable from './components/Table/Table';
 import AddUser from './components/AddUser';
+import useFetchUsers from 'hooks/useUsersList';
+import { useMutation } from '@tanstack/react-query';
+import { deleteUsers } from 'api/api';
+import DeleteConfirmation from './components/DeleteConfirmation';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -62,9 +66,15 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 function UserList() {
   useFetchCourse();
-  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+  const { users } = useStoreState((actions: any) => actions.users);
+  console.log('users', users);
+  const { isLoading, error } = useFetchUsers();
 
   const [value, setValue] = React.useState(0);
+  const [activeId, setActiveId] = React.useState(null);
+  const [openEditModal, setOpenEditModal] = React.useState(null);
+  const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
+
   const [isStudent, setIsStudent] = React.useState(false);
   React.useEffect(() => {
     if (value === 0) {
@@ -77,6 +87,12 @@ function UserList() {
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
+  const deleteMutation: any = useMutation({
+    mutationFn: (params) => {
+      return deleteUsers(params);
+    }
+  });
   return (
     <Box>
       <StyledTypo>Userlist</StyledTypo>
@@ -89,15 +105,38 @@ function UserList() {
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
           <Box display={'flex'} justifyContent={'flex-end'} flex={1}>
-            <AddUser isStudent={isStudent} />
+            <AddUser
+              openModal={openEditModal}
+              activeId={activeId}
+              isStudent={isStudent}
+              setActiveId={setActiveId}
+            />
+            <DeleteConfirmation
+              openModal={openDeleteModal}
+              activeId={activeId}
+              isStudent={isStudent}
+              setActiveId={setActiveId}
+            />
           </Box>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <CustomTable />
+        <CustomTable
+          users={users}
+          setOpenEditModal={setOpenEditModal}
+          setActiveId={setActiveId}
+          isStudent={isStudent}
+          setOpenDeleteModal={setOpenDeleteModal}
+        />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        <CustomTable
+          users={users}
+          setOpenEditModal={setOpenEditModal}
+          setActiveId={setActiveId}
+          isStudent={isStudent}
+          setOpenDeleteModal={setOpenDeleteModal}
+        />
       </TabPanel>
     </Box>
   );

@@ -4,11 +4,13 @@ import adminCoursesModel from './adminCourses';
 import alertModel from './alertModel';
 import authModel from './auth';
 import coursesModel from './courses';
+import usersModel from './users';
 
 const model = {
   courses: coursesModel,
   adminCourses: adminCoursesModel,
   auth: authModel,
+  users:usersModel,
   todo: [],
   loading: false,
   alert: alertModel,

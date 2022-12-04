@@ -113,8 +113,8 @@ export default function Courses() {
       !isEmpty(course) &&
       !isEmpty(course.chapters) &&
       !isEmpty(course.chapters[0].lessons) &&
-      !isEmpty(course.chapters[0].lessons[0].video[0]) &&
-      !isEmpty(course.chapters[0].lessons[0].video[0].videoUrl)
+      !isEmpty(course.chapters[0].lessons[0].video) &&
+      !isEmpty(course.chapters[0].lessons[0].video?.videoUrl)
     ) {
       setSelectedLessons(course.chapters[0].lessons[0]);
     }
@@ -122,7 +122,7 @@ export default function Courses() {
 
   return (
     <NewWrapper display={'flex'} gap={'4px'}>
-      <Box flex={'70%'} width={'100%'} >
+      <Box flex={'70%'} width={'100%'}>
         <Box display={'flex'} mb={'126px'}>
           <Box width={'100%'}>
             <StyledPlayer
@@ -137,7 +137,7 @@ export default function Courses() {
               url={
                 selectedLessons
                   ? selectedLessons.type === 'video'
-                    ? selectedLessons?.video[0]?.videoUrl
+                    ? selectedLessons?.video?.videoUrl
                     : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
                   : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
               }

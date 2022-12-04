@@ -6,26 +6,33 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
+import EditIcon from '@mui/icons-material/Edit';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { Box, IconButton } from '@mui/material';
+import { UserRole } from 'constant';
+import { useMutation } from '@tanstack/react-query';
+import { deleteUsers } from 'api/api';
 
-function createData(
-  name: string,
-  calories: number,
-  fat: number,
-  carbs: number,
-  protein: number,
-) {
-  return { name, calories, fat, carbs, protein };
-}
+export default function CustomTable({
+  users,
+  setActiveId,
+  setOpenEditModal,
+  isStudent,
+  setOpenDeleteModal
+}: any) {
+  const handleEdit = (id: any) => {
+    setActiveId(id);
+    setOpenEditModal(true);
+  };
+  const handleView = (id: any) => {
+    setActiveId(id);
+  };
+  const handleDelete = (id: any) => {
+    setActiveId(id);
+    setOpenDeleteModal(id);
+  };
 
-const rows = [
-  createData('Frozen yoghurt', 159, 6.0, 24, 4.0),
-  createData('Ice cream sandwich', 237, 9.0, 37, 4.3),
-  createData('Eclair', 262, 16.0, 24, 6.0),
-  createData('Cupcake', 305, 3.7, 67, 4.3),
-  createData('Gingerbread', 356, 16.0, 49, 3.9),
-];
-
-export default function CustomTable() {
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -39,20 +46,41 @@ export default function CustomTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
-            <TableRow
-              key={row.name}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
-              <TableCell component="th" scope="row">
-                {row.name}
-              </TableCell>
-              <TableCell align="right">{row.calories}</TableCell>
-              <TableCell align="right">{row.fat}</TableCell>
-              <TableCell align="right">{row.carbs}</TableCell>
-              <TableCell align="right">{row.protein}</TableCell>
-            </TableRow>
-          ))}
+          {users &&
+            users
+              .filter((item: any) =>
+                isStudent
+                  ? item?.role === UserRole.MEMBER
+                  : item?.role === UserRole.INSTRUCTOR
+              )
+              .map((user: any, index: number) => (
+                <TableRow
+                  key={user?.id}
+                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+                >
+                  <TableCell component="th" scope="row">
+                    {index + 1}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {user?.name}
+                  </TableCell>
+                  <TableCell align="right">{user?.phonenumber ?? ''}</TableCell>
+                  <TableCell align="right">{user?.email ?? ''}</TableCell>
+                  <TableCell align="right">
+                    <Box display={'flex'}>
+                      <IconButton onClick={() => handleEdit(user)}>
+                        <EditIcon />
+                      </IconButton>
+                      <IconButton onClick={() => handleView(user)}>
+                        <VisibilityIcon />
+                      </IconButton>
+                      <IconButton onClick={() => handleDelete(user)}>
+                        <DeleteIcon />
+                      </IconButton>
+                    </Box>
+                  </TableCell>
+                </TableRow>
+              ))}
         </TableBody>
       </Table>
     </TableContainer>

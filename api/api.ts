@@ -89,6 +89,33 @@ export const deleteLesson = async (params: any) => {
 };
 //lesson
 
+//User
+export const fetchStudents = async (chapterId: any) => {
+  const { data } = await instance.get('/lesson/' + chapterId);
+  return data;
+};
+
+export const fetchUsersList = async () => {
+  const { data } = await instance.get('/users/list');
+  return data;
+};
+
+export const createUsers = async (params: any) => {
+  const { data } = await instance.post('/users/create', params);
+  return data;
+};
+
+export const updateUsers = async (params: any) => {
+  const { data } = await instance.post(`/users/update`, params);
+  return data;
+};
+
+export const deleteUsers = async (params: any) => {
+  const { data } = await instance.post(`/users/${params?.id}/delete`);
+  return data;
+};
+//User
+
 //auth
 
 export const signIn = async (params: any) => {
