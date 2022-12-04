@@ -1,4 +1,5 @@
 import {
+  AutocompleteRenderInputParams,
   BoxProps,
   Button,
   Card,
@@ -8,14 +9,17 @@ import {
   IconButton,
   styled,
   Typography,
-  TypographyProps
+  TypographyProps,
+  TextField as MuiTextField
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
 import { createCourse } from 'api';
-import { useStoreActions } from 'easy-peasy';
+import { UserRole } from 'constant';
+import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, Form, Formik, FormikProps } from 'formik';
-import { TextField } from 'formik-mui';
+import { Autocomplete, TextField } from 'formik-mui';
+import useFetchUsers from 'hooks/useUsersList';
 import Image from 'next/image';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
@@ -58,6 +62,9 @@ function AddCourseModal() {
   const { courseCreateSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
+  const { users } = useStoreState((actions: any) => actions.users);
+
+  useFetchUsers({ role: UserRole.INSTRUCTOR });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const mutation: any = useMutation({
@@ -96,7 +103,7 @@ function AddCourseModal() {
           initialValues={{
             title: '',
             // url: '',
-            // instructors: '',
+            instructors: [],
             imageUrl: '',
             description: ''
           }}
@@ -114,22 +121,27 @@ function AddCourseModal() {
           })}
           onSubmit={async (values, { resetForm }) => {
             try {
-              mutation.mutate(values, {
-                onSuccess: (data: any) => {
-                  resetForm();
-                  courseCreateSuccess(data);
-                  handleClose();
-                  openAlert({
-                    severity: 'success',
-                    message: 'Course created.'
-                  });
+              mutation.mutate(
+                {
+                  ...values,
+                  instructors: values.instructors.map((el: any) => el?.id)
+                },
+                {
+                  onSuccess: (data: any) => {
+                    resetForm();
+                    courseCreateSuccess(data);
+                    handleClose();
+                    openAlert({
+                      severity: 'success',
+                      message: 'Course created.'
+                    });
+                  }
                 }
-              });
+              );
             } catch (error) {}
           }}
         >
-          {({ isSubmitting, errors }: FormikProps<any>) => {
-
+          {({ isSubmitting, errors, touched, values }: FormikProps<any>) => {
             return (
               <Box
                 maxWidth={'817px'}
@@ -181,16 +193,39 @@ function AddCourseModal() {
                         <Grid item xs={12}>
                           <Box>
                             <FormLabel>
-                              <StyledTypo1>Choose your instructor</StyledTypo1>
+                              {/* <StyledTypo1>Choose your instructor</StyledTypo1> */}
                             </FormLabel>
                           </Box>
                           <Field
+                            name="instructors"
+                            component={Autocomplete}
+                            options={users}
+                            getOptionLabel={(option: any) => option?.name}
+                            style={{ width: 300 }}
+                            multiple
+                            renderInput={(params: any) => (
+                              <MuiTextField
+                                {...params}
+                                // We have to manually set the corresponding fields on the input component
+                                name="instructors"
+                                error={
+                                  touched['instructors'] &&
+                                  !!errors['instructors']
+                                }
+                                helperText={errors['instructors']}
+                                label="Choose your instructor"
+                                variant="outlined"
+                              />
+                            )}
+                          />
+
+                          {/* <Field
                             component={TextField}
                             fullWidth
                             name="instructors"
                             placeholder="John Doe"
                             sx={{ height: '41px' }}
-                          />
+                          /> */}
                         </Grid>
                       </Grid>
                       <Grid container item xs={6} spacing={4}>

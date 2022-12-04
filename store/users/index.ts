@@ -1,10 +1,11 @@
+import { UserRole } from 'constant';
 import { action } from 'easy-peasy';
 
 const usersModel = {
   users: [],
   fetchUsersSuccess: action((state: any, payload) => {
     state.users = payload
-      ? payload.filter((elem: any) => elem?.role !== 'admin')
+      ? payload.filter((elem: any) => elem?.role !== UserRole.ADMIN)
       : [];
   }),
   editUsersSuccess: action((state: any, payload) => {

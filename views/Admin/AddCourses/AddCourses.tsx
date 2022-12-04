@@ -7,13 +7,16 @@ import {
   Typography
 } from '@mui/material';
 import { Box, BoxProps, styled, TypographyProps } from '@mui/system';
+import { UserRole } from 'constant';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import useFetchUsers from 'hooks/useUsersList';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import Curriculum from './Curriculum';
 import Invite from './Invite';
+import InviteDropdown from './Invite/InviteDropdown';
 import Publish from './Publish';
 import Settings from './Settings';
 
@@ -39,7 +42,7 @@ const StyledTab = styled(Tab)<TabProps>(({ theme }) => ({
 export default function AddCourses() {
   const router = useRouter();
   const courseId = router.query.slug;
-
+  useFetchUsers({ role: UserRole.MEMBER });
   useFetchCourseDetails({ courseId });
   const [value, setValue] = React.useState(0);
 
@@ -92,7 +95,7 @@ export default function AddCourses() {
           <Settings />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          <Invite />
+          <InviteDropdown />
         </TabPanel>
         <TabPanel value={value} index={3}>
           <Publish />
