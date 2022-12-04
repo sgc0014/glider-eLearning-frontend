@@ -196,9 +196,9 @@ export default function Courses() {
                 onChange={handleChange}
                 aria-label="basic tabs example"
               >
-                <StyledTab label="Item One" />
-                <StyledTab label="Item Two" />
-                <StyledTab label="Item Three" />
+                <StyledTab label="Lecture Notes" />
+                <StyledTab label="About Instructor" />
+                <StyledTab label="Lecture Handouts" />
               </Tabs>
             </Box>
             <TabPanel value={value} index={0}>

@@ -134,6 +134,8 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
         <StyledTypo5>
           {lesson?.type === 'video'
             ? lesson?.video?.title
+            : lesson?.type === 'quiz'
+            ? lesson?.quiz?.title
             : lesson?.pdf?.title
             ? lesson?.pdf?.title
             : ''}
