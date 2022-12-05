@@ -89,8 +89,7 @@ function AddUser({
                 {
                   onSuccess: (data: any) => {
                     resetForm();
-                    handleClose();
-                    editUsersSuccess(activeId);
+                    editUsersSuccess(data?.id);
                     if (!activeId) {
                       openAlert({
                         severity: 'success',
@@ -102,6 +101,7 @@ function AddUser({
                         message: 'User updated.'
                       });
                     }
+                    handleClose();
                   }
                 }
               );

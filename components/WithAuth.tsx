@@ -5,13 +5,15 @@ import { useStoreActions, useStoreState } from 'easy-peasy';
 import { setAuthToken } from 'api/api';
 
 const withAuth =
-  (WrappedComponent: any, roles?: null | string[]) => (props: any) => {
+  (WrappedComponent: any, roles?: null | string[], condition?: any) =>
+  (props: any) => {
     // checks whether we are on client / browser or server.
     if (typeof window !== 'undefined') {
       const router = useRouter();
 
+      const localProfile = localStorage.getItem('userProfile');
       const token = localStorage.getItem('access_token');
-      const userProfile = localStorage.getItem('userProfile');
+      const userProfile = localProfile ? JSON.parse(localProfile) : null;
       const { loadUser } = useStoreActions((actions: any) => actions.auth);
 
       if (!token || !userProfile) {
@@ -19,9 +21,18 @@ const withAuth =
         router.push('/login');
         return null;
       }
+
       loadUser();
+      console.log('condition', condition, !condition?.byPassChangeCondition);
+      if (!condition?.byPassChangeCondition) {
+        if (userProfile?.passwordExpired) {
+          router.push('/change-password');
+          return null;
+        }
+      }
+
       if (roles) {
-        let user = JSON.parse(userProfile);
+        let user = userProfile;
         const check = _.intersection(roles, [user.role]);
         if (check.length === 0) {
           // role not authorised so redirect to home page

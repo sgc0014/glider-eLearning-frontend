@@ -24,8 +24,10 @@ import CollapseCard from './components/collapseCard';
 import React from 'react';
 import { useRouter } from 'next/router';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
-import { useStoreState } from 'easy-peasy';
+import { useStoreActions, useStoreState } from 'easy-peasy';
 import { isEmpty } from 'lodash';
+import VideoSection from './components/VideoSection';
+import QuizSection from './components/QuizSection';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -102,6 +104,7 @@ export default function Courses() {
   const courseId = router.query.slug;
 
   useFetchCourseDetails({ courseId: courseId });
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
@@ -117,115 +120,45 @@ export default function Courses() {
     ) {
       setSelectedLessons(course.chapters[0].lessons[0]);
     }
-  }, [course]);
+    const localNote = localStorage.getItem('savedNote');
 
+    const savedNote =
+      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
+    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
+    if (noteExists !== -1) {
+      setNotes(savedNote[noteExists].note);
+    }
+  }, [course]);
+  const handleSaveNotes = () => {
+    const localNote = localStorage.getItem('savedNote');
+    const savedNote =
+      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
+    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
+    if (noteExists !== -1) {
+      savedNote[noteExists].note = notes;
+    } else {
+      savedNote.push({
+        id: courseId,
+        note: notes
+      });
+    }
+    localStorage.setItem('savedNote', JSON.stringify(savedNote));
+    openAlert({
+      severity: 'success',
+      message: 'Note saved.'
+    });
+  };
   return (
-    <NewWrapper display={'flex'} gap={'4px'}>
+    <NewWrapper display={'flex'} gap={'10px'}>
       <Box flex={'70%'} width={'100%'}>
-        <Box display={'flex'} mb={'126px'}>
-          <Box width={'100%'}>
-            <StyledPlayer
-              width="100%"
-              height="100%"
-              controls={true}
-              onReady={() => console.log('onReady')}
-              onStart={() => console.log('onStart')}
-              onBuffer={() => console.log('onBuffer')}
-              onSeek={(e) => console.log('onSeek', e)}
-              onError={(e) => console.log('onError', e)}
-              url={
-                selectedLessons
-                  ? selectedLessons.type === 'video'
-                    ? selectedLessons?.video?.videoUrl
-                    : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
-                  : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
-              }
-            />
-            {/* <Box width={'100%'} height={'458px'} position={'relative'}>
-              <Image
-                layout="fill"
-                src={'/images/test.png'}
-                alt={'thumbnail'}
-                objectFit={'cover'}
-              />
-            </Box> */}
-            <StyledBox width={'100%'} height={'111px'}>
-              <Box
-                display={'flex'}
-                justifyContent={'space-between'}
-                alignItems={'center'}
-              >
-                <StyledTypo>{course?.title ?? ''}</StyledTypo>
-                <Box display={'flex'} alignItems={'center'} gap={'20px'}>
-                  <Image
-                    src={'/images/clock.svg'}
-                    width={'22px'}
-                    height={'22px'}
-                    alt={'icon'}
-                  />
-                  <StyledTypo1>15 days remaining</StyledTypo1>
-                </Box>
-              </Box>
-              <Box
-                display={'flex'}
-                mt={'22px'}
-                gap={'22px'}
-                alignItems={'center'}
-              >
-                <StyledTypo2>Dr. Neil Nedley</StyledTypo2>
-                <Divider
-                  sx={{ width: '1px', height: '22px', background: '#fff' }}
-                />
-                <StyledTypo2>Session - 02</StyledTypo2>
-                <Divider
-                  sx={{ width: '1px', height: '22px', background: '#fff' }}
-                />
-                <StyledTypo2>Lecture - 02</StyledTypo2>
-                <Divider
-                  sx={{ width: '1px', height: '22px', background: '#fff' }}
-                />
-              </Box>
-            </StyledBox>
-          </Box>
-        </Box>
-        <StyledBox1 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
-          <Box sx={{ width: '100%' }}>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-              <Tabs
-                value={value}
-                onChange={handleChange}
-                aria-label="basic tabs example"
-              >
-                <StyledTab label="Lecture Notes" />
-                <StyledTab label="About Instructor" />
-                <StyledTab label="Lecture Handouts" />
-              </Tabs>
-            </Box>
-            <TabPanel value={value} index={0}>
-              <StyledTextField
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                fullWidth
-                multiline
-                minRows={10}
-              />
-              <Box mt={'50px'}>
-                <Button
-                  variant="contained"
-                  sx={{ borderRadius: '6px', padding: '14px 40px' }}
-                >
-                  Save Notes
-                </Button>
-              </Box>
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              Item Two
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              Item Three
-            </TabPanel>
-          </Box>
-        </StyledBox1>
+        {/* <VideoSection
+          selectedLessons={selectedLessons}
+          setSelectedLessons={setSelectedLessons}
+        /> */}
+        <QuizSection
+          selectedLessons={selectedLessons}
+          setSelectedLessons={setSelectedLessons}
+        />
       </Box>
       <Box flex={'30%'}>
         {course?.chapters &&

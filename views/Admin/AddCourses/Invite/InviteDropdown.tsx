@@ -10,6 +10,7 @@ import {
 import { Box } from '@mui/system';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { assignStudentToCourse, fetchStudentInCourse } from 'api/api';
+import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
 import { Autocomplete } from 'formik-mui';
@@ -49,11 +50,11 @@ function InviteDropdown() {
   });
   const { isLoading, isError, data, error } = useQuery({
     queryFn: () => {
-      return fetchStudentInCourse({ courseId: slug });
+      return fetchStudentInCourse({ courseId: slug, role: UserRole.MEMBER });
     },
     onSuccess: (data) => {
       console.log('data', data);
-      setStudentList(data);
+      setStudentList(data.filter((elem:any) => elem?.role === UserRole.MEMBER));
     }
   });
 
@@ -65,11 +66,11 @@ function InviteDropdown() {
         mutation.mutate(
           {
             courseId: slug,
-            users: values.students.map((el: any) => el?.id),
-            removeUsers: difference(
-              studentList.map((el: any) => el?.id),
-              values.students.map((el: any) => el?.id)
-            )
+            users: values.students.map((el: any) => el?.id)
+            // removeUsers: difference(
+            //   studentList.map((el: any) => el?.id),
+            //   values.students.map((el: any) => el?.id)
+            // )
           },
           {
             onSuccess: (data: any) => {

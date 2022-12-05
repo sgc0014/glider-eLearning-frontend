@@ -11,16 +11,19 @@ import {
   TextField as MuiTextField
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { useMutation } from '@tanstack/react-query';
-import { deleteCourse, updateCourse } from 'api/api';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { deleteCourse, fetchStudentInCourse, updateCourse } from 'api/api';
+import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, Form, Formik, FormikProps } from 'formik';
-import { TextField } from 'formik-mui';
+import { Autocomplete, TextField } from 'formik-mui';
 import useFetchCourse from 'hooks/useFetchCourse';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import useFetchUsers from 'hooks/useUsersList';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
+import DeleteConfirmation from './components/DeleteConfirmation';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -76,6 +79,8 @@ function Settings() {
   const courseId = router.query.slug;
 
   const { course } = useStoreState((state: any) => state.adminCourses);
+  const { users } = useStoreState((actions: any) => actions.users);
+
   const { courseCreateSuccess, courseDeleteSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
@@ -85,11 +90,28 @@ function Settings() {
       return updateCourse(params);
     }
   });
-  const deleteMutation: any = useMutation({
-    mutationFn: (params) => {
-      return deleteCourse(params);
+
+  const { isLoading, isError, data, error } = useQuery({
+    queryFn: () => {
+      return fetchStudentInCourse({
+        courseId: courseId,
+        role: UserRole.INSTRUCTOR
+      });
+    },
+    onSuccess: (data) => {
+      console.log('data', data);
+      setStudentList(
+        data.filter((elem: any) => elem?.role === UserRole.INSTRUCTOR)
+      );
     }
   });
+
+  useFetchUsers({ role: UserRole.INSTRUCTOR });
+
+  const [studentList, setStudentList] = useState([]);
+  const [activeId, setActiveId] = React.useState(null);
+  const [openEditModal, setOpenEditModal] = React.useState(null);
+  const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
 
   return (
     <Box
@@ -105,7 +127,8 @@ function Settings() {
           id: course?.id ?? '',
           title: course?.title ?? '',
           // url: '',
-          instructors: course?.instructors ?? '',
+          instructors: studentList ?? [],
+
           imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
         }}
@@ -119,7 +142,7 @@ function Settings() {
           } catch (error) {}
         }}
       >
-        {({ values }: FormikProps<any>) => {
+        {({ values, touched, errors }: FormikProps<any>) => {
           return (
             <Card>
               <Form>
@@ -153,28 +176,38 @@ function Settings() {
                           fullWidth
                           sx={{ height: '41px' }}
                           placeholder="Your First Course"
+                          value={course?.slug ?? ''}
+                          disabled={true}
                         />
                         <Box pt={'30px'}>
                           <StyledTypo1>
-                            {
-                              ' https://codemasters.thinkific.com/courses/ your-first-course'
-                            }
+                            {' https://codemasters.thinkific.com/courses/' +
+                              course?.slug}
                           </StyledTypo1>
                         </Box>
                       </Grid>
                     </Grid>
                     <Grid item xs={12}>
-                      <Box>
-                        <FormLabel>
-                          <StyledTypo1>Choose your instructor</StyledTypo1>
-                        </FormLabel>
-                      </Box>
                       <Field
-                        component={TextField}
                         name="instructors"
-                        placeholder="John Doe"
-                        sx={{ height: '41px' }}
-                        fullWidth
+                        component={Autocomplete}
+                        options={users}
+                        getOptionLabel={(option: any) => option?.name}
+                        style={{ width: 300 }}
+                        multiple
+                        renderInput={(params: any) => (
+                          <MuiTextField
+                            {...params}
+                            // We have to manually set the corresponding fields on the input component
+                            name="instructors"
+                            error={
+                              touched['instructors'] && !!errors['instructors']
+                            }
+                            helperText={errors['instructors']}
+                            label="Choose your instructor"
+                            variant="outlined"
+                          />
+                        )}
                       />
                     </Grid>
                   </Grid>
@@ -264,7 +297,6 @@ function Settings() {
                         multiline
                         minRows={4}
                         name="description"
-                        
                       />
                     </Grid>
                   </Grid>
@@ -284,12 +316,8 @@ function Settings() {
                 <Box mt={'36px'}>
                   <Button
                     onClick={() => {
-                      deleteMutation.mutate(course?.id, {
-                        onSuccess: (data: any) => {
-                          courseDeleteSuccess(data);
-                          router.push('/dashboard');
-                        }
-                      });
+                      setActiveId(course?.id);
+                      setOpenDeleteModal(course?.id);
                     }}
                   >
                     <Image
@@ -303,6 +331,12 @@ function Settings() {
                     </StyledTypo4>
                   </Button>
                 </Box>
+                <DeleteConfirmation
+                  openModal={openDeleteModal}
+                  activeId={activeId}
+                  setActiveId={setActiveId}
+                  setOpenModal={setOpenDeleteModal}
+                />
               </Form>
             </Card>
           );

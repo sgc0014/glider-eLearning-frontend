@@ -1,4 +1,5 @@
 import { Box, styled } from '@mui/material';
+import CustomAlert from 'components/CustomAlert';
 import React from 'react';
 import MiniDrawer from './components/Drawer';
 
@@ -14,7 +15,9 @@ function Main({ children }: { children: React.ReactNode }) {
   return (
     <React.Fragment>
       <MiniDrawer />
-      <StyledBox component="main" sx={{ flexGrow: 1, p: 3 }}>
+      <CustomAlert />
+
+      <StyledBox component="main" sx={{ flexGrow: 1, p: { xs: 0, sm: 3 } }}>
         {children}
       </StyledBox>
     </React.Fragment>

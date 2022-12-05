@@ -1,10 +1,12 @@
 import { Box } from '@mui/material';
+import CustomAlert from 'components/CustomAlert';
 import Image from 'next/image';
 import React from 'react';
 
 function Minimum({ children }: { children: React.ReactNode }) {
   return (
     <React.Fragment>
+       <CustomAlert />
       <Box
         display={'flex'}
         justifyContent={'center'}

@@ -74,8 +74,7 @@ function UserList() {
   const [openEditModal, setOpenEditModal] = React.useState(null);
   const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
   const { isLoading, error } = useFetchUsers({
-    role: value === 0 ? UserRole.MEMBER : UserRole.INSTRUCTOR,
-    
+    role: value === 0 ? UserRole.MEMBER : UserRole.INSTRUCTOR
   });
   const [isStudent, setIsStudent] = React.useState(false);
   React.useEffect(() => {
@@ -106,23 +105,23 @@ function UserList() {
         >
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
-          <Box display={'flex'} justifyContent={'flex-end'} flex={1}>
-            <AddUser
-              openModal={openEditModal}
-              activeId={activeId}
-              isStudent={isStudent}
-              setActiveId={setActiveId}
-              setOpenModal={setOpenEditModal}
-            />
-            <DeleteConfirmation
-              openModal={openDeleteModal}
-              activeId={activeId}
-              isStudent={isStudent}
-              setActiveId={setActiveId}
-              setOpenModal={setOpenDeleteModal}
-            />
-          </Box>
         </Tabs>
+        <Box display={'flex'} justifyContent={'flex-end'} flex={1}>
+          <AddUser
+            openModal={openEditModal}
+            activeId={activeId}
+            isStudent={isStudent}
+            setActiveId={setActiveId}
+            setOpenModal={setOpenEditModal}
+          />
+          <DeleteConfirmation
+            openModal={openDeleteModal}
+            activeId={activeId}
+            isStudent={isStudent}
+            setActiveId={setActiveId}
+            setOpenModal={setOpenDeleteModal}
+          />
+        </Box>
       </Box>
       <TabPanel value={value} index={0}>
         <CustomTable
