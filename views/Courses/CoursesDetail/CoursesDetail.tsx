@@ -103,12 +103,14 @@ export default function Courses() {
   const router = useRouter();
   const courseId = router.query.slug;
 
-  useFetchCourseDetails({ courseId: courseId });
+  const { isLoading } = useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
+
+  const { userProfile } = useStoreState((state: any) => state.auth);
 
   React.useEffect(() => {
     if (
@@ -126,7 +128,9 @@ export default function Courses() {
       localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
     const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
     if (noteExists !== -1) {
-      setNotes(savedNote[noteExists].note);
+      if (userProfile?.id === savedNote?.userId) {
+        setNotes(savedNote[noteExists].note);
+      }
     }
   }, [course]);
   const handleSaveNotes = () => {
@@ -139,7 +143,8 @@ export default function Courses() {
     } else {
       savedNote.push({
         id: courseId,
-        note: notes
+        note: notes,
+        userId: userProfile?.id
       });
     }
     localStorage.setItem('savedNote', JSON.stringify(savedNote));
@@ -148,6 +153,9 @@ export default function Courses() {
       message: 'Note saved.'
     });
   };
+  if (isLoading) {
+    return <Box>Loading</Box>;
+  }
   return (
     <NewWrapper display={'flex'} gap={'10px'}>
       <Box flex={'70%'} width={'100%'}>
@@ -198,6 +206,7 @@ export default function Courses() {
               <Button
                 variant="contained"
                 sx={{ borderRadius: '6px', padding: '14px 40px' }}
+                onClick={handleSaveNotes}
               >
                 Save Notes
               </Button>
