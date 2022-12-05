@@ -15,6 +15,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import InboxIcon from '@mui/icons-material/MoveToInbox';
 import MailIcon from '@mui/icons-material/Mail';
+import { Box } from '@mui/system';
 
 const drawerWidth = 240;
 
@@ -107,15 +108,35 @@ export default function MiniDrawer() {
       open={open}
     >
       <DrawerHeader>
-        {open ? (
-          <IconButton onClick={handleDrawerClose}>
-            <CloseIcon sx={{ color: 'white' }} />
-          </IconButton>
-        ) : (
-          <IconButton onClick={handleDrawerOpen}>
-            <MenuIcon sx={{ color: 'white' }} />
-          </IconButton>
-        )}
+        <Box textAlign={'center'} flex={1}>
+          {open && (
+            <Link href={`/`} passHref>
+              <Typography
+                sx={{
+                  fontWeight: 400,
+                  fontsize: '22px',
+                  lineheight: '27px',
+                  color: '#fff',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.2em'
+                }}
+              >
+                Glider
+              </Typography>
+            </Link>
+          )}
+        </Box>
+        <Box>
+          {open ? (
+            <IconButton onClick={handleDrawerClose}>
+              <CloseIcon sx={{ color: 'white' }} />
+            </IconButton>
+          ) : (
+            <IconButton onClick={handleDrawerOpen}>
+              <MenuIcon sx={{ color: 'white' }} />
+            </IconButton>
+          )}
+        </Box>
       </DrawerHeader>
       <Divider />
       <List>

@@ -32,7 +32,8 @@ import { SearchOutlined } from '@mui/icons-material';
 import ArrowCircleRightOutlinedIcon from '@mui/icons-material/ArrowCircleRightOutlined';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { useStoreActions } from 'easy-peasy';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { UserRole } from 'constant';
 
 const drawerWidth = 215;
 
@@ -173,19 +174,28 @@ const StyledTypography1 = styled(Typography, {
 export default function MiniDrawer() {
   const theme = useTheme();
   const router = useRouter();
+
+  const { userProfile } = useStoreState((state: any) => state?.auth);
+
   const [open, setOpen] = React.useState(true);
+  console.log(
+    'userProfile?.role === UserRole.ADMIN',
+    userProfile?.role === UserRole.ADMIN
+  );
   const [tabsList, setTabsList] = React.useState([
     {
       name: 'Dashboard',
       path: '/manage/dashboard',
       icon: '/images/topbar/dashboard.svg',
-      active: false
+      active: false,
+      visible: userProfile?.role === UserRole.ADMIN
     },
     {
       name: 'Courses',
       path: '/',
       icon: '/images/topbar/course.svg',
-      active: false
+      active: false,
+      visible: true
     }
   ]);
 
@@ -250,40 +260,42 @@ export default function MiniDrawer() {
                 justifyContent={'space-around'}
               >
                 <List style={{ display: 'flex' }}>
-                  {tabsList.map((tab, index) => (
-                    <Link key={index} href={tab?.path} passHref>
-                      <ListItem disablePadding sx={{ display: 'block' }}>
-                        <StyledListItemButton
-                          sx={{
-                            minHeight: 48,
-                            px: 2.5
-                          }}
-                          disableRipple
-                        >
-                          <ListItemIcon
+                  {tabsList
+                    .filter((item) => item?.visible)
+                    .map((tab, index) => (
+                      <Link key={index} href={tab?.path} passHref>
+                        <ListItem disablePadding sx={{ display: 'block' }}>
+                          <StyledListItemButton
                             sx={{
-                              minWidth: 0,
-                              mr: open ? 3 : 'auto',
-                              justifyContent: 'center'
+                              minHeight: 48,
+                              px: 2.5
                             }}
+                            disableRipple
                           >
-                            <Image
-                              src={tab?.icon}
-                              width={'27px'}
-                              height={'28px'}
+                            <ListItemIcon
+                              sx={{
+                                minWidth: 0,
+                                mr: open ? 3 : 'auto',
+                                justifyContent: 'center'
+                              }}
+                            >
+                              <Image
+                                src={tab?.icon}
+                                width={'27px'}
+                                height={'28px'}
+                              />
+                            </ListItemIcon>
+                            <ListItemText
+                              primary={
+                                <StyledTypography active={tab?.active}>
+                                  {tab?.name}
+                                </StyledTypography>
+                              }
                             />
-                          </ListItemIcon>
-                          <ListItemText
-                            primary={
-                              <StyledTypography active={tab?.active}>
-                                {tab?.name}
-                              </StyledTypography>
-                            }
-                          />
-                        </StyledListItemButton>
-                      </ListItem>
-                    </Link>
-                  ))}
+                          </StyledListItemButton>
+                        </ListItem>
+                      </Link>
+                    ))}
                 </List>
                 <Box pl={'30px'} display={'flex'} gap={'34px'}>
                   <Image
@@ -378,12 +390,14 @@ export default function MiniDrawer() {
               alignItems={'center'}
               width={'100%'}
             >
-              <Image
-                src={'/logo.png'}
-                width={'102px'}
-                height={'102px'}
-                alt={'logo'}
-              />
+              <Link href={`/`} passHref>
+                <Image
+                  src={'/logo.png'}
+                  width={'102px'}
+                  height={'102px'}
+                  alt={'logo'}
+                />
+              </Link>
               <Box
                 display={'flex'}
                 alignItems={'center'}
@@ -411,40 +425,43 @@ export default function MiniDrawer() {
                   }
                 />
                 <List style={{ display: 'flex' }}>
-                  {tabsList.map((tab, index) => (
-                    <Link key={index} href={tab?.path} passHref>
-                      <ListItem disablePadding sx={{ display: 'block' }}>
-                        <StyledListItemButton
-                          sx={{
-                            minHeight: 48,
-                            px: 2.5
-                          }}
-                          disableRipple
-                        >
-                          <ListItemIcon
+                  {tabsList
+                    .filter((item) => item?.visible === true)
+
+                    .map((tab, index) => (
+                      <Link key={index} href={tab?.path} passHref>
+                        <ListItem disablePadding sx={{ display: 'block' }}>
+                          <StyledListItemButton
                             sx={{
-                              minWidth: 0,
-                              mr: open ? 3 : 'auto',
-                              justifyContent: 'center'
+                              minHeight: 48,
+                              px: 2.5
                             }}
+                            disableRipple
                           >
-                            <Image
-                              src={tab?.icon}
-                              width={'27px'}
-                              height={'28px'}
+                            <ListItemIcon
+                              sx={{
+                                minWidth: 0,
+                                mr: open ? 3 : 'auto',
+                                justifyContent: 'center'
+                              }}
+                            >
+                              <Image
+                                src={tab?.icon}
+                                width={'27px'}
+                                height={'28px'}
+                              />
+                            </ListItemIcon>
+                            <ListItemText
+                              primary={
+                                <StyledTypography active={tab?.active}>
+                                  {tab?.name}
+                                </StyledTypography>
+                              }
                             />
-                          </ListItemIcon>
-                          <ListItemText
-                            primary={
-                              <StyledTypography active={tab?.active}>
-                                {tab?.name}
-                              </StyledTypography>
-                            }
-                          />
-                        </StyledListItemButton>
-                      </ListItem>
-                    </Link>
-                  ))}
+                          </StyledListItemButton>
+                        </ListItem>
+                      </Link>
+                    ))}
                 </List>
               </Box>
               <Box pl={'30px'} display={'flex'} gap={'34px'}>

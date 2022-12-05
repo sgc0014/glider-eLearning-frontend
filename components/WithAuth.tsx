@@ -23,13 +23,12 @@ const withAuth =
       }
 
       loadUser();
-      console.log('condition', condition, !condition?.byPassChangeCondition);
-      if (!condition?.byPassChangeCondition) {
-        if (userProfile?.passwordExpired) {
-          router.push('/change-password');
-          return null;
-        }
-      }
+      // if (!condition?.byPassChangeCondition) {
+      //   if (userProfile?.passwordExpired) {
+      //     router.push('/change-password');
+      //     return null;
+      //   }
+      // }
 
       if (roles) {
         let user = userProfile;

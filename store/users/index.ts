@@ -18,7 +18,7 @@ const usersModel = {
     }
   }),
   deleteUsersSuccess: action((state: any, payload) => {
-    state.users.filter((elem: any) => elem?.id === payload.id);
+    state.users = state.users.filter((elem: any) => elem?.id !== payload.id);
   })
 };
 

@@ -151,14 +151,17 @@ export default function Courses() {
   return (
     <NewWrapper display={'flex'} gap={'10px'}>
       <Box flex={'70%'} width={'100%'}>
-        {/* <VideoSection
-          selectedLessons={selectedLessons}
-          setSelectedLessons={setSelectedLessons}
-        /> */}
-        <QuizSection
-          selectedLessons={selectedLessons}
-          setSelectedLessons={setSelectedLessons}
-        />
+        {selectedLessons && selectedLessons?.type === 'quiz' ? (
+          <QuizSection
+            selectedLessons={selectedLessons}
+            setSelectedLessons={setSelectedLessons}
+          />
+        ) : (
+          <VideoSection
+            selectedLessons={selectedLessons}
+            setSelectedLessons={setSelectedLessons}
+          />
+        )}
       </Box>
       <Box flex={'30%'}>
         {course?.chapters &&

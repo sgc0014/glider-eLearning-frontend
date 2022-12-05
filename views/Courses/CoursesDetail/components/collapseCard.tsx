@@ -124,8 +124,10 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
       onClick={() => {
         if (lesson.type === 'video') {
           setSelectedLessons(lesson);
+        } else if (lesson?.type === 'quiz') {
+          setSelectedLessons(lesson);
         } else {
-          window.open(lesson?.pdf[0]?.pdfUrl, '_ blank');
+          window.open(lesson?.pdf?.pdfUrl, '_ blank');
         }
       }}
     >

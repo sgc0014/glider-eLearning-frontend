@@ -20,6 +20,11 @@ export const fetchCourse = async () => {
   return data;
 };
 
+export const fetchUserCourse = async () => {
+  const { data } = await instance.get('users/me/course');
+  return data;
+};
+
 export const fetchCourseDetails = async (id: string) => {
   const { data } = await instance.get(`/course/${id}/details`);
   return data;

@@ -89,7 +89,7 @@ function AddUser({
                 {
                   onSuccess: (data: any) => {
                     resetForm();
-                    editUsersSuccess(data?.id);
+                    editUsersSuccess(data);
                     if (!activeId) {
                       openAlert({
                         severity: 'success',

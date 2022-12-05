@@ -59,7 +59,11 @@ function DeleteConfirmation({
     deleteMutation.mutate(course?.id, {
       onSuccess: (data: any) => {
         courseDeleteSuccess(data);
-        router.push('/dashboard');
+        openAlert({
+          severity: 'success',
+          message: 'Course deleted.'
+        });
+        router.push('/manage/dashboard');
       }
     });
   };
