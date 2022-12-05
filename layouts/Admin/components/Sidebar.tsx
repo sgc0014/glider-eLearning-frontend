@@ -118,7 +118,8 @@ export default function MiniDrawer() {
                   lineheight: '27px',
                   color: '#fff',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.2em'
+                  letterSpacing: '0.2em',
+                  cursor: 'pointer'
                 }}
               >
                 Glider

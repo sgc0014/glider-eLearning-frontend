@@ -178,10 +178,7 @@ export default function MiniDrawer() {
   const { userProfile } = useStoreState((state: any) => state?.auth);
 
   const [open, setOpen] = React.useState(true);
-  console.log(
-    'userProfile?.role === UserRole.ADMIN',
-    userProfile?.role === UserRole.ADMIN
-  );
+
   const [tabsList, setTabsList] = React.useState([
     {
       name: 'Dashboard',
@@ -396,6 +393,9 @@ export default function MiniDrawer() {
                   width={'102px'}
                   height={'102px'}
                   alt={'logo'}
+                  style={{
+                    cursor: 'pointer'
+                  }}
                 />
               </Link>
               <Box
