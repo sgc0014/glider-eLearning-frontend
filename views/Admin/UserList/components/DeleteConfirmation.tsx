@@ -59,7 +59,7 @@ function DeleteConfirmation({
       },
       {
         onSuccess: (data: any) => {
-          deleteUsersSuccess(data);
+          deleteUsersSuccess(activeId);
           openAlert({
             severity: 'success',
             message: 'User deleted.'

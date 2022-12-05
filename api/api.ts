@@ -21,6 +21,11 @@ export const fetchCourse = async () => {
   return data;
 };
 
+export const fetchUserCourse = async () => {
+  const { data } = await instance.get('users/me/course');
+  return data;
+};
+
 export const fetchCourseDetails = async (id: string) => {
   const { data } = await instance.get(`/course/${id}/details`);
   return data;
@@ -89,7 +94,7 @@ export const deleteLesson = async (params: any) => {
 };
 export const fetchStudentInCourse = async (params: any) => {
   const { data } = await instance.get(
-    `/users/course/${params?.courseId}/list`,
+    `/users/course/${params?.courseId}/list` + `?role=${params?.role}`,
     { ...params }
   );
   return data;
@@ -134,6 +139,11 @@ export const deleteUsers = async (params: any) => {
 
 export const signIn = async (params: any) => {
   const { data } = await instance.post(`/auth/login`, params);
+  return data;
+};
+
+export const changePassword = async (params: any) => {
+  const { data } = await instance.post(`users/me/change-password`, params);
   return data;
 };
 

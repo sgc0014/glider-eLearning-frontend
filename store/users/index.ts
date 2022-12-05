@@ -8,14 +8,17 @@ const usersModel = {
       ? payload.filter((elem: any) => elem?.role !== UserRole.ADMIN)
       : [];
   }),
+
   editUsersSuccess: action((state: any, payload) => {
     const index = state.users.findIndex((elem: any) => elem?.id === payload.id);
     if (index !== -1) {
       state.users[index] = payload;
+    } else {
+      state.users.push(payload);
     }
   }),
   deleteUsersSuccess: action((state: any, payload) => {
-    state.users.filter((elem: any) => elem?.id === payload.id);
+    state.users = state.users.filter((elem: any) => elem?.id !== payload.id);
   })
 };
 

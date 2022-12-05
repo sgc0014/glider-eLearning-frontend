@@ -21,8 +21,8 @@ interface IProps {
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
-  fontWeight: '600'
-}));
+  fontWeight: '600',
+ }));
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
@@ -50,13 +50,17 @@ function CardList({ card, list }: IProps) {
       {/* <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} /> */}
       {list &&
         list.map((item, index) => (
-          <Grid key={index} item xs={12} sm={6} md={4}>
+          <Grid key={index} item xs={6} sm={6} md={4}>
             <Box
               width={'100%'}
               position={'relative'}
               onClick={(e) => handleClick(e)}
             >
-              <Box position={'relative'} height={'181px'} width={'100%'}>
+              <Box
+                position={'relative'}
+                height={{ xs: '104px', sm: '181px' }}
+                width={'100%'}
+              >
                 <Image
                   src={'/images/test.png'}
                   alt={'main'}

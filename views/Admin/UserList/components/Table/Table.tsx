@@ -42,6 +42,7 @@ export default function CustomTable({
             <TableCell>Name</TableCell>
             <TableCell>Phone Number</TableCell>
             <TableCell>Email</TableCell>
+            <TableCell>Password</TableCell>
             <TableCell>Action</TableCell>
           </TableRow>
         </TableHead>
@@ -66,6 +67,8 @@ export default function CustomTable({
                   </TableCell>
                   <TableCell>{user?.phonenumber ?? ''}</TableCell>
                   <TableCell>{user?.email ?? ''}</TableCell>
+                  <TableCell>{user?.displayPassword ?? ''}</TableCell>
+
                   <TableCell>
                     <Box display={'flex'}>
                       <IconButton onClick={() => handleEdit(user)}>
