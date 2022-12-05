@@ -10,7 +10,7 @@ const CustomAlert = () => {
 
   return (
     <Snackbar
-      anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       open={isOpen}
       autoHideDuration={5000}
       onClose={closeAlert}
