@@ -33,6 +33,9 @@ function Pdf({
   activeLesson,
   handleDelete
 }: any) {
+  const handleUpload = (url: string) => {
+    console.log(url);
+  };
   return (
     <Wrapper
       submitForm={submitForm}
@@ -55,7 +58,7 @@ function Pdf({
               placeholder="Select a video file "
             />
           </Grid>
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Url</StyledTypo1>
             </FormLabel>
@@ -65,13 +68,15 @@ function Pdf({
               fullWidth
               placeholder="Select a video file "
             />
-          </Grid>
+          </Grid> */}
 
           <Grid item xs={12}>
             <Upload
               type="pdf"
-              infoText="You can upload files with the extension: pdf
-There is a file size limit of 25mb"
+              infoText="You can upload files with the extension: pdf"
+              quickInfo=""
+              fileType="application/pdf"
+              onComplete={handleUpload}
             />
           </Grid>
         </Grid>

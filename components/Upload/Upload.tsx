@@ -1,6 +1,8 @@
 import { Box, Button, styled, Typography } from '@mui/material';
 import { TypographyProps } from '@mui/system';
-import React from 'react';
+import instance from 'api/api';
+import axios from 'axios';
+import React, { useState } from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -23,6 +25,7 @@ interface IProps {
   quickInfo?: string;
   fileType?: string;
   id?: string;
+  onComplete?: any;
 }
 function Upload({
   title,
@@ -31,9 +34,54 @@ function Upload({
   infoText,
   quickInfo,
   fileType,
-  id
+  id,
+  onComplete
 }: IProps) {
   const inputRef: any = React.useRef();
+
+  const [progress, setProgress] = useState(0);
+
+  const handleChange = async (e: any) => {
+    const file = e.target.files[0];
+    const data = await uploadFile(file, setProgress);
+    console.log('url', data);
+    onComplete(data);
+  };
+
+  async function uploadFile(
+    file: File,
+    onProgress: (percentage: number) => void
+  ) {
+    try {
+      let key = null;
+      onProgress(5);
+      const { data }: any = await instance.post(`course/signedUrl`, {
+        filePath: file.name,
+        contentType: file.type,
+        fileSize: file.size
+      });
+      console.log(data);
+      let newFile = new File([file], data.fileName, { type: file.type });
+      const url = data.s3Url?.split('?')[0];
+      console.log('download', url);
+
+      onProgress(30);
+      await axios.put(data.s3Url, file, {
+        headers: {
+          'Content-Type': file.type
+        }
+      });
+
+      onProgress(100);
+
+      return url;
+    } catch (err) {
+      console.error('error received>>>', err);
+      return {
+        error: err
+      };
+    }
+  }
   return (
     <Box>
       <label htmlFor={id ?? '123'} style={{ cursor: 'pointer' }}>
@@ -43,6 +91,7 @@ function Upload({
           style={{ display: 'none' }}
           type={'file'}
           accept={fileType ?? 'video/*,image/*'}
+          onChange={handleChange}
         />
         <StyledTypo1>{title ?? 'Upload a file'}</StyledTypo1>
         <Box
