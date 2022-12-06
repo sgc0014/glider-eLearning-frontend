@@ -469,6 +469,7 @@ export const CardContent = ({
           handleDelete={handleDelete}
           values={values}
           submitForm={submitForm}
+          setFieldValue={setFieldValue}
         />
       ) : selected.type && selected.type === 'pdf' ? (
         <Pdf
