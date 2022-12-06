@@ -5,7 +5,8 @@ import {
   TypographyProps,
   Grid,
   Card,
-  Button
+  Button,
+  Checkbox
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -18,6 +19,8 @@ import { difference } from 'lodash';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import * as Yup from 'yup';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -54,9 +57,14 @@ function InviteDropdown() {
     },
     onSuccess: (data) => {
       console.log('data', data);
-      setStudentList(data.filter((elem:any) => elem?.role === UserRole.MEMBER));
+      setStudentList(
+        data.filter((elem: any) => elem?.role === UserRole.MEMBER)
+      );
     }
   });
+
+  const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
+  const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
   return (
     <Formik
@@ -110,6 +118,26 @@ function InviteDropdown() {
                   getOptionLabel={(option: any) => option?.name}
                   style={{ width: 500 }}
                   multiple
+                  renderOption={(
+                    props: any,
+                    option: any,
+                    { selected }: any
+                  ) => (
+                    <li {...props}>
+                      <Checkbox
+                        icon={icon}
+                        checkedIcon={checkedIcon}
+                        style={{ marginRight: 8 }}
+                        checked={selected}
+                      />
+                      <Box display={'flex'} flexDirection="column">
+                        <span style={{ fontWeight: 500 }}>{option.name}</span>
+                        <Typography variant="body2" color="textSecondary">
+                          {option?.email}
+                        </Typography>
+                      </Box>
+                    </li>
+                  )}
                   renderInput={(params: any) => (
                     <TextField
                       {...params}
