@@ -7,6 +7,7 @@ import {
   Typography
 } from '@mui/material';
 import { Box, BoxProps, styled, TypographyProps } from '@mui/system';
+import ConfirmationDialog from 'components/Confirmation';
 import { UserRole } from 'constant';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import useFetchUsers from 'hooks/useUsersList';
@@ -15,7 +16,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import Curriculum from './Curriculum';
-import Invite from './Invite';
 import InviteDropdown from './Invite/InviteDropdown';
 import Publish from './Publish';
 import Settings from './Settings';
@@ -44,10 +44,15 @@ export default function AddCourses() {
   const courseId = router.query.slug;
   useFetchUsers({ role: UserRole.MEMBER });
   useFetchCourseDetails({ courseId });
+
   const [value, setValue] = React.useState(0);
+  const [openModal, setOpenModal] = React.useState(false);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
+  };
+  const redirect = () => {
+    setOpenModal(true);
   };
   return (
     <Box>
@@ -58,16 +63,22 @@ export default function AddCourses() {
         justifyContent={'space-between'}
       >
         <Box display={'flex'} alignItems={'center'} gap={'16px'}>
-          <Link href={'/manage/dashboard'}>
-            <IconButton>
-              <Image
-                width={'18px'}
-                height={'18px'}
-                src={'/images/close.svg'}
-                alt={'close'}
-              />
-            </IconButton>
-          </Link>
+          <IconButton onClick={redirect}>
+            <Image
+              width={'18px'}
+              height={'18px'}
+              src={'/images/close.svg'}
+              alt={'close'}
+            />
+          </IconButton>
+          <ConfirmationDialog
+            setOpenModal={setOpenModal}
+            openModal={openModal}
+            acceptText={'Confirm'}
+            rejectText={'Cancel'}
+            title={'Are you sure you want to leave this page?'}
+            handleConfirm={() => router.push('/manage/dashboard')}
+          />
 
           <Divider sx={{ width: '1px', height: '22px', background: '#fff' }} />
           <StyledTypo>Courses</StyledTypo>
