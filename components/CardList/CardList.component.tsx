@@ -21,8 +21,8 @@ interface IProps {
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
-  fontWeight: '600',
- }));
+  fontWeight: '600'
+}));
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
@@ -99,7 +99,7 @@ function CardList({ card, list }: IProps) {
                   <StyledTypo2 color={'grey.100'}>
                     {item?.title ?? ''} |
                   </StyledTypo2>
-                  <Link href={`/courses/${item?.id}`} passHref>
+                  <Link href={`/courses/${item?.slug}`} passHref>
                     <StyledTypo1
                       sx={{
                         textDecoration: 'underline',

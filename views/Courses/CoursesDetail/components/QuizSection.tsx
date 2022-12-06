@@ -40,13 +40,11 @@ const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontWeight: '400'
 }));
 function QuizSection({ selectedLessons, setSelectedLessons }: any) {
-  console.log(selectedLessons, 'selectedLessons');
-
   const { userProfile } = useStoreState((state: any) => state.auth);
 
   const [quiz, setQuiz] = useState(selectedLessons?.quiz);
   const [quizEnd, setQuizEnd] = useState(false);
-  const [disablePrev, setDisablePrev] = useState(false);
+  const [disablePrev, setDisablePrev] = useState(true);
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   let currentQuestion =
@@ -63,42 +61,28 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
   }, [userProfile]);
 
   const handleNextQuestion = () => {
-    console.log(
-      'currentQuestionIndex',
-      currentQuestionIndex,
-      quiz?.questions.length
-    );
     if (currentQuestionIndex + 1 !== quiz?.questions.length) {
       setCurrentQuestionIndex((prev) => prev + 1);
+      setDisablePrev(false);
     } else {
       setQuizEnd(true);
     }
   };
   const handlePrevQuestion = () => {
-    console.log(
-      'currentQuestionIndex',
-      currentQuestionIndex,
-      quiz?.questions.length
-    );
     if (currentQuestionIndex !== 0) {
       setCurrentQuestionIndex((prev) => prev - 1);
-      setDisablePrev(false);
     } else {
       setDisablePrev(true);
     }
   };
   const handleAnswer = (answerObj: any) => {
-    console.log('id', answerObj);
     let oldQuiz = quiz;
     let question = oldQuiz?.questions[currentQuestionIndex];
     if (question?.type === QuestionType.MULTIPLE) {
       if (question?.userAnswer) {
-        console.log('asnwere', question?.userAnswer);
-
         const alreadyAnswered = question?.userAnswer.findIndex(
           (ans: any) => ans?.id === answerObj?.id
         );
-        console.log('alreadyAnswered', alreadyAnswered);
 
         if (alreadyAnswered !== -1) {
           question.userAnswer = question?.userAnswer.filter(
@@ -115,7 +99,6 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
         const alreadyAnswered = question?.userAnswer.findIndex(
           (ans: any) => ans?.id === answerObj?.id
         );
-        console.log('alreadyAnswered', alreadyAnswered);
 
         if (alreadyAnswered !== -1) {
           question?.userAnswer.filter((id: any) => id !== answerObj?.id);
@@ -126,9 +109,7 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
         question['userAnswer'] = [answerObj];
       }
     }
-    console.log('question', question);
     oldQuiz.questions[currentQuestionIndex] = question;
-    console.log('oldQuiz', oldQuiz);
     localStorage.setItem(
       'localQuiz',
       JSON.stringify({
@@ -138,7 +119,6 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
     );
     setQuiz({ ...oldQuiz });
   };
-  console.log('quiz', quiz);
 
   const resetQuiz = () => {
     setCurrentQuestionIndex(0);
@@ -199,7 +179,7 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
               </Box>
             )}
             <Box display={'flex'} gap={'40px'} justifyContent={'flex-end'}>
-              {!disablePrev && (
+              {(!disablePrev && currentQuestionIndex !== 0) && (
                 <Button onClick={handlePrevQuestion} variant="contained">
                   Prev
                 </Button>
