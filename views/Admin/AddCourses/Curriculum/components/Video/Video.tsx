@@ -1,8 +1,12 @@
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Box,
   Button,
   Card,
   Checkbox,
+  Collapse,
   FormControlLabel,
   FormGroup,
   FormLabel,
@@ -15,8 +19,10 @@ import {
 import Upload from 'components/Upload';
 import { Field } from 'formik';
 import { TextField } from 'formik-mui';
-import React from 'react';
+import React, { useState } from 'react';
 import Wrapper from '../Wrapper';
+
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -31,7 +37,8 @@ function Video({
   chapters,
   values,
   submitForm,
-  activeLesson
+  activeLesson,
+  setFieldValue
 }: {
   handleDelete: any;
   activeChapterIndex: any;
@@ -39,7 +46,12 @@ function Video({
   values: any;
   submitForm: any;
   activeLesson: any;
+  setFieldValue: any;
 }) {
+  const handleUpload = (url: string) => {
+    console.log(url);
+    setFieldValue(`lessons.${activeLesson}.video.attachment`, url);
+  };
   return (
     <Wrapper
       submitForm={submitForm}
@@ -84,6 +96,30 @@ function Video({
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />
+          </Grid>
+          <Grid item xs={12}>
+            <Accordion>
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                aria-controls="panel1a-content"
+                id="panel1a-header"
+                sx={{ background: '#EAEAEA' }}
+              >
+                <Typography>Add Download</Typography>
+                <Typography sx={{ marginLeft: '15px' }}>
+                  <i>optional</i>
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Upload
+                  type="pdf"
+                  infoText="You can upload files with the extension: pdf"
+                  quickInfo=""
+                  fileType="application/pdf"
+                  onComplete={handleUpload}
+                />
+              </AccordionDetails>
+            </Accordion>
           </Grid>
         </Grid>
       </Card>

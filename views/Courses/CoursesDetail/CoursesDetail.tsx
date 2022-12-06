@@ -2,6 +2,7 @@ import {
   BoxProps,
   Button,
   Checkbox,
+  CircularProgress,
   Collapse,
   Divider,
   MenuItem,
@@ -94,6 +95,8 @@ const StyledPlayer = styled(ReactPlayer)`
 export default function Courses() {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
+  const [loading, setLoading] = React.useState(true);
+
   const [selectedLessons, setSelectedLessons] = React.useState<any>(null);
   const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
@@ -116,11 +119,10 @@ export default function Courses() {
     if (
       !isEmpty(course) &&
       !isEmpty(course.chapters) &&
-      !isEmpty(course.chapters[0].lessons) &&
-      !isEmpty(course.chapters[0].lessons[0].video) &&
-      !isEmpty(course.chapters[0].lessons[0].video?.videoUrl)
+      !isEmpty(course.chapters[0].lessons)
     ) {
       setSelectedLessons(course.chapters[0].lessons[0]);
+      setLoading(false);
     }
     const localNote = localStorage.getItem('savedNote');
 
@@ -153,8 +155,17 @@ export default function Courses() {
       message: 'Note saved.'
     });
   };
-  if (isLoading) {
-    return <Box>Loading</Box>;
+  if (isLoading || loading) {
+    return (
+      <Box
+        height={'75vh'}
+        display={'flex'}
+        justifyContent={'center'}
+        alignItems={'center'}
+      >
+        <CircularProgress />
+      </Box>
+    );
   }
   return (
     <NewWrapper display={'flex'} gap={'10px'}>

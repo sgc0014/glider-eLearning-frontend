@@ -29,7 +29,9 @@ function AddUser({
   openModal,
   activeId,
   setActiveId,
-  setOpenModal
+  setOpenModal,
+  setIsOnlyView,
+  isOnlyView
 }: any) {
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
@@ -42,6 +44,7 @@ function AddUser({
     setOpen(false);
     setActiveId(null);
     setOpenModal(null);
+    setIsOnlyView(false);
   };
   const handleOpen = () => {
     setOpen(true);
@@ -123,6 +126,7 @@ function AddUser({
                         </Box>
                         <Field
                           component={TextField}
+                          disabled={isOnlyView}
                           fullWidth
                           name="name"
                           placeholder="Full name"
@@ -136,6 +140,7 @@ function AddUser({
                         </Box>
                         <Field
                           component={TextField}
+                          disabled={isOnlyView}
                           fullWidth
                           name="phonenumber"
                           placeholder="Phone number"
@@ -152,6 +157,7 @@ function AddUser({
                         </Box>
                         <Field
                           component={TextField}
+                          disabled={isOnlyView}
                           fullWidth
                           name="email"
                           placeholder="email"
@@ -165,6 +171,7 @@ function AddUser({
                         </Box>
                         <Field
                           component={TextField}
+                          disabled={isOnlyView}
                           fullWidth
                           name="address"
                           placeholder="Address"
@@ -173,9 +180,11 @@ function AddUser({
                     </Grid>
                   </Grid>
                   <Box mt={'20px'} display={'flex'} gap={'30px'}>
-                    <Button type="submit" variant="contained">
-                      Save
-                    </Button>
+                    {!isOnlyView && (
+                      <Button type="submit" variant="contained">
+                        Save
+                      </Button>
+                    )}
                     <Button onClick={handleClose} variant="contained">
                       close
                     </Button>

@@ -19,17 +19,23 @@ export default function CustomTable({
   setActiveId,
   setOpenEditModal,
   isStudent,
-  setOpenDeleteModal
+  setOpenDeleteModal,
+  setIsOnlyView,
+  isOnlyView
 }: any) {
   const handleEdit = (id: any) => {
     setActiveId(id);
     setOpenEditModal(true);
+    setIsOnlyView(false);
   };
   const handleView = (id: any) => {
     setActiveId(id);
+    setOpenEditModal(true);
+    setIsOnlyView(true);
   };
   const handleDelete = (id: any) => {
     setActiveId(id);
+    setIsOnlyView(false);
     setOpenDeleteModal(id);
   };
 

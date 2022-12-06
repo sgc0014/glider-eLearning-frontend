@@ -72,6 +72,7 @@ function UserList() {
   const [value, setValue] = React.useState(0);
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
+  const [isOnlyView, setIsOnlyView] = React.useState(false);
   const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
   const { isLoading, error } = useFetchUsers({
     role: value === 0 ? UserRole.MEMBER : UserRole.INSTRUCTOR
@@ -113,6 +114,8 @@ function UserList() {
             isStudent={isStudent}
             setActiveId={setActiveId}
             setOpenModal={setOpenEditModal}
+            setIsOnlyView={setIsOnlyView}
+            isOnlyView={isOnlyView}
           />
           <DeleteConfirmation
             openModal={openDeleteModal}
@@ -130,6 +133,8 @@ function UserList() {
           setActiveId={setActiveId}
           isStudent={isStudent}
           setOpenDeleteModal={setOpenDeleteModal}
+          setIsOnlyView={setIsOnlyView}
+          isOnlyView={isOnlyView}
         />
       </TabPanel>
       <TabPanel value={value} index={1}>
@@ -139,6 +144,8 @@ function UserList() {
           setActiveId={setActiveId}
           isStudent={isStudent}
           setOpenDeleteModal={setOpenDeleteModal}
+          setIsOnlyView={setIsOnlyView}
+          isOnlyView={isOnlyView}
         />
       </TabPanel>
     </Box>

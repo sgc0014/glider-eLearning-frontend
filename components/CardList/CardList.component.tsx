@@ -21,8 +21,8 @@ interface IProps {
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
-  fontWeight: '600',
- }));
+  fontWeight: '600'
+}));
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '13px',
   lineHeight: '15.73px',
@@ -46,11 +46,28 @@ function CardList({ card, list }: IProps) {
     setAnchorEl(null);
   };
   return (
-    <Grid container justifyContent={'space-between'} spacing={1}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexWrap: ' wrap'
+      }}
+    >
       {/* <PopCard list={list} anchorEl={anchorEl} handleClose={handleClose} /> */}
       {list &&
         list.map((item, index) => (
-          <Grid key={index} item xs={6} sm={6} md={4}>
+          <Box
+            key={index}
+            sx={{
+              width: '100%',
+              '@media(min-width: 40rem) ': {
+                width: '50%'
+              },
+              '@media(min-width: 56rem)': {
+                width: '33.3333%'
+              }
+            }}
+            padding={'1em'}
+          >
             <Box
               width={'100%'}
               position={'relative'}
@@ -96,10 +113,10 @@ function CardList({ card, list }: IProps) {
                   justifyContent={'space-between'}
                   alignItems={'center'}
                 >
-                  <StyledTypo2 color={'grey.100'}>
+                  <StyledTypo2 color={'grey.100'} sx={{ width: '50%' }}>
                     {item?.title ?? ''} |
                   </StyledTypo2>
-                  <Link href={`/courses/${item?.id}`} passHref>
+                  <Link href={`/courses/${item?.slug}`} passHref>
                     <StyledTypo1
                       sx={{
                         textDecoration: 'underline',
@@ -137,11 +154,11 @@ function CardList({ card, list }: IProps) {
                 </Box> */}
               </Box>
             </Box>
-          </Grid>
+          </Box>
         ))}
 
       <Grid item></Grid>
-    </Grid>
+    </Box>
   );
 }
 const PopCard = ({ list, anchorEl, handleClose }: any) => {
