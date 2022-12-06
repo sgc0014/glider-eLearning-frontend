@@ -11,7 +11,7 @@ const adminCoursesModel = {
     state.courses.push(payload);
   }),
   fetchCourseDetailsSuccess: action((state: any, payload) => {
-    state.course = payload[0];
+    state.course = payload;
   }),
   courseDeleteSuccess: action((state: any, payload) => {
     state.course = {};

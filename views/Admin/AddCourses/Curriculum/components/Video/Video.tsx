@@ -48,9 +48,9 @@ function Video({
   activeLesson: any;
   setFieldValue: any;
 }) {
-  const handleUpload = (url: string) => {
-    console.log(url);
-    setFieldValue(`lessons.${activeLesson}.video.attachment`, url);
+  const handleUpload = ({ preview, key }:any) => {
+    setFieldValue(`lessons.${activeLesson}.video.attachment`, key);
+    setFieldValue(`lessons.${activeLesson}.video.preview`, key);
   };
   return (
     <Wrapper
