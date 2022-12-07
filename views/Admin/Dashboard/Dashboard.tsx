@@ -10,6 +10,7 @@ import AddCourseModal from './components/AddCourseModal';
 import Link from 'next/link';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourse from 'hooks/useFetchCourse';
+import useAdminFetchCourse from 'hooks/useFetchAdminCourse';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -60,7 +61,7 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   opacity: 0.6
 }));
 function Dashboard() {
-  useFetchCourse({ isAdmin: true });
+  useAdminFetchCourse({ isAdmin: true });
   const { courses } = useStoreState((actions: any) => actions.adminCourses);
 
   const [value, setValue] = React.useState(0);

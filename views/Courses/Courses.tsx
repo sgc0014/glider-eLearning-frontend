@@ -23,8 +23,8 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
 }));
 
 export default function Courses() {
-  useFetchCourse({ isAdmin: false });
-  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+  useFetchCourse();
+  const { courses } = useStoreState((actions: any) => actions.courses);
 
   return (
     <Box>

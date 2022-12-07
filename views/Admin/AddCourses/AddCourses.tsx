@@ -9,6 +9,7 @@ import {
 import { Box, BoxProps, styled, TypographyProps } from '@mui/system';
 import ConfirmationDialog from 'components/Confirmation';
 import { UserRole } from 'constant';
+import useFetchAdminCourseDetails from 'hooks/useFetchAdminCourseDetails ';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import useFetchUsers from 'hooks/useUsersList';
 import Image from 'next/image';
@@ -43,7 +44,7 @@ export default function AddCourses() {
   const router = useRouter();
   const courseId = router.query.slug;
   useFetchUsers({ role: UserRole.MEMBER });
-  useFetchCourseDetails({ courseId });
+  useFetchAdminCourseDetails({ courseId });
 
   const [value, setValue] = React.useState(0);
   const [openModal, setOpenModal] = React.useState(false);
