@@ -22,7 +22,14 @@ function MyApp(props: any) {
   }, []);
 
   const queryClient = new QueryClient({
-    defaultOptions: {}
+    defaultOptions: {
+      queries: {
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
+        retry: false,
+        staleTime: Infinity
+      }
+    }
   });
 
   return (

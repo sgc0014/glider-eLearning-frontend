@@ -1,24 +1,48 @@
 import { UserRole } from 'constant';
 import { action } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 
 const usersModel = {
   users: [],
+  instructors: [],
+  students: [],
+
   fetchUsersSuccess: action((state: any, payload) => {
-    state.users = payload
-      ? payload.filter((elem: any) => elem?.role !== UserRole.ADMIN)
-      : [];
+    if (!isEmpty(payload)) {
+      if (payload[0].role === UserRole.INSTRUCTOR) {
+        state.instructors = payload;
+      } else {
+        state.students = payload;
+      }
+    }
   }),
 
   editUsersSuccess: action((state: any, payload) => {
     const index = state.users.findIndex((elem: any) => elem?.id === payload.id);
     if (index !== -1) {
-      state.users[index] = payload;
+      if (payload.role === UserRole.INSTRUCTOR) {
+        state.instructors[index] = payload;
+      } else {
+        state.students[index] = payload;
+      }
     } else {
-      state.users.push(payload);
+      if (payload.role === UserRole.INSTRUCTOR) {
+        state.instructors.push(payload);
+      } else {
+        state.students.push(payload);
+      }
     }
   }),
   deleteUsersSuccess: action((state: any, payload) => {
-    state.users = state.users.filter((elem: any) => elem?.id !== payload.id);
+    if (payload.role === UserRole.INSTRUCTOR) {
+      state.instructors = state.instructors.filter(
+        (elem: any) => elem?.id !== payload.id
+      );
+    } else {
+      state.students = state.students.filter(
+        (elem: any) => elem?.id !== payload.id
+      );
+    }
   })
 };
 
