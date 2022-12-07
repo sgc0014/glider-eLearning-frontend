@@ -67,7 +67,7 @@ function AddCourseModal() {
   const { courseCreateSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
-  const { users } = useStoreState((actions: any) => actions.users);
+  const { instructors } = useStoreState((actions: any) => actions.users);
 
   useFetchUsers({ role: UserRole.INSTRUCTOR });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
@@ -215,7 +215,7 @@ function AddCourseModal() {
                           <Field
                             name="instructors"
                             component={Autocomplete}
-                            options={users}
+                            options={instructors}
                             getOptionLabel={(option: any) => option?.name}
                             style={{ width: 300 }}
                             multiple

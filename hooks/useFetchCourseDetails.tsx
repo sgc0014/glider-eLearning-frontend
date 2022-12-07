@@ -6,21 +6,25 @@ import { isEmpty } from 'lodash';
 const useFetchCourseDetails = (props: any) => {
   const courseId = props.courseId ?? '';
 
-  const { course } = useStoreState((state: any) => state.adminCourses);
+  const { course } = useStoreState((state: any) => state.courses);
 
   const { fetchCourseDetailsSuccess } = useStoreActions(
-    (actions: any) => actions.adminCourses
+    (actions: any) => actions.courses
   );
   const { isLoading, isError, data, error } = useQuery({
-    queryKey: ['fetchCourseDetails', courseId],
+    queryKey: [courseId],
     queryFn: () => {
-      return courseId && fetchCourseDetails(courseId);
+      return fetchCourseDetails(courseId);
     },
 
     onSuccess: (data) => {
-      fetchCourseDetailsSuccess(data);
+      if (!isEmpty(data)) {
+        fetchCourseDetailsSuccess(data);
+      }
     },
-    enabled: isEmpty(course) || courseId !== course?.id,
+    enabled:
+      !isEmpty(courseId) &&
+      (isEmpty(course) || String(courseId) !== String(course?.id)),
     refetchOnWindowFocus: false
   });
 

@@ -14,12 +14,22 @@ const withAuth =
       const localProfile = localStorage.getItem('userProfile');
       const token = localStorage.getItem('refreshToken');
       const accessToken = localStorage.getItem('accessToken');
+      const expiresAt = localStorage.getItem('expiresAt');
 
       const userProfile = localProfile ? JSON.parse(localProfile) : null;
-      const { loadUser } = useStoreActions((actions: any) => actions.auth);
+      const { loadUser, signOutSuccess } = useStoreActions(
+        (actions: any) => actions.auth
+      );
 
-      if (!accessToken || !userProfile) {
+      if (
+        !accessToken ||
+        !userProfile ||
+        !token ||
+        !expiresAt ||
+        Number(expiresAt) * 1000 > Date.now()
+      ) {
         // not logged in so redirect to login page with the return url
+        signOutSuccess();
         router.push('/login');
         return null;
       }

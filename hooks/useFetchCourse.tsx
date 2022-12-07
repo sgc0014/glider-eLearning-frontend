@@ -2,24 +2,22 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { fetchCourse, fetchUserCourse } from 'api/api';
 import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 
-const useFetchCourse = (props = null) => {
+const useFetchCourse = () => {
   const { fetchCourseSuccess } = useStoreActions(
-    (actions: any) => actions.adminCourses
+    (actions: any) => actions.courses
   );
-  const { userProfile } = useStoreState((actions: any) => actions.auth);
+  const { courses } = useStoreState((state: any) => state.courses);
 
   const { isLoading, isError, data, error } = useQuery({
-    queryKey: ['fetchCourse'],
     queryFn: () => {
-      if (userProfile?.role === UserRole.ADMIN) {
-        return fetchCourse();
-      }
       return fetchUserCourse();
     },
     onSuccess: (data) => {
       fetchCourseSuccess(data);
-    }
+    },
+    enabled: isEmpty(courses)
   });
 
   return { isLoading, error, data };

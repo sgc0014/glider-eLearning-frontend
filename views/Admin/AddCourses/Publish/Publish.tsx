@@ -60,7 +60,8 @@ function Publish() {
   const handleSubmit = () => {
     mutation.mutate({
       ...course,
-      status
+      status,
+      instructors: course?.instructors.map((el: any) => el?.id)
     });
   };
   return (

@@ -109,9 +109,7 @@ export default function Courses() {
   const { isLoading } = useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
-  const { chapters, course } = useStoreState(
-    (state: any) => state.adminCourses
-  );
+  const { course } = useStoreState((state: any) => state.courses);
 
   const { userProfile } = useStoreState((state: any) => state.auth);
 

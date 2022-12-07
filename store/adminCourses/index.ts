@@ -31,7 +31,11 @@ const adminCoursesModel = {
     }
     state.course.chapters.push(payload);
   }),
-
+  chapterDeleteSuccess: action((state: any, payload) => {
+    state.course.chapters = state.course?.chapters?.filter(
+      (elem: any) => elem.id !== payload?.chapterId
+    );
+  }),
   lessons: [],
   fetchLessonsSuccess: action((state: any, payload) => {
     state.lessons = payload;

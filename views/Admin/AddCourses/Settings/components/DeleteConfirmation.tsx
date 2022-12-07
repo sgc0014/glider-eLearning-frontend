@@ -58,7 +58,7 @@ function DeleteConfirmation({
   const handleDelete = () => {
     deleteMutation.mutate(course?.id, {
       onSuccess: (data: any) => {
-        courseDeleteSuccess(data);
+        courseDeleteSuccess(course);
         openAlert({
           severity: 'success',
           message: 'Course deleted.'

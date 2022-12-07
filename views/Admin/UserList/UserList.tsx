@@ -66,9 +66,10 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   opacity: 0.6
 }));
 function UserList() {
-  const { users } = useStoreState((actions: any) => actions.users);
-  console.log('users', users);
-
+  const { students, instructors } = useStoreState(
+    (actions: any) => actions.users
+  );
+  console.log('students',students, instructors);
   const [value, setValue] = React.useState(0);
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
@@ -128,7 +129,7 @@ function UserList() {
       </Box>
       <TabPanel value={value} index={0}>
         <CustomTable
-          users={users}
+          users={students}
           setOpenEditModal={setOpenEditModal}
           setActiveId={setActiveId}
           isStudent={isStudent}
@@ -139,7 +140,7 @@ function UserList() {
       </TabPanel>
       <TabPanel value={value} index={1}>
         <CustomTable
-          users={users}
+          users={instructors}
           setOpenEditModal={setOpenEditModal}
           setActiveId={setActiveId}
           isStudent={isStudent}

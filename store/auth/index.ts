@@ -33,6 +33,8 @@ const authModel = {
   signInSuccess: action((state: any, payload) => {
     localStorage.setItem('refreshToken', payload.refreshToken);
     localStorage.setItem('accessToken', payload.accessToken);
+    let time = new Date(new Date().getTime() + 60 * 60000).getTime();
+    localStorage.setItem('expiresAt', String(time));
 
     localStorage.setItem('userProfile', JSON.stringify(payload.user));
 
@@ -41,7 +43,11 @@ const authModel = {
     state.loading = false;
   }),
   signOutSuccess: action((state: any, payload) => {
-  
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('expiresAt');
+
+    localStorage.removeItem('userProfile');
     state.isAuthenticated = false;
     state.userProfile = {};
     state.loading = false;
