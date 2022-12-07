@@ -15,6 +15,10 @@ const authModel = {
 
     const userProfile = localStorage.getItem('userProfile');
 
+    // GET /users/me 
+    // if (status === 401)
+    // refresh token [POST /auth/refresh]
+
     if (accessToken && userProfile) {
       setAuthToken(accessToken);
       state.isAuthenticated = true;
