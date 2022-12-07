@@ -12,11 +12,13 @@ const withAuth =
       const router = useRouter();
 
       const localProfile = localStorage.getItem('userProfile');
-      const token = localStorage.getItem('access_token');
+      const token = localStorage.getItem('refreshToken');
+      const accessToken = localStorage.getItem('accessToken');
+
       const userProfile = localProfile ? JSON.parse(localProfile) : null;
       const { loadUser } = useStoreActions((actions: any) => actions.auth);
 
-      if (!token || !userProfile) {
+      if (!accessToken || !userProfile) {
         // not logged in so redirect to login page with the return url
         router.push('/login');
         return null;

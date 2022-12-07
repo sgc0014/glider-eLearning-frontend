@@ -10,11 +10,13 @@ const authModel = {
     state.loading = true;
   }),
   loadUser: action((state: any, payload) => {
-    const token = localStorage.getItem('access_token');
+    const token = localStorage.getItem('refreshToken');
+    const accessToken = localStorage.getItem('accessToken');
+
     const userProfile = localStorage.getItem('userProfile');
 
-    if (token && userProfile) {
-      setAuthToken(token);
+    if (accessToken && userProfile) {
+      setAuthToken(accessToken);
       state.isAuthenticated = true;
       state.userProfile = JSON.parse(userProfile);
     } else {
@@ -25,7 +27,9 @@ const authModel = {
     state.loading = false;
   }),
   signInSuccess: action((state: any, payload) => {
-    localStorage.setItem('access_token', payload.access_token);
+    localStorage.setItem('refreshToken', payload.refreshToken);
+    localStorage.setItem('accessToken', payload.accessToken);
+
     localStorage.setItem('userProfile', JSON.stringify(payload.user));
 
     state.isAuthenticated = true;

@@ -8,11 +8,13 @@ import {
   styled,
   TypographyProps,
   Typography,
-  TextField as MuiTextField
+  TextField as MuiTextField,
+  Checkbox
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { deleteCourse, fetchStudentInCourse, updateCourse } from 'api/api';
+import Upload from 'components/Upload';
 import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, Form, Formik, FormikProps } from 'formik';
@@ -24,6 +26,8 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import DeleteConfirmation from './components/DeleteConfirmation';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -112,6 +116,8 @@ function Settings() {
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
   const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
+  const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
+  const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
   return (
     <Box
@@ -128,7 +134,7 @@ function Settings() {
           title: course?.title ?? '',
           // url: '',
           instructors: studentList ?? [],
-
+          preview: course?.imageUrl ?? '',
           imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
         }}
@@ -142,7 +148,7 @@ function Settings() {
           } catch (error) {}
         }}
       >
-        {({ values, touched, errors }: FormikProps<any>) => {
+        {({ values, touched, errors, setFieldValue }: FormikProps<any>) => {
           return (
             <Card>
               <Form>
@@ -195,6 +201,28 @@ function Settings() {
                         getOptionLabel={(option: any) => option?.name}
                         style={{ width: 300 }}
                         multiple
+                        renderOption={(
+                          props: any,
+                          option: any,
+                          { selected }: any
+                        ) => (
+                          <li {...props}>
+                            <Checkbox
+                              icon={icon}
+                              checkedIcon={checkedIcon}
+                              style={{ marginRight: 8 }}
+                              checked={selected}
+                            />
+                            <Box display={'flex'} flexDirection="column">
+                              <span style={{ fontWeight: 500 }}>
+                                {option.name}
+                              </span>
+                              <Typography variant="body2" color="textSecondary">
+                                {option?.email}
+                              </Typography>
+                            </Box>
+                          </li>
+                        )}
                         renderInput={(params: any) => (
                           <MuiTextField
                             {...params}
@@ -237,45 +265,13 @@ function Settings() {
                       <StyledTypo2>Suggested Dimensions: 760x420px</StyledTypo2>
                     </Grid>
                     <Grid item xs={12}>
-                      <Box
-                        width={'100%'}
-                        height={'109px'}
-                        borderRadius={'5px'}
-                        sx={{ background: '#00645366' }}
-                        display={'flex'}
-                        justifyContent={'center'}
-                        alignItems={'center'}
-                        position={'relative'}
-                      >
-                        <Image
-                          src={'/images/img.svg'}
-                          width={'71px'}
-                          height={'60px'}
-                          alt={'logo'}
-                        />
-                        <StyledBox
-                          display={'flex'}
-                          alignItems={'center'}
-                          justifyContent={'space-between'}
-                          height={'28px'}
-                          position={'absolute'}
-                          bottom={'0'}
-                          left={0}
-                          right={0}
-                        >
-                          <Button>
-                            <StyledTypo3>UPLOAD</StyledTypo3>
-                          </Button>
-                          <IconButton>
-                            <Image
-                              src={'/images/del.svg'}
-                              width={'12.67px'}
-                              height={'13.3px'}
-                              alt={'del'}
-                            />
-                          </IconButton>
-                        </StyledBox>
-                      </Box>
+                      <Upload
+                        imageView={true}
+                        onComplete={({ preview, key }: any) => {
+                          setFieldValue('imageUrl', key);
+                          setFieldValue('preview', key);
+                        }}
+                      />
                     </Grid>
                     <Grid item xs={12}>
                       <Box pb={'10px'}>
