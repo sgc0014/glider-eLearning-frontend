@@ -15,7 +15,7 @@ import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
 import { Autocomplete } from 'formik-mui';
-import { difference } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import * as Yup from 'yup';
@@ -39,12 +39,15 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function InviteDropdown() {
-  const { users } = useStoreState((actions: any) => actions.users);
+  const { students, selectedStudents } = useStoreState(
+    (state: any) => state.users
+  );
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
+  const { fetchSelectedStudentSuccess } = useStoreActions(
+    (actions: any) => actions.users
+  );
   const router = useRouter();
   const { slug } = router.query;
-
-  const [studentList, setStudentList] = useState([]);
 
   const mutation: any = useMutation({
     mutationFn: (params) => {
@@ -57,10 +60,9 @@ function InviteDropdown() {
     },
     onSuccess: (data) => {
       console.log('data', data);
-      setStudentList(
-        data.filter((elem: any) => elem?.role === UserRole.MEMBER)
-      );
-    }
+      fetchSelectedStudentSuccess(data);
+    },
+    enabled: isEmpty(selectedStudents)
   });
 
   const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
@@ -69,7 +71,7 @@ function InviteDropdown() {
   return (
     <Formik
       enableReinitialize
-      initialValues={{ students: studentList ?? [] }}
+      initialValues={{ students: selectedStudents ?? [] }}
       onSubmit={(values, { setSubmitting }) => {
         mutation.mutate(
           {
@@ -114,7 +116,7 @@ function InviteDropdown() {
                 <Field
                   name="students"
                   component={Autocomplete}
-                  options={users}
+                  options={students}
                   getOptionLabel={(option: any) => option?.name}
                   style={{ width: 500 }}
                   multiple

@@ -23,6 +23,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   createChapter,
   createLesson,
+  deleteChapter,
   deleteLesson,
   updateChapter,
   updateLesson
@@ -54,8 +55,12 @@ function Curriculum() {
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
-  const { lessonDeleteSuccess, lessonsCreateSuccess, chapterCreateSuccess } =
-    useStoreActions((actions: any) => actions.adminCourses);
+  const {
+    lessonDeleteSuccess,
+    lessonsCreateSuccess,
+    chapterCreateSuccess,
+    chapterDeleteSuccess
+  } = useStoreActions((actions: any) => actions.adminCourses);
 
   const chapterMutation: any = useMutation({
     mutationFn: (params: any) => {
@@ -65,7 +70,16 @@ function Curriculum() {
       return updateChapter(params);
     }
   });
-
+  const chapterDeleteMutation: any = useMutation({
+    mutationFn: (params: any) => {
+      return deleteChapter(params);
+    },
+    onSuccess: (data: any) => {
+      console.log('data', data);
+      chapterDeleteSuccess(data);
+      // queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
+    }
+  });
   const lessonMutation: any = useMutation({
     mutationFn: (params: any) => {
       if (params?.isCreate) {
@@ -74,7 +88,6 @@ function Curriculum() {
       return updateLesson(params);
     },
     onSuccess: (data: any) => {
-      
       data['isCreate'] = false;
       lessonsCreateSuccess(data);
       queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
@@ -83,7 +96,7 @@ function Curriculum() {
   const queryClient = useQueryClient();
   const deleteLessonMutation: any = useMutation({
     mutationFn: (params: any) => {
-
+      console.log(params);
       return deleteLesson(params);
     },
     onSuccess: (data: any) => {
@@ -167,7 +180,6 @@ function Curriculum() {
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
-
           if (!isEmpty(course) && !isEmpty(course.chapters)) {
             let newChapters = course.chapters.map((item: any) => {
               item['isCreate'] = false;
@@ -186,7 +198,7 @@ function Curriculum() {
               item['isCreate'] = false;
 
               return {
-                ...item,
+                ...item
                 // video: item?.type === 'video' ? item?.video[0] : null,
                 // quiz: item?.type === 'quiz' ? item?.quiz[0] : null
 
@@ -284,8 +296,20 @@ function Curriculum() {
                         <Wrapper
                           submitForm={submitForm}
                           values={values}
-                          handleClose={handleDelete}
-                          title={chapters[activeChapter]?.title ?? 'Chapter'}
+                          handleDelete={() => {
+                            if (values.chapters[activeChapter].isCreate) {
+                              chapterDeleteSuccess(
+                                values.chapters[activeChapter]
+                              );
+                            } else {
+                              chapterDeleteMutation.mutate(
+                                values.chapters[activeChapter]
+                              );
+                            }
+                          }}
+                          title={
+                            values.chapters[activeChapter]?.title ?? 'Chapter'
+                          }
                         >
                           <Field
                             component={TextField}

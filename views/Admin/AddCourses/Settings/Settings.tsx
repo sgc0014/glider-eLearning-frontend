@@ -28,6 +28,7 @@ import React, { useState } from 'react';
 import DeleteConfirmation from './components/DeleteConfirmation';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import { isEmpty } from 'lodash';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -83,7 +84,9 @@ function Settings() {
   const courseId = router.query.slug;
 
   const { course } = useStoreState((state: any) => state.adminCourses);
-  const { users } = useStoreState((actions: any) => actions.users);
+  const { instructors } = useStoreState((actions: any) => actions.users);
+
+  useFetchCourseDetails({ courseId });
 
   const { courseCreateSuccess, courseDeleteSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
@@ -95,24 +98,8 @@ function Settings() {
     }
   });
 
-  const { isLoading, isError, data, error } = useQuery({
-    queryFn: () => {
-      return fetchStudentInCourse({
-        courseId: courseId,
-        role: UserRole.INSTRUCTOR
-      });
-    },
-    onSuccess: (data) => {
-      console.log('data', data);
-      setStudentList(
-        data.filter((elem: any) => elem?.role === UserRole.INSTRUCTOR)
-      );
-    }
-  });
-
   useFetchUsers({ role: UserRole.INSTRUCTOR });
 
-  const [studentList, setStudentList] = useState([]);
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
   const [openDeleteModal, setOpenDeleteModal] = React.useState(null);
@@ -133,18 +120,24 @@ function Settings() {
           id: course?.id ?? '',
           title: course?.title ?? '',
           // url: '',
-          instructors: studentList ?? [],
+          instructors: course?.instructors ?? [],
           preview: course?.imageUrl ?? '',
           imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
         }}
         onSubmit={async (values, { resetForm }) => {
           try {
-            mutation.mutate(values, {
-              onSuccess: (data: any) => {
-                courseCreateSuccess(data);
+            mutation.mutate(
+              {
+                ...values,
+                instructors: values.instructors.map((el: any) => el?.id)
+              },
+              {
+                onSuccess: (data: any) => {
+                  courseCreateSuccess(data);
+                }
               }
-            });
+            );
           } catch (error) {}
         }}
       >
@@ -197,7 +190,7 @@ function Settings() {
                       <Field
                         name="instructors"
                         component={Autocomplete}
-                        options={users}
+                        options={instructors}
                         getOptionLabel={(option: any) => option?.name}
                         style={{ width: 300 }}
                         multiple

@@ -6,6 +6,7 @@ const usersModel = {
   users: [],
   instructors: [],
   students: [],
+  selectedStudents: [],
 
   fetchUsersSuccess: action((state: any, payload) => {
     if (!isEmpty(payload)) {
@@ -16,7 +17,9 @@ const usersModel = {
       }
     }
   }),
-
+  fetchSelectedStudentSuccess: action((state: any, payload) => {
+    state.selectedStudents = payload;
+  }),
   editUsersSuccess: action((state: any, payload) => {
     const index = state.users.findIndex((elem: any) => elem?.id === payload.id);
     if (index !== -1) {
