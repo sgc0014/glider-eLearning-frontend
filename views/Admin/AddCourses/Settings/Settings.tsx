@@ -28,7 +28,7 @@ import React, { useState } from 'react';
 import DeleteConfirmation from './components/DeleteConfirmation';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
-import { isEmpty } from 'lodash';
+import { difference, differenceBy, isEmpty } from 'lodash';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -130,7 +130,11 @@ function Settings() {
             mutation.mutate(
               {
                 ...values,
-                instructors: values.instructors.map((el: any) => el?.id)
+                instructors: values.instructors.map((el: any) => el?.id),
+                removedInstructors: difference(
+                  course?.instructors?.map((el: any) => el?.id),
+                  values.instructors?.map((el: any) => el?.id)
+                )
               },
               {
                 onSuccess: (data: any) => {
