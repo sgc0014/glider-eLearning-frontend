@@ -115,6 +115,10 @@ export const fetchStudents = async (chapterId: any) => {
   const { data } = await instance.get('/lesson/' + chapterId);
   return data;
 };
+export const fetchMe = async (role?: any) => {
+  const { data } = await instance.get('/users/me');
+  return data;
+};
 
 export const fetchUsersList = async (role?: any) => {
   const { data } = await instance.get('/users/list' + `?role=${role}`);
@@ -141,6 +145,14 @@ export const deleteUsers = async (params: any) => {
 
 export const signIn = async (params: any) => {
   const { data } = await instance.post(`/auth/login`, params);
+  return data;
+};
+export const revalidateToken = async (params: any) => {
+  const { data } = await axios.post(
+    'http://glider-backend-env.eba-qnnndb2c.ap-southeast-1.elasticbeanstalk.com' +
+      `/auth/refresh`,
+    params
+  );
   return data;
 };
 
