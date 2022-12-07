@@ -60,7 +60,7 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   opacity: 0.6
 }));
 function Dashboard() {
-  useFetchCourse();
+  useFetchCourse({ isAdmin: true });
   const { courses } = useStoreState((actions: any) => actions.adminCourses);
 
   const [value, setValue] = React.useState(0);

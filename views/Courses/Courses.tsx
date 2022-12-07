@@ -23,77 +23,7 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
 }));
 
 export default function Courses() {
-  const list = [
-    {
-      session: 'Session -01',
-      name: 'Recovering From Mental Illness',
-      author: 'Dr.  Roger Gaalant',
-      runtime: '2 hrs 34 mins',
-      lectureCount: 6,
-      objective: [
-        'How to cope with depression  & Anxiety',
-        'How to meditationn & yoga helps in reaching peaceful mind state',
-        'How to view & fight with Negative thoughts  &Vibes'
-      ],
-      for: [
-        'suffereing from mental illness & trying recover',
-        'seeking better mental state',
-        'suffering from depression & Anxiety'
-      ]
-    },
-    {
-      session: 'Session -01',
-      name: 'Recovering From Mental Illness',
-      author: 'Dr.  Roger Gaalant',
-      runtime: '2 hrs 34 mins',
-      lectureCount: 6,
-      objective: [
-        'How to cope with depression  & Anxiety',
-        'How to meditationn & yoga helps in reaching peaceful mind state',
-        'How to view & fight with Negative thoughts  &Vibes'
-      ],
-      for: [
-        'suffereing from mental illness & trying recover',
-        'seeking better mental state',
-        'suffering from depression & Anxiety'
-      ]
-    },
-    {
-      session: 'Session -01',
-      name: 'Recovering From Mental Illness',
-      author: 'Dr.  Roger Gaalant',
-      runtime: '2 hrs 34 mins',
-      lectureCount: 6,
-      objective: [
-        'How to cope with depression  & Anxiety',
-        'How to meditationn & yoga helps in reaching peaceful mind state',
-        'How to view & fight with Negative thoughts  &Vibes'
-      ],
-      for: [
-        'suffereing from mental illness & trying recover',
-        'seeking better mental state',
-        'suffering from depression & Anxiety'
-      ]
-    },
-    {
-      session: 'Session -01',
-      name: 'Recovering From Mental Illness',
-      author: 'Dr.  Roger Gaalant',
-      runtime: '2 hrs 34 mins',
-      lectureCount: 6,
-      objective: [
-        'How to cope with depression  & Anxiety',
-        'How to meditationn & yoga helps in reaching peaceful mind state',
-        'How to view & fight with Negative thoughts  &Vibes'
-      ],
-      for: [
-        'suffereing from mental illness & trying recover',
-        'seeking better mental state',
-        'suffering from depression & Anxiety'
-      ]
-    }
-  ];
-  useFetchCourse();
+  useFetchCourse({ isAdmin: false });
   const { courses } = useStoreState((actions: any) => actions.adminCourses);
 
   return (
