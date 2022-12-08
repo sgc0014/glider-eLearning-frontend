@@ -13,7 +13,7 @@ import {
 import { Box } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
 import { updateCourse } from 'api/api';
-import { Status } from 'constant';
+import { CourseStatus } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { ChangeEvent, useEffect, useState } from 'react';
 
@@ -34,7 +34,7 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   textTransform: 'capitalize'
 }));
 function Publish() {
-  const [status, setStatus] = useState<string>(Status.DRAFT);
+  const [status, setStatus] = useState<string>(CourseStatus.DRAFT);
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
@@ -101,7 +101,7 @@ function Publish() {
           onChange={handleChange}
         >
           <FormControlLabel
-            value={Status.DRAFT}
+            value={CourseStatus.DRAFT}
             control={<Radio />}
             label={<StyledTypo>Draft</StyledTypo>}
           />
@@ -113,7 +113,7 @@ function Publish() {
             </StyledTypo2>
           </Box>
           <FormControlLabel
-            value={Status.ACTIVE}
+            value={CourseStatus.PUBLISHED}
             control={<Radio />}
             label={<StyledTypo>Published</StyledTypo>}
           />
