@@ -87,11 +87,14 @@ function Upload({
       console.log('download', url);
 
       onProgress(30);
+      delete instance.defaults.headers['Authorization'];
       await axios.put(data.s3Url, file, {
         headers: {
           'Content-Type': file.type
         }
       });
+      const token = localStorage.getItem('jwtToken');
+      instance.defaults.headers['Authorization'] = `Bearer ${token}`;
 
       onProgress(100);
 
