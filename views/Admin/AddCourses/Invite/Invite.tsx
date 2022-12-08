@@ -14,7 +14,6 @@ import {
 import { Box } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
 import { updateCourse } from 'api/api';
-import { ChapterStatus } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Field, FieldArray, Form, Formik } from 'formik';
 import { TextField } from 'formik-mui';
