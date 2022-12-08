@@ -4,6 +4,14 @@ import _ from 'lodash';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { setAuthToken } from 'api/api';
 
+const parseJwt = (token: string) => {
+  try {
+    return JSON.parse(atob(token.split('.')[1]));
+  } catch (e) {
+    return null;
+  }
+};
+
 const withAuth =
   (WrappedComponent: any, roles?: null | string[], condition?: any) =>
   (props: any) => {
@@ -12,27 +20,23 @@ const withAuth =
       const router = useRouter();
 
       const localProfile = localStorage.getItem('userProfile');
-      const token = localStorage.getItem('refreshToken');
       const accessToken = localStorage.getItem('accessToken');
-      const expiresAt = localStorage.getItem('expiresAt');
+      const refreshToken = localStorage.getItem('refreshToken');
 
-      const userProfile = localProfile ? JSON.parse(localProfile) : null;
       const { loadUser, signOutSuccess } = useStoreActions(
         (actions: any) => actions.auth
       );
 
-      if (
-        !accessToken ||
-        !userProfile ||
-        !token ||
-        !expiresAt ||
-        Number(expiresAt) * 1000 > Date.now()
-      ) {
-        // not logged in so redirect to login page with the return url
-        signOutSuccess();
-        router.push('/login');
-        return null;
+      if (accessToken) {
+        const decodedJwt = parseJwt(accessToken);
+        if (decodedJwt.exp * 1000 < Date.now()) {
+          // not logged in so redirect to login page with the return url
+          signOutSuccess();
+          return null;
+        }
       }
+
+      const userProfile = localProfile ? JSON.parse(localProfile) : null;
 
       loadUser();
       // if (!condition?.byPassChangeCondition) {
