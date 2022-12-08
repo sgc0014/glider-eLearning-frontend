@@ -4,7 +4,7 @@ export enum Status {
   DELETED = 'deleted'
 }
 
-export enum ChapterStatus {
+export enum CourseStatus {
   DRAFT = 'draft',
   PUBLISHED = 'published'
 }
