@@ -120,7 +120,10 @@ function Settings() {
           id: course?.id ?? '',
           title: course?.title ?? '',
           // url: '',
-          instructors: course?.instructors ?? [],
+          instructors:
+            instructors?.filter((elem: any) =>
+              course?.instructors.map((el: any) => el?.id).includes(elem?.id)
+            ) ?? [],
           preview: course?.imageUrl ?? '',
           imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''

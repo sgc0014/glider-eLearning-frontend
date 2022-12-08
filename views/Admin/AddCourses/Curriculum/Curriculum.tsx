@@ -55,6 +55,8 @@ function Curriculum() {
   const { chapters, course } = useStoreState(
     (state: any) => state.adminCourses
   );
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
+
   const {
     lessonDeleteSuccess,
     lessonsCreateSuccess,
@@ -76,6 +78,10 @@ function Curriculum() {
     },
     onSuccess: (data: any) => {
       console.log('data', data);
+      openAlert({
+        severity: 'success',
+        message: 'Chapter deleted.'
+      });
       chapterDeleteSuccess(data);
       // queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
     }
@@ -86,11 +92,6 @@ function Curriculum() {
         return createLesson(params);
       }
       return updateLesson(params);
-    },
-    onSuccess: (data: any) => {
-      data['isCreate'] = false;
-      lessonsCreateSuccess(data);
-      queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
     }
   });
   const queryClient = useQueryClient();
@@ -101,7 +102,17 @@ function Curriculum() {
     },
     onSuccess: (data: any) => {
       lessonDeleteSuccess(data);
+      openAlert({
+        severity: 'success',
+        message: 'Lesson deleted.'
+      });
       queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
+    },
+    onError: () => {
+      openAlert({
+        severity: 'error',
+        message: 'Lesson action failed'
+      });
     }
   });
 
@@ -146,10 +157,27 @@ function Curriculum() {
             },
             {
               onSuccess: (data: any) => {
+                if (oldChapters[activeChapter].isCreate) {
+                  openAlert({
+                    severity: 'success',
+                    message: 'Chapter created.'
+                  });
+                } else {
+                  openAlert({
+                    severity: 'success',
+                    message: 'Chapter updated.'
+                  });
+                }
                 oldChapters[activeChapter].isCreate = false;
                 oldChapters[activeChapter].id = data.id;
 
                 setFieldValue('chapters', oldChapters);
+              },
+              onError: () => {
+                openAlert({
+                  severity: 'error',
+                  message: 'Chapter action failed'
+                });
               }
             }
           );
@@ -158,19 +186,48 @@ function Curriculum() {
         } else {
           let oldLessons: any = values.lessons;
 
-          lessonMutation.mutate({
-            chapterId: oldLessons[activeLesson].chapterId,
-            orderNo: oldLessons[activeLesson].orderNo,
-            title: oldLessons[activeLesson].title,
-            isCreate: oldLessons[activeLesson].isCreate,
-            id: oldLessons[activeLesson].isCreate
-              ? null
-              : oldLessons[activeLesson].id,
-            video: oldLessons[activeLesson].video ?? null,
-            pdf: oldLessons[activeLesson].pdf ?? null,
-            type: oldLessons[activeLesson].type ?? null,
-            quiz: oldLessons[activeLesson].quiz ?? null
-          });
+          lessonMutation.mutate(
+            {
+              chapterId: oldLessons[activeLesson].chapterId,
+              orderNo: oldLessons[activeLesson].orderNo,
+              title: oldLessons[activeLesson].title,
+              isCreate: oldLessons[activeLesson].isCreate,
+              id: oldLessons[activeLesson].isCreate
+                ? null
+                : oldLessons[activeLesson].id,
+              video: oldLessons[activeLesson].video ?? null,
+              pdf: oldLessons[activeLesson].pdf ?? null,
+              type: oldLessons[activeLesson].type ?? null,
+              quiz: oldLessons[activeLesson].quiz ?? null
+            },
+            {
+              onSuccess: (data: any) => {
+                data['isCreate'] = false;
+                lessonsCreateSuccess(data);
+                if (oldLessons[activeLesson].isCreate) {
+                  openAlert({
+                    severity: 'success',
+                    message: 'Lesson created.'
+                  });
+                } else {
+                  openAlert({
+                    severity: 'success',
+                    message: 'Lesson updated.'
+                  });
+                }
+
+                queryClient.invalidateQueries({
+                  queryKey: ['fetchCourseDetails']
+                });
+              },
+              onError: () => {
+                openAlert({
+                  severity: 'error',
+                  message: 'Lesson action failed'
+                });
+              }
+            }
+          );
         }
         setSubmitting(false);
       }}
