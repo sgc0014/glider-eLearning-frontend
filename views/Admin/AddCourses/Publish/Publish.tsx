@@ -45,9 +45,10 @@ function Publish() {
     }
   }, [course]);
 
-  const { courseCreateSuccess, courseDeleteSuccess } = useStoreActions(
+  const { courseUpdateSuccess } = useStoreActions(
     (actions: any) => actions.adminCourses
   );
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const mutation: any = useMutation({
     mutationFn: (params) => {
@@ -58,11 +59,21 @@ function Publish() {
     setStatus(e.target.value);
   };
   const handleSubmit = () => {
-    mutation.mutate({
-      ...course,
-      status,
-      instructors: course?.instructors.map((el: any) => el?.id)
-    });
+    mutation.mutate(
+      {
+        id: course?.id,
+        status
+      },
+      {
+        onSuccess: (params: any) => {
+          courseUpdateSuccess(params);
+          openAlert({
+            severity: 'success',
+            message: 'Lesson updated.'
+          });
+        }
+      }
+    );
   };
   return (
     <Box

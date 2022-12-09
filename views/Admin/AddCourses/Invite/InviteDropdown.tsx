@@ -46,6 +46,9 @@ function InviteDropdown() {
   const { fetchSelectedStudentSuccess } = useStoreActions(
     (actions: any) => actions.users
   );
+  const { courseUpdateSuccess } = useStoreActions(
+    (state: any) => state.adminCourses
+  );
   const router = useRouter();
   const { slug } = router.query;
 
@@ -71,7 +74,12 @@ function InviteDropdown() {
   return (
     <Formik
       enableReinitialize
-      initialValues={{ students: selectedStudents ?? [] }}
+      initialValues={{
+        students:
+          students?.filter((elem: any) =>
+            selectedStudents.map((el: any) => el?.id).includes(elem?.id)
+          ) ?? []
+      }}
       onSubmit={(values, { setSubmitting }) => {
         mutation.mutate(
           {
@@ -84,6 +92,7 @@ function InviteDropdown() {
           },
           {
             onSuccess: (data: any) => {
+              // courseUpdateSuccess(data);
               openAlert({
                 severity: 'success',
                 message: 'Students assigned successfully.'

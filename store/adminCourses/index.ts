@@ -10,6 +10,12 @@ const adminCoursesModel = {
   courseCreateSuccess: action((state: any, payload) => {
     state.courses.push(payload);
   }),
+  courseUpdateSuccess: action((state: any, payload) => {
+    state.course = {
+      ...state.course,
+      ...payload
+    };
+  }),
   fetchCourseDetailsSuccess: action((state: any, payload) => {
     state.course = payload;
   }),
