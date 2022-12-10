@@ -11,8 +11,9 @@ import { TypographyProps } from '@mui/system';
 import instance from 'api/api';
 import axios from 'axios';
 import { useStoreActions } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -48,6 +49,7 @@ interface IProps {
   id?: string;
   onComplete?: any;
   imageView?: any;
+  url?: any;
 }
 function Upload({
   title,
@@ -58,12 +60,19 @@ function Upload({
   fileType,
   id,
   onComplete,
-  imageView = false
+  imageView = false,
+  url
 }: IProps) {
   const inputRef: any = React.useRef();
 
   const [progress, setProgress] = useState(0);
   const [preview, setPreview] = useState('');
+
+  useEffect(() => {
+    if (!isEmpty(url) && url.includes('s3.ap-southeast-1.amazonaws')) {
+      setPreview(url);
+    }
+  }, [url]);
 
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 

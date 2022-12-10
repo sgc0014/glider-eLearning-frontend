@@ -4,6 +4,13 @@ const nextConfig = {
   swcMinify: true,
   env: {
     API_URL: 'http://glider-backend-env.eba-qnnndb2c.ap-southeast-1.elasticbeanstalk.com',
+    IMAGE_URL: 'https://s3.ap-southeast-1.amazonaws.com/assets.glider.com/',
+
+  }
+  ,
+  images: {
+    domains: ['localhost', 's3.ap-southeast-1.amazonaws.com'],
+
   }
 }
 
