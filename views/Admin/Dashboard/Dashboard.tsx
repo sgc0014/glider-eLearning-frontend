@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourse from 'hooks/useFetchCourse';
 import useAdminFetchCourse from 'hooks/useFetchAdminCourse';
+import AdminCourse from 'components/Admin/AdminCourse';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -79,7 +80,6 @@ function Dashboard() {
           aria-label="basic tabs example"
         >
           <Tab label="Courses" {...a11yProps(0)} />
-          {/* <Tab label="Instructors" {...a11yProps(1)} /> */}
           <AddCourseModal />
         </Tabs>
       </Box>
@@ -108,71 +108,14 @@ function Dashboard() {
           <Grid container spacing={2}>
             {courses.map((course: any) => (
               <Grid key={course?.id} item xs={4}>
-                <Courses course={course} />
+                <AdminCourse course={course} />
               </Grid>
             ))}
           </Grid>
         </Box>
       </TabPanel>
-      <TabPanel value={value} index={1}>
-        Item Two
-      </TabPanel>
     </Box>
   );
 }
-export const Courses = ({ course }: any) => {
-  return (
-    <Link href={`/manage/courses/${course.id}/add-chapter`} passHref>
-      <Box
-        sx={{ cursor: 'pointer' }}
-        width={'100%'}
-        borderRadius={'5px'}
-        overflow={'hidden'}
-      >
-        {course?.imageUrl && course.imageUrl.includes('http') ? (
-          <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'center'}
-            height={'173px'}
-            bgcolor={'grey.500'}
-            borderRadius={'5px 5px 0 0'}
-            position="relative"
-          >
-            <Image
-              alt={'emty'}
-              layout="fill"
-              objectFit="cover"
-              src={course?.imageUrl}
-            />
-          </Box>
-        ) : (
-          <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'center'}
-            height={'173px'}
-            bgcolor={'grey.500'}
-            borderRadius={'5px 5px 0 0'}
-          >
-            <Image
-              alt={'emty'}
-              width={'90px'}
-              height={'90px'}
-              src={'/images/empty.svg'}
-            />
-          </Box>
-        )}
-        <Box bgcolor={'grey.600'} p={'15px 23px'}>
-          <StyledTypo1>{course?.title ?? ''}</StyledTypo1>
-        </Box>
-        <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
-          <StyledTypo2>DRAFT</StyledTypo2>
-        </Box>
-      </Box>
-    </Link>
-  );
-};
+
 export default Dashboard;

@@ -1,0 +1,70 @@
+import { Grid, InputAdornment, OutlinedInput } from '@mui/material';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import { styled, TypographyProps } from '@mui/system';
+import AdminCourse from 'components/Admin/AdminCourse';
+import { useStoreState } from 'easy-peasy';
+import useAdminFetchCourse from 'hooks/useFetchAdminCourse';
+import Image from 'next/image';
+import * as React from 'react';
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+
+
+const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '36px',
+  lineHeight: '43px',
+  fontWeight: '400',
+  color: theme.palette.common.black
+}));
+
+function Dashboard() {
+  useAdminFetchCourse({ isAdmin: true });
+  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+  return (
+    <Box>
+      <StyledTypo>Recorded Session</StyledTypo>
+      <Box mt={'25px'}>
+        <Box mb={'20px'}>
+          <OutlinedInput
+            fullWidth
+            id="outlined-adornment-password"
+            type={'text'}
+            value={''}
+            onChange={() => {}}
+            startAdornment={
+              <InputAdornment sx={{ marginRight: '14px' }} position="end">
+                <Image
+                  src={'/images/topbar/search.svg'}
+                  width={'19px'}
+                  height={'19px'}
+                  alt={'image'}
+                />
+              </InputAdornment>
+            }
+            placeholder={'search here for health Tips, Lectures & Courses'}
+          />
+        </Box>
+        <Grid container spacing={2}>
+          {courses.map((course: any) => (
+            <Grid key={course?.id} item xs={4}>
+              <AdminCourse course={course} />
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    </Box>
+  );
+}
+
+export default Dashboard;
