@@ -5,6 +5,7 @@ const instance = axios.create({
 });
 
 export const setAuthToken = (token?: string) => {
+  console.log('toke,', token);
   if (token) {
     instance.defaults.headers['Authorization'] = `Bearer ${token}`;
   } else {
@@ -115,7 +116,7 @@ export const fetchStudents = async (chapterId: any) => {
   const { data } = await instance.get('/lesson/' + chapterId);
   return data;
 };
-export const fetchMe = async (role?: any) => {
+export const fetchMe = async () => {
   const { data } = await instance.get('/users/me');
   return data;
 };

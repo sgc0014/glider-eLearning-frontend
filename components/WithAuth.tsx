@@ -19,26 +19,31 @@ const withAuth =
     if (typeof window !== 'undefined') {
       const router = useRouter();
 
-      const localProfile = localStorage.getItem('userProfile');
       const accessToken = localStorage.getItem('accessToken');
-      const refreshToken = localStorage.getItem('refreshToken');
+      const { loading, isAuthenticated, userProfile } = useStoreState(
+        (state: any) => state.auth
+      );
 
       const { loadUser, signOutSuccess } = useStoreActions(
         (actions: any) => actions.auth
       );
-
+      if (loading) {
+        return;
+      }
+      if (!isAuthenticated && !accessToken) {
+        router.push('/login');
+      }
       if (accessToken) {
         const decodedJwt = parseJwt(accessToken);
+
         if (decodedJwt.exp * 1000 < Date.now()) {
           // not logged in so redirect to login page with the return url
           signOutSuccess();
           return null;
         }
+        setAuthToken(accessToken);
       }
 
-      const userProfile = localProfile ? JSON.parse(localProfile) : null;
-
-      loadUser();
       // if (!condition?.byPassChangeCondition) {
       //   if (userProfile?.passwordExpired) {
       //     router.push('/change-password');

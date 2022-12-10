@@ -4,39 +4,38 @@ import { action } from 'easy-peasy';
 const authModel = {
   userProfile: {},
   isAuthenticated: false,
-  loading: false,
+  loading: true,
 
   authLoading: action((state: any, payload) => {
     state.loading = true;
   }),
   loadUser: action((state: any, payload) => {
-    const token = localStorage.getItem('refreshToken');
-    const accessToken = localStorage.getItem('accessToken');
-
-    const userProfile = localStorage.getItem('userProfile');
-
-    if (accessToken && userProfile) {
-      setAuthToken(accessToken);
-      state.isAuthenticated = true;
-      state.userProfile = JSON.parse(userProfile);
-    } else {
-      setAuthToken();
-      state.isAuthenticated = false;
-      state.userProfile = {};
+    if (localStorage['access_token']) {
+      setAuthToken(localStorage['access_token']);
+      if (payload.userProfile) {
+        state.isAuthenticated = true;
+        state.userProfile = payload;
+      } else {
+        setAuthToken();
+        state.isAuthenticated = false;
+        state.userProfile = {};
+      }
     }
     state.loading = false;
   }),
   signInSuccess: action((state: any, payload) => {
     localStorage.setItem('refreshToken', payload.refreshToken);
     localStorage.setItem('accessToken', payload.accessToken);
-    let time = new Date(new Date().getTime() + 60 * 60000).getTime();
-    localStorage.setItem('expiresAt', String(time));
 
     localStorage.setItem('userProfile', JSON.stringify(payload.user));
+    setAuthToken(payload.accessToken);
 
     state.isAuthenticated = true;
     state.userProfile = payload.user;
     state.loading = false;
+    if (payload.router) {
+      payload.router.push('/');
+    }
   }),
   signOutSuccess: action((state: any, payload) => {
     localStorage.removeItem('refreshToken');
@@ -47,6 +46,9 @@ const authModel = {
     state.isAuthenticated = false;
     state.userProfile = {};
     state.loading = false;
+    if (payload) {
+      payload.push('/login');
+    }
   })
 };
 
