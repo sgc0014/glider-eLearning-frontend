@@ -10,9 +10,9 @@ const authModel = {
     state.loading = true;
   }),
   loadUser: action((state: any, payload) => {
-    if (localStorage['access_token']) {
-      setAuthToken(localStorage['access_token']);
-      if (payload.userProfile) {
+    if (localStorage['accessToken']) {
+      setAuthToken(localStorage['accessToken']);
+      if (payload) {
         state.isAuthenticated = true;
         state.userProfile = payload;
       } else {

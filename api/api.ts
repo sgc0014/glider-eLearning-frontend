@@ -5,7 +5,6 @@ const instance = axios.create({
 });
 
 export const setAuthToken = (token?: string) => {
-  console.log('toke,', token);
   if (token) {
     instance.defaults.headers['Authorization'] = `Bearer ${token}`;
   } else {
