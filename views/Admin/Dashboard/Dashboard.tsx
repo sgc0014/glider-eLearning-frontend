@@ -129,26 +129,42 @@ export const Courses = ({ course }: any) => {
         borderRadius={'5px'}
         overflow={'hidden'}
       >
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'center'}
-          height={'173px'}
-          bgcolor={'grey.500'}
-          borderRadius={'5px 5px 0 0'}
-        >
-          <Image
-            alt={'emty'}
-            width={'90px'}
-            height={'90px'}
-            src={
-              course?.imageUrl && course.imageUrl.includes('http')
-                ? course?.imageUrl
-                : '/images/empty.svg'
-            }
-          />
-        </Box>
+        {course?.imageUrl && course.imageUrl.includes('http') ? (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+            height={'173px'}
+            bgcolor={'grey.500'}
+            borderRadius={'5px 5px 0 0'}
+            position="relative"
+          >
+            <Image
+              alt={'emty'}
+              layout="fill"
+              objectFit="cover"
+              src={course?.imageUrl}
+            />
+          </Box>
+        ) : (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+            height={'173px'}
+            bgcolor={'grey.500'}
+            borderRadius={'5px 5px 0 0'}
+          >
+            <Image
+              alt={'emty'}
+              width={'90px'}
+              height={'90px'}
+              src={'/images/empty.svg'}
+            />
+          </Box>
+        )}
         <Box bgcolor={'grey.600'} p={'15px 23px'}>
           <StyledTypo1>{course?.title ?? ''}</StyledTypo1>
         </Box>
