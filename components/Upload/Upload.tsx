@@ -118,7 +118,7 @@ function Upload({
       onProgress(100);
       openAlert({
         severity: 'success',
-        message: 'Image uploaded.'
+        message: imageView ? 'Image uploaded.' : 'File uploaded.'
       });
       return { preview: url, key: data.fileName };
     } catch (err) {
