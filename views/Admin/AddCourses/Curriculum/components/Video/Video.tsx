@@ -49,9 +49,10 @@ function Video({
   activeLesson: any;
   setFieldValue: any;
 }) {
-  const handleUpload = ({ preview, key }: any) => {
+  const handleUpload = ({ preview, key, fileName }: any) => {
     setFieldValue(`lessons.${activeLesson}.video.attachment`, key);
     setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
+    setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
@@ -123,7 +124,8 @@ function Video({
                     >
                       <a target="_blank" rel="noopener noreferrer">
                         <Button>
-                          {values.lessons[activeLesson]?.video?.attachment}
+                          {values.lessons[activeLesson]?.video?.fileName ??
+                            values.lessons[activeLesson]?.video?.attachment}
                         </Button>
                       </a>
                     </Link>

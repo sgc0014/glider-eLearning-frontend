@@ -35,10 +35,11 @@ function Pdf({
   handleDelete,
   setFieldValue
 }: any) {
-  const handleUpload = ({ preview, key }: any) => {
+  const handleUpload = ({ preview, key, fileName }: any) => {
     console.log({ preview, key });
     setFieldValue(`lessons.${activeLesson}.pdf.pdfUrl`, key);
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
+    setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
@@ -83,7 +84,10 @@ function Pdf({
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">
-                  <Button>{values.lessons[activeLesson]?.pdf?.pdfUrl}</Button>
+                  <Button>
+                    {values.lessons[activeLesson]?.pdf?.fileName ??
+                      values.lessons[activeLesson]?.pdf?.pdfUrl}
+                  </Button>
                 </a>
               </Link>
             </Grid>

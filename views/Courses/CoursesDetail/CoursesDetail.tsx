@@ -29,6 +29,7 @@ import { useStoreActions, useStoreState } from 'easy-peasy';
 import { isEmpty } from 'lodash';
 import VideoSection from './components/VideoSection';
 import QuizSection from './components/QuizSection';
+import PdfSection from './components/pdfSection';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -173,8 +174,13 @@ export default function Courses() {
             selectedLessons={selectedLessons}
             setSelectedLessons={setSelectedLessons}
           />
-        ) : (
+        ) : selectedLessons && selectedLessons?.type === 'video' ? (
           <VideoSection
+            selectedLessons={selectedLessons}
+            setSelectedLessons={setSelectedLessons}
+          />
+        ) : (
+          <PdfSection
             selectedLessons={selectedLessons}
             setSelectedLessons={setSelectedLessons}
           />

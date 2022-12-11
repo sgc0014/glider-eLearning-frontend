@@ -120,7 +120,7 @@ function Upload({
         severity: 'success',
         message: imageView ? 'Image uploaded.' : 'File uploaded.'
       });
-      return { preview: url, key: data.fileName };
+      return { preview: url, key: data.fileName, fileName: file.name };
     } catch (err) {
       console.error('error received>>>', err);
       return {

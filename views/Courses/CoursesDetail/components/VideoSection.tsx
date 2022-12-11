@@ -271,7 +271,10 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">
-                  <Button>{selectedLessons?.video?.attachment}</Button>
+                  <Button>
+                    {selectedLessons?.video?.fileName ??
+                      selectedLessons?.video?.attachment}
+                  </Button>
                 </a>
               </Link>
             )}
