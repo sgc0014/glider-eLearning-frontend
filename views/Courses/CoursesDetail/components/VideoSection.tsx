@@ -16,6 +16,7 @@ import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import { isEmpty } from 'lodash';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { Fragment } from 'react';
 import ReactPlayer from 'react-player';
@@ -87,9 +88,7 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
   useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
-  const { chapters, course } = useStoreState(
-    (state: any) => state.adminCourses
-  );
+  const { chapters, course } = useStoreState((state: any) => state.courses);
   React.useEffect(() => {
     if (
       !isEmpty(course) &&
@@ -219,8 +218,12 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
               variant="scrollable"
             >
               <StyledTab label="Lecture Notes" />
-              <StyledTab label="About Instructor" />
-              <StyledTab label="Lecture Handouts" />
+              {!isEmpty(course?.instructors) && (
+                <StyledTab label="About Instructor" />
+              )}
+              {!isEmpty(selectedLessons?.video?.attachment) && (
+                <StyledTab label="Lecture Handouts" />
+              )}
             </Tabs>
           </Box>
           <TabPanel value={value} index={0}>
@@ -241,11 +244,37 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
               </Button>
             </Box>
           </TabPanel>
+
           <TabPanel value={value} index={1}>
-            Item Two
+            <Box display={'flex'} flexDirection="column" gap={'15px'}>
+              {course?.instructors &&
+                course?.instructors.map((person: any) => (
+                  <Box key={person?.id} display={'flex'} flexDirection="column">
+                    <Box display={'flex'} gap={'10px'}>
+                      <Typography>Name:</Typography>
+                      <Typography>{person?.name}</Typography>
+                    </Box>
+                    <Box display={'flex'} gap={'10px'}>
+                      <Typography>Email:</Typography>
+                      <Typography>{person?.email}</Typography>
+                    </Box>
+                  </Box>
+                ))}
+            </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            Item Three
+            {selectedLessons?.video?.attachment && (
+              <Link
+                href={
+                  process.env.IMAGE_URL + selectedLessons?.video?.attachment
+                }
+                passHref
+              >
+                <a target="_blank" rel="noopener noreferrer">
+                  <Button>{selectedLessons?.video?.attachment}</Button>
+                </a>
+              </Link>
+            )}
           </TabPanel>
         </Box>
       </StyledBox1>
