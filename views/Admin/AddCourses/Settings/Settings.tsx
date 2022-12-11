@@ -86,6 +86,13 @@ function Settings() {
   const { course } = useStoreState((state: any) => state.adminCourses);
   const { instructors } = useStoreState((actions: any) => actions.users);
 
+  const [instructorChange, setInstructorChange] = useState<any>([
+    {
+      added: [],
+      removed: []
+    }
+  ]);
+
   useFetchCourseDetails({ courseId });
 
   const { courseCreateSuccess, courseDeleteSuccess } = useStoreActions(
@@ -97,6 +104,28 @@ function Settings() {
       return updateCourse(params);
     }
   });
+
+  const handleChangeInstructors = (values: any) => {
+    console.log(values);
+
+    const A =
+      course?.instructors && course?.instructors.length > 0
+        ? course?.instructors.map((el: any) => el?.id)
+        : [];
+
+    const B = values.length > 0 ? values.map((el: any) => el?.id) : [];
+
+    const added = B.filter((item: any) => !A.includes(item));
+    const removed = A.filter((item: any) => !B.includes(item));
+
+    console.log({ added });
+    console.log({ removed });
+
+    setInstructorChange({
+      added,
+      removed
+    });
+  };
 
   useFetchUsers({ role: UserRole.INSTRUCTOR });
 
@@ -121,9 +150,13 @@ function Settings() {
           title: course?.title ?? '',
           // url: '',
           instructors:
-            instructors?.filter((elem: any) =>
-              course?.instructors.map((el: any) => el?.id).includes(elem?.id)
-            ) ?? [],
+            course?.instructors && course?.instructors.length > 0
+              ? instructors?.filter((elem: any) =>
+                  course?.instructors
+                    .map((el: any) => el?.id)
+                    .includes(elem?.id)
+                )
+              : [],
           preview: course?.imageUrl ?? '',
           imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
@@ -133,11 +166,8 @@ function Settings() {
             mutation.mutate(
               {
                 ...values,
-                instructors: values.instructors.map((el: any) => el?.id),
-                removedInstructors: difference(
-                  course?.instructors?.map((el: any) => el?.id),
-                  values.instructors?.map((el: any) => el?.id)
-                )
+                instructors: instructorChange.added,
+                removedInstructors: instructorChange.removed
               },
               {
                 onSuccess: (data: any) => {
@@ -201,6 +231,10 @@ function Settings() {
                         getOptionLabel={(option: any) => option?.name}
                         style={{ width: 300 }}
                         multiple
+                        onChange={(event: any, values: any) => {
+                          handleChangeInstructors(values);
+                          setFieldValue('instructors', values);
+                        }}
                         renderOption={(
                           props: any,
                           option: any,
