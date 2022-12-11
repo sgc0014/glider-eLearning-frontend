@@ -73,9 +73,15 @@ function Pdf({
               placeholder="Select a video file "
             />
           </Grid> */}
-          {values.lessons[activeLesson]?.pdf?.preview && (
+          {values.lessons[activeLesson]?.pdf?.pdfUrl && (
             <Grid item xs={12}>
-              <Link href={values.lessons[activeLesson]?.pdf?.preview} passHref>
+              <Link
+                href={
+                  process.env.IMAGE_URL +
+                  values.lessons[activeLesson]?.pdf?.pdfUrl
+                }
+                passHref
+              >
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>{values.lessons[activeLesson]?.pdf?.pdfUrl}</Button>
                 </a>

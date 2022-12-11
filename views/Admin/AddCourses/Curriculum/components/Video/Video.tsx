@@ -112,10 +112,13 @@ function Video({
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
-                {values.lessons[activeLesson]?.video?.preview && (
+                {values.lessons[activeLesson]?.video?.attachment && (
                   <Grid item xs={12}>
                     <Link
-                      href={values.lessons[activeLesson]?.video?.preview}
+                      href={
+                        process.env.IMAGE_URL +
+                        values.lessons[activeLesson]?.video?.attachment
+                      }
                       passHref
                     >
                       <a target="_blank" rel="noopener noreferrer">
