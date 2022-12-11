@@ -84,10 +84,10 @@ function Upload({
         console.log(imgUrl);
         setPreview(imgUrl);
       }
-      const { preview, key } = await uploadFile(file, setProgress);
-      console.log('url', { preview, key });
+      const { preview, key, fileName } = await uploadFile(file, setProgress);
+      console.log('url', { preview, key, fileName });
 
-      onComplete({ preview, key });
+      onComplete({ preview, key, fileName });
     }
   };
 
