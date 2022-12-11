@@ -1,0 +1,75 @@
+import { Box, styled, Typography, TypographyProps } from '@mui/material';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react'
+
+
+const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '16px',
+  lineHeight: '19.36px',
+  fontWeight: '400',
+  color: theme.palette.common.black
+}));
+const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '12px',
+  lineHeight: '14.52px',
+  fontWeight: '500',
+  color: theme.palette.common.black,
+  opacity: 0.6
+}));
+ const AdminCourse = ({ course }: any) => {
+  return (
+    <Link href={`/manage/courses/${course.id}/add-chapter`} passHref>
+      <Box
+        sx={{ cursor: 'pointer' }}
+        width={'100%'}
+        borderRadius={'5px'}
+        overflow={'hidden'}
+      >
+        {course?.imageUrl && course.imageUrl.includes('http') ? (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+            height={'173px'}
+            bgcolor={'grey.500'}
+            borderRadius={'5px 5px 0 0'}
+            position="relative"
+          >
+            <Image
+              alt={'emty'}
+              layout="fill"
+              objectFit="cover"
+              src={course?.imageUrl}
+            />
+          </Box>
+        ) : (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+            height={'173px'}
+            bgcolor={'grey.500'}
+            borderRadius={'5px 5px 0 0'}
+          >
+            <Image
+              alt={'emty'}
+              width={'90px'}
+              height={'90px'}
+              src={'/images/empty.svg'}
+            />
+          </Box>
+        )}
+        <Box bgcolor={'grey.600'} p={'15px 23px'}>
+          <StyledTypo1>{course?.title ?? ''}</StyledTypo1>
+        </Box>
+        <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
+          <StyledTypo2>DRAFT</StyledTypo2>
+        </Box>
+      </Box>
+    </Link>
+  );
+};
+export default AdminCourse

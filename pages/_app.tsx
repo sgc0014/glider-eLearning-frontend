@@ -1,5 +1,6 @@
 import { ThemeProvider } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import AuthWrapper from 'components/AuthWrapper';
 import { StoreProvider, useStoreActions } from 'easy-peasy';
 import Head from 'next/head';
 import PropTypes from 'prop-types';
@@ -31,7 +32,6 @@ function MyApp(props: any) {
       }
     }
   });
-  
 
   return (
     <React.Fragment>
@@ -45,7 +45,9 @@ function MyApp(props: any) {
       <ThemeProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
           <StoreProvider store={store}>
-            <Component {...pageProps} />
+            <AuthWrapper>
+              <Component {...pageProps} />
+            </AuthWrapper>
           </StoreProvider>
         </QueryClientProvider>
       </ThemeProvider>

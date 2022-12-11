@@ -3,14 +3,17 @@ import {
   BoxProps,
   Button,
   IconButton,
+  LinearProgress,
   styled,
   Typography
 } from '@mui/material';
 import { TypographyProps } from '@mui/system';
 import instance from 'api/api';
 import axios from 'axios';
+import { useStoreActions } from 'easy-peasy';
+import { isEmpty } from 'lodash';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -46,6 +49,7 @@ interface IProps {
   id?: string;
   onComplete?: any;
   imageView?: any;
+  url?: any;
 }
 function Upload({
   title,
@@ -56,12 +60,21 @@ function Upload({
   fileType,
   id,
   onComplete,
-  imageView = false
+  imageView = false,
+  url
 }: IProps) {
   const inputRef: any = React.useRef();
 
   const [progress, setProgress] = useState(0);
   const [preview, setPreview] = useState('');
+
+  useEffect(() => {
+    if (!isEmpty(url) && url.includes('s3.ap-southeast-1.amazonaws')) {
+      setPreview(url);
+    }
+  }, [url]);
+
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const handleChange = async (e: any) => {
     const file = e.target.files[0];
@@ -73,6 +86,7 @@ function Upload({
       }
       const { preview, key } = await uploadFile(file, setProgress);
       console.log('url', { preview, key });
+
       onComplete({ preview, key });
     }
   };
@@ -102,7 +116,10 @@ function Upload({
       });
 
       onProgress(100);
-
+      openAlert({
+        severity: 'success',
+        message: 'Image uploaded.'
+      });
       return { preview: url, key: data.fileName };
     } catch (err) {
       console.error('error received>>>', err);
@@ -115,119 +132,126 @@ function Upload({
     setPreview('');
   };
   return (
-    <label htmlFor={id ?? '123'} style={{ cursor: 'pointer' }}>
-      <input
-        ref={inputRef}
-        id={id ?? '123'}
-        style={{ display: 'none' }}
-        type={'file'}
-        accept={fileType ?? 'video/*,image/*'}
-        onChange={handleChange}
-      />
-      <div>
-        {imageView ? (
-          <Box
-            width={'100%'}
-            height={'109px'}
-            borderRadius={'5px'}
-            sx={{ background: '#00645366' }}
-            display={'flex'}
-            justifyContent={'center'}
-            alignItems={'center'}
-            position={'relative'}
-          >
-            {!preview ? (
-              <Image
-                src={preview ? preview : '/images/img.svg'}
-                width={'71px'}
-                height={'60px'}
-                alt={'logo'}
-              />
-            ) : (
-              <Image
-                src={preview}
-                layout="fill"
-                objectFit="cover"
-                alt={'logo'}
-              />
-            )}
-            <StyledBox
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
-              height={'28px'}
-              position={'absolute'}
-              bottom={'0'}
-              left={0}
-              right={0}
-            >
-              <Button onClick={() => inputRef?.current.click()}>
-                <StyledTypo3>UPLOAD</StyledTypo3>
-              </Button>
-              <IconButton onClick={handleDelete}>
-                <Image
-                  src={'/images/del.svg'}
-                  width={'12.67px'}
-                  height={'13.3px'}
-                  alt={'del'}
-                />
-              </IconButton>
-            </StyledBox>
-          </Box>
-        ) : (
-          <Box>
-            <StyledTypo1>{title ?? 'Upload a file'}</StyledTypo1>
+    <Box>
+      <label htmlFor={id ?? '123'} style={{ cursor: 'pointer' }}>
+        <input
+          ref={inputRef}
+          id={id ?? '123'}
+          style={{ display: 'none' }}
+          type={'file'}
+          accept={fileType ?? 'video/*,image/*'}
+          onChange={handleChange}
+        />
+        <div>
+          {imageView ? (
             <Box
+              width={'100%'}
+              height={'109px'}
               borderRadius={'5px'}
+              sx={{ background: '#00645366' }}
               display={'flex'}
               justifyContent={'center'}
-              flexDirection={'column'}
-              textAlign={'center'}
-              pt={'33px'}
-              border={'0.5px dashed #006453'}
-              mt={'12px'}
+              alignItems={'center'}
+              position={'relative'}
             >
-              <StyledTypo1>
-                Drag & drop {type ?? ''} file here
-                <br />
-                or <br />
-              </StyledTypo1>
-              <Box mt={'17px'}>
-                <Button
-                  onClick={() => inputRef?.current.click()}
-                  variant={'contained'}
-                  color={'primary'}
-                >
-                  {buttonText ?? 'SELECT FILE'}
-                </Button>
-              </Box>
-              <Box
-                sx={{
-                  background: 'rgba(0, 100, 83, 0.4)',
-                  borderRadius: '0px 0px 5px 5px',
-                  textAlign: 'center'
-                }}
-                mt={'30px'}
-                p={'18px'}
+              {!preview ? (
+                <Image
+                  src={preview ? preview : '/images/img.svg'}
+                  width={'71px'}
+                  height={'60px'}
+                  alt={'logo'}
+                />
+              ) : (
+                <Image
+                  src={preview}
+                  layout="fill"
+                  objectFit="cover"
+                  alt={'logo'}
+                />
+              )}
+              <StyledBox
+                display={'flex'}
+                alignItems={'center'}
+                justifyContent={'space-between'}
+                height={'28px'}
+                position={'absolute'}
+                bottom={'0'}
+                left={0}
+                right={0}
               >
-                <StyledTypo2 color={'primary'}>
-                  {infoText ??
-                    `You can upload files with the extensions: 3g2, 3gp, 3gpp, 3gpp2,
+                <Button onClick={() => inputRef?.current.click()}>
+                  <StyledTypo3>UPLOAD</StyledTypo3>
+                </Button>
+                <IconButton onClick={handleDelete}>
+                  <Image
+                    src={'/images/del.svg'}
+                    width={'12.67px'}
+                    height={'13.3px'}
+                    alt={'del'}
+                  />
+                </IconButton>
+              </StyledBox>
+            </Box>
+          ) : (
+            <Box>
+              <StyledTypo1>{title ?? 'Upload a file'}</StyledTypo1>
+              <Box
+                borderRadius={'5px'}
+                display={'flex'}
+                justifyContent={'center'}
+                flexDirection={'column'}
+                textAlign={'center'}
+                pt={'33px'}
+                border={'0.5px dashed #006453'}
+                mt={'12px'}
+              >
+                <StyledTypo1>
+                  Drag & drop {type ?? ''} file here
+                  <br />
+                  or <br />
+                </StyledTypo1>
+                <Box mt={'17px'}>
+                  <Button
+                    onClick={() => inputRef?.current.click()}
+                    variant={'contained'}
+                    color={'primary'}
+                  >
+                    {buttonText ?? 'SELECT FILE'}
+                  </Button>
+                </Box>
+                <Box
+                  sx={{
+                    background: 'rgba(0, 100, 83, 0.4)',
+                    borderRadius: '0px 0px 5px 5px',
+                    textAlign: 'center'
+                  }}
+                  mt={'30px'}
+                  p={'18px'}
+                >
+                  <StyledTypo2 color={'primary'}>
+                    {infoText ??
+                      `You can upload files with the extensions: 3g2, 3gp, 3gpp, 3gpp2,
          asf, asx, avi, dv, f4p, f4v, flv, mjpeg, mjpg, mkv, mov, movie, mp2,
          mp3g, mp4, mpe, mpeg, mpg, mpg4, ogg, ogv, ogx, qt, rm, viv, vivo,
          webm, wm, wmv, wmx, wvx, m4v`}
-                </StyledTypo2>
+                  </StyledTypo2>
+                </Box>
+              </Box>
+              <Box mt={'12px'}>
+                <StyledTypo1>
+                  {quickInfo ?? 'Max size 2GB. We suggest compress your video.'}
+                </StyledTypo1>
               </Box>
             </Box>
-            <Box mt={'12px'}>
-              <StyledTypo1>
-                {quickInfo ?? 'Max size 2GB. We suggest compress your video.'}
-              </StyledTypo1>
-            </Box>
-          </Box>
-        )}
-      </div>
-    </label>
+          )}
+        </div>
+      </label>
+      {progress !== 0 && (
+        <Box pt={'5px'}>
+          <LinearProgress variant="determinate" value={progress} />
+        </Box>
+      )}
+    </Box>
   );
 }
 

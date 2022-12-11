@@ -113,7 +113,7 @@ export const fetchStudents = async (chapterId: any) => {
   const { data } = await instance.get('/lesson/' + chapterId);
   return data;
 };
-export const fetchMe = async (role?: any) => {
+export const fetchMe = async () => {
   const { data } = await instance.get('/users/me');
   return data;
 };

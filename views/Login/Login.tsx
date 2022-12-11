@@ -43,10 +43,10 @@ function Login() {
                 severity: 'success',
                 message: 'Login successfully.'
               });
-              signInSuccess(data);
+              signInSuccess({ ...data, router });
               resetForm();
 
-              router.push('/');
+              // router.push('/');
               setSubmitting(false);
             },
             onError: (data: any) => {

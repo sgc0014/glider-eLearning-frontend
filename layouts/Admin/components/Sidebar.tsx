@@ -83,10 +83,11 @@ export default function MiniDrawer() {
       route: '/manage/dashboard',
       icon: <InboxIcon />
     },
-    // {
-    //   name: 'Settings',
-    //   route: '/manage/setting'
-    // },
+    {
+      name: 'Recorded Session',
+      route: '/manage/recorded-session',
+      icon: <MailIcon />
+    },
     {
       name: 'User list',
       route: '/manage/userList',

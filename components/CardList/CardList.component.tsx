@@ -79,7 +79,11 @@ function CardList({ card, list }: IProps) {
                 width={'100%'}
               >
                 <Image
-                  src={'/images/test.png'}
+                  src={
+                    item?.imageUrl && item.imageUrl.includes('http')
+                      ? item.imageUrl
+                      : '/images/test.png'
+                  }
                   alt={'main'}
                   objectFit={'cover'}
                   layout={'fill'}
