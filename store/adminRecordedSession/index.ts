@@ -1,0 +1,30 @@
+import { action } from 'easy-peasy';
+import { orderBy } from 'lodash';
+
+const adminRecordedSession = {
+  recordedSessions: [],
+  recordedSession: {},
+  fetchRecordedSessionSuccess: action((state: any, payload) => {
+    state.recordedSessions = payload;
+  }),
+  recordedSessionCreateSuccess: action((state: any, payload) => {
+    state.recordedSessions.push(payload);
+  }),
+  recordedSessionUpdateSuccess: action((state: any, payload) => {
+    state.recordedSession = {
+      ...state.recordedSession,
+      ...payload
+    };
+  }),
+  fetchRecordedSessionDetailsSuccess: action((state: any, payload) => {
+    state.recordedSession = payload;
+  }),
+  recordedSessionDeleteSuccess: action((state: any, payload) => {
+    state.recordedSession = {};
+    state.recordedSessions = state.recordedSessions.filter(
+      (item: any) => item.id !== payload.id
+    );
+  })
+};
+
+export default adminRecordedSession;

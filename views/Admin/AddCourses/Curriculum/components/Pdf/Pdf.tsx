@@ -39,7 +39,7 @@ function Pdf({
     console.log({ preview, key });
     setFieldValue(`lessons.${activeLesson}.pdf.pdfUrl`, key);
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
-    setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
+    setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
