@@ -23,6 +23,7 @@ import React, { useState } from 'react';
 import Wrapper from '../Wrapper';
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Link from 'next/link';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -48,9 +49,10 @@ function Video({
   activeLesson: any;
   setFieldValue: any;
 }) {
-  const handleUpload = ({ preview, key }:any) => {
+  const handleUpload = ({ preview, key, fileName }: any) => {
     setFieldValue(`lessons.${activeLesson}.video.attachment`, key);
-    setFieldValue(`lessons.${activeLesson}.video.preview`, key);
+    setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
+    setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
@@ -111,6 +113,24 @@ function Video({
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
+                {values.lessons[activeLesson]?.video?.attachment && (
+                  <Grid item xs={12}>
+                    <Link
+                      href={
+                        process.env.IMAGE_URL +
+                        values.lessons[activeLesson]?.video?.attachment
+                      }
+                      passHref
+                    >
+                      <a target="_blank" rel="noopener noreferrer">
+                        <Button>
+                          {values.lessons[activeLesson]?.video?.fileName ??
+                            values.lessons[activeLesson]?.video?.attachment}
+                        </Button>
+                      </a>
+                    </Link>
+                  </Grid>
+                )}
                 <Upload
                   type="pdf"
                   infoText="You can upload files with the extension: pdf"

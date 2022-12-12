@@ -84,10 +84,10 @@ function Upload({
         console.log(imgUrl);
         setPreview(imgUrl);
       }
-      const { preview, key } = await uploadFile(file, setProgress);
-      console.log('url', { preview, key });
+      const { preview, key, fileName } = await uploadFile(file, setProgress);
+      console.log('url', { preview, key, fileName });
 
-      onComplete({ preview, key });
+      onComplete({ preview, key, fileName });
     }
   };
 
@@ -118,9 +118,9 @@ function Upload({
       onProgress(100);
       openAlert({
         severity: 'success',
-        message: 'Image uploaded.'
+        message: imageView ? 'Image uploaded.' : 'File uploaded.'
       });
-      return { preview: url, key: data.fileName };
+      return { preview: url, key: data.fileName, fileName: file.name };
     } catch (err) {
       console.error('error received>>>', err);
       return {

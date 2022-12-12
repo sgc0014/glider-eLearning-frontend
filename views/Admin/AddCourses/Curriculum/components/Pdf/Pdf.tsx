@@ -14,6 +14,7 @@ import {
 import Upload from 'components/Upload';
 import { Field } from 'formik';
 import { TextField } from 'formik-mui';
+import Link from 'next/link';
 import React from 'react';
 import Wrapper from '../Wrapper';
 
@@ -31,10 +32,14 @@ function Pdf({
   values,
   submitForm,
   activeLesson,
-  handleDelete
+  handleDelete,
+  setFieldValue
 }: any) {
-  const handleUpload = (url: string) => {
-    console.log(url);
+  const handleUpload = ({ preview, key, fileName }: any) => {
+    console.log({ preview, key });
+    setFieldValue(`lessons.${activeLesson}.pdf.pdfUrl`, key);
+    setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
+    setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
@@ -69,7 +74,24 @@ function Pdf({
               placeholder="Select a video file "
             />
           </Grid> */}
-
+          {values.lessons[activeLesson]?.pdf?.pdfUrl && (
+            <Grid item xs={12}>
+              <Link
+                href={
+                  process.env.IMAGE_URL +
+                  values.lessons[activeLesson]?.pdf?.pdfUrl
+                }
+                passHref
+              >
+                <a target="_blank" rel="noopener noreferrer">
+                  <Button>
+                    {values.lessons[activeLesson]?.pdf?.fileName ??
+                      values.lessons[activeLesson]?.pdf?.pdfUrl}
+                  </Button>
+                </a>
+              </Link>
+            </Grid>
+          )}
           <Grid item xs={12}>
             <Upload
               type="pdf"

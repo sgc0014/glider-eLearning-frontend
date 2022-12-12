@@ -1,4 +1,4 @@
-import { Grid, InputAdornment, OutlinedInput } from '@mui/material';
+import { Button, Grid, InputAdornment, OutlinedInput } from '@mui/material';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { styled, TypographyProps } from '@mui/system';
@@ -6,6 +6,7 @@ import AdminCourse from 'components/Admin/AdminCourse';
 import { useStoreState } from 'easy-peasy';
 import useAdminFetchCourse from 'hooks/useFetchAdminCourse';
 import Image from 'next/image';
+import Link from 'next/link';
 import * as React from 'react';
 
 interface TabPanelProps {
@@ -13,7 +14,6 @@ interface TabPanelProps {
   index: number;
   value: number;
 }
-
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '36px',
@@ -31,6 +31,7 @@ function Dashboard() {
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+  const handleOpen = () => {};
   return (
     <Box>
       <StyledTypo>Recorded Session</StyledTypo>
@@ -54,7 +55,17 @@ function Dashboard() {
             }
             placeholder={'search here for health Tips, Lectures & Courses'}
           />
+          <Link href={'/manage/recorded-session/create'} passHref>
+            <Button
+              variant="contained"
+              color={'primary'}
+              sx={{ margin: '0 0 auto auto' }}
+            >
+              New Recorded session
+            </Button>
+          </Link>
         </Box>
+
         <Grid container spacing={2}>
           {courses.map((course: any) => (
             <Grid key={course?.id} item xs={4}>

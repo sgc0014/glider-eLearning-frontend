@@ -117,7 +117,7 @@ function Curriculum() {
   });
 
   const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
-  const [activeLesson, setActiveLesson] = React.useState<number>(0);
+  const [activeLesson, setActiveLesson] = React.useState<number | null>(0);
 
   return (
     <Formik
@@ -184,50 +184,52 @@ function Curriculum() {
 
           setActiveChapter(null);
         } else {
-          let oldLessons: any = values.lessons;
+          if (activeLesson !== null) {
+            let oldLessons: any = values.lessons;
 
-          lessonMutation.mutate(
-            {
-              chapterId: oldLessons[activeLesson].chapterId,
-              orderNo: oldLessons[activeLesson].orderNo,
-              title: oldLessons[activeLesson].title,
-              isCreate: oldLessons[activeLesson].isCreate,
-              id: oldLessons[activeLesson].isCreate
-                ? null
-                : oldLessons[activeLesson].id,
-              video: oldLessons[activeLesson].video ?? null,
-              pdf: oldLessons[activeLesson].pdf ?? null,
-              type: oldLessons[activeLesson].type ?? null,
-              quiz: oldLessons[activeLesson].quiz ?? null
-            },
-            {
-              onSuccess: (data: any) => {
-                data['isCreate'] = false;
-                lessonsCreateSuccess(data);
-                if (oldLessons[activeLesson].isCreate) {
-                  openAlert({
-                    severity: 'success',
-                    message: 'Lesson created.'
+            lessonMutation.mutate(
+              {
+                chapterId: oldLessons[activeLesson].chapterId,
+                orderNo: oldLessons[activeLesson].orderNo,
+                title: oldLessons[activeLesson].title,
+                isCreate: oldLessons[activeLesson].isCreate,
+                id: oldLessons[activeLesson].isCreate
+                  ? null
+                  : oldLessons[activeLesson].id,
+                video: oldLessons[activeLesson].video ?? null,
+                pdf: oldLessons[activeLesson].pdf ?? null,
+                type: oldLessons[activeLesson].type ?? null,
+                quiz: oldLessons[activeLesson].quiz ?? null
+              },
+              {
+                onSuccess: (data: any) => {
+                  data['isCreate'] = false;
+                  lessonsCreateSuccess(data);
+                  if (oldLessons[activeLesson].isCreate) {
+                    openAlert({
+                      severity: 'success',
+                      message: 'Lesson created.'
+                    });
+                  } else {
+                    openAlert({
+                      severity: 'success',
+                      message: 'Lesson updated.'
+                    });
+                  }
+
+                  queryClient.invalidateQueries({
+                    queryKey: ['fetchCourseDetails']
                   });
-                } else {
+                },
+                onError: () => {
                   openAlert({
-                    severity: 'success',
-                    message: 'Lesson updated.'
+                    severity: 'error',
+                    message: 'Lesson action failed'
                   });
                 }
-
-                queryClient.invalidateQueries({
-                  queryKey: ['fetchCourseDetails']
-                });
-              },
-              onError: () => {
-                openAlert({
-                  severity: 'error',
-                  message: 'Lesson action failed'
-                });
               }
-            }
-          );
+            );
+          }
         }
         setSubmitting(false);
       }}
@@ -286,6 +288,7 @@ function Curriculum() {
           } else {
             deleteLessonMutation.mutate({ id: data?.id });
           }
+          setActiveLesson(null);
         };
         return (
           <Form>
@@ -363,6 +366,7 @@ function Curriculum() {
                                 values.chapters[activeChapter]
                               );
                             }
+                            setActiveChapter(null);
                           }}
                           title={
                             values.chapters[activeChapter]?.title ?? 'Chapter'
@@ -560,6 +564,7 @@ export const CardContent = ({
           values={values}
           submitForm={submitForm}
           activeLesson={activeLesson}
+          setFieldValue={setFieldValue}
         />
       ) : (
         <Quiz

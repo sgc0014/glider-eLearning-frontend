@@ -91,7 +91,7 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
 
         <Box mt={'2px'}>
           <StyledTypo4>
-            0/{chapter?.lessons && chapter?.lessons.length} | 45min
+            0/{chapter?.lessons && chapter?.lessons.length}
           </StyledTypo4>
         </Box>
       </Box>
@@ -142,7 +142,7 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
             ? lesson?.pdf?.title
             : ''}
         </StyledTypo5>
-        <Box display={'flex'} gap={'6px'}>
+        {/* <Box display={'flex'} gap={'6px'}>
           <Image
             src={'/images/playIcon.svg'}
             width={'11px'}
@@ -150,7 +150,7 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
             alt={'img'}
           />
           <StyledTypo6>5 min</StyledTypo6>
-        </Box>
+        </Box> */}
       </Box>
     </StyledBox>
   );

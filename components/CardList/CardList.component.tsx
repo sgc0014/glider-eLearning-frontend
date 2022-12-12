@@ -120,7 +120,7 @@ function CardList({ card, list }: IProps) {
                   <StyledTypo2 color={'grey.100'} sx={{ width: '50%' }}>
                     {item?.title ?? ''} |
                   </StyledTypo2>
-                  <Link href={`/courses/${item?.slug}`} passHref>
+                  <Link href={`/courses/${item?.slug ?? item?.id}`} passHref>
                     <StyledTypo1
                       sx={{
                         textDecoration: 'underline',

@@ -45,6 +45,32 @@ export const deleteCourse = async (id: any) => {
   const { data } = await instance.post(`/course/${id}/delete`);
   return data;
 };
+
+export const fetchRecordedSession = async () => {
+  const { data } = await instance.get('/course/list');
+  return data;
+};
+export const fetchRecordedSessionDetail = async (id: string) => {
+  const { data } = await instance.get(`/course/${id}/details`);
+  return data;
+};
+export const createRecordedSession = async (params: any) => {
+  const { data } = await instance.post('/recorded-session/', params);
+  return data;
+};
+
+export const updateRecordedSession = async (params: any) => {
+  const { data } = await instance.post(
+    `/recorded-session/${params?.id}/update`,
+    params
+  );
+  return data;
+};
+
+export const deleteRecordedSession = async (id: any) => {
+  const { data } = await instance.post(`/recorded-session/${id}/delete`);
+  return data;
+};
 //Course
 
 //Chapter

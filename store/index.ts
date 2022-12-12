@@ -4,13 +4,16 @@ import adminCoursesModel from './adminCourses';
 import alertModel from './alertModel';
 import authModel from './auth';
 import coursesModel from './courses';
+import recordedSessionModel from './adminRecordedSession';
 import usersModel from './users';
+import adminRecordedSession from './adminRecordedSession';
 
 const model = {
   courses: coursesModel,
   adminCourses: adminCoursesModel,
   auth: authModel,
-  users:usersModel,
+  users: usersModel,
+  adminRecordedSession: adminRecordedSession,
   todo: [],
   loading: false,
   alert: alertModel,
@@ -21,7 +24,8 @@ const model = {
     }
   )
 };
-const initStore = () => { return createStore(model) }
+const initStore = () => {
+  return createStore(model);
+};
 
-export const wrapper = createWrapper(initStore)
-
+export const wrapper = createWrapper(initStore);
