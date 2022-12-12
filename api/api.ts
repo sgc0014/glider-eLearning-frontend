@@ -55,7 +55,7 @@ export const fetchRecordedSessionDetail = async (id: string) => {
   return data;
 };
 export const createRecordedSession = async (params: any) => {
-  const { data } = await instance.post('/recorded-session/', params);
+  const { data } = await instance.post('/recorded-session/create', params);
   return data;
 };
 
