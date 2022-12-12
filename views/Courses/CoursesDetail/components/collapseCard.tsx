@@ -127,7 +127,7 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
         } else if (lesson?.type === 'quiz') {
           setSelectedLessons(lesson);
         } else {
-          window.open(lesson?.pdf?.pdfUrl, '_ blank');
+          setSelectedLessons(lesson);
         }
       }}
     >
