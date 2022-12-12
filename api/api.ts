@@ -46,15 +46,15 @@ export const deleteCourse = async (id: any) => {
 };
 
 export const fetchRecordedSession = async () => {
-  const { data } = await instance.get('/course/list');
+  const { data } = await instance.get('/recorded-session/list');
   return data;
 };
 export const fetchRecordedSessionDetail = async (id: string) => {
-  const { data } = await instance.get(`/course/${id}/details`);
+  const { data } = await instance.get(`/recorded-session/${id}`);
   return data;
 };
 export const createRecordedSession = async (params: any) => {
-  const { data } = await instance.post('/recorded-session/', params);
+  const { data } = await instance.post('/recorded-session/create', params);
   return data;
 };
 
