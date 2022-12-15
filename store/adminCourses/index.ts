@@ -51,13 +51,11 @@ const adminCoursesModel = {
       (elem: any) => elem.id === payload?.chapterId
     );
     if (chapterIndex !== -1) {
-      if (!payload?.isCreate) {
-        let lessonsIndex = state.course.chapters[
-          chapterIndex
-        ].lessons.findIndex((elem: any) => elem.id === payload?.id);
-        if (lessonsIndex !== -1) {
-          state.course.chapters[chapterIndex].lessons[lessonsIndex] = payload;
-        }
+      let lessonsIndex = state.course.chapters[chapterIndex].lessons.findIndex(
+        (elem: any) => elem.id === payload?.id
+      );
+      if (lessonsIndex !== -1) {
+        state.course.chapters[chapterIndex].lessons[lessonsIndex] = payload;
       } else {
         let oldLessons = state.course.chapters[chapterIndex].lessons;
 

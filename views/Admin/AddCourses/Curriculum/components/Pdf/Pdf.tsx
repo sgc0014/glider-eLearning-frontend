@@ -37,7 +37,7 @@ function Pdf({
 }: any) {
   const handleUpload = ({ preview, key, fileName }: any) => {
     console.log({ preview, key });
-    setFieldValue(`lessons.${activeLesson}.pdf.pdfUrl`, key);
+    setFieldValue(`lessons.${activeLesson}.pdf.attachment`, key);
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
     setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
@@ -69,24 +69,24 @@ function Pdf({
             </FormLabel>
             <Field
               component={TextField}
-              name={`lessons.${activeLesson}.pdf.pdfUrl`}
+              name={`lessons.${activeLesson}.pdf.attachment`}
               fullWidth
               placeholder="Select a video file "
             />
           </Grid> */}
-          {values.lessons[activeLesson]?.pdf?.pdfUrl && (
+          {values.lessons[activeLesson]?.pdf?.attachment && (
             <Grid item xs={12}>
               <Link
                 href={
                   process.env.IMAGE_URL +
-                  values.lessons[activeLesson]?.pdf?.pdfUrl
+                  values.lessons[activeLesson]?.pdf?.attachment
                 }
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
                     {values.lessons[activeLesson]?.pdf?.fileName ??
-                      values.lessons[activeLesson]?.pdf?.pdfUrl}
+                      values.lessons[activeLesson]?.pdf?.attachment}
                   </Button>
                 </a>
               </Link>

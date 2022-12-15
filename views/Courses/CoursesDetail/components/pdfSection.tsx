@@ -1,24 +1,33 @@
-import { Box, Button } from '@mui/material';
+import { Box, Button, Grid } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
 
 function PdfSection({ selectedLessons, setSelectedLessons }: any) {
   return (
-    <Box>
-      {console.log('selectedLessons?.pdf', selectedLessons)}
-      {selectedLessons?.pdf?.pdfUrl && (
-        <Link
-          href={process.env.IMAGE_URL + selectedLessons?.pdf?.pdfUrl}
-          passHref
-        >
-          <a target="_blank" rel="noopener noreferrer">
-            <Button>
-              {selectedLessons?.pdf?.fileName ??
-                selectedLessons?.pdf?.pdfUrl ??
-                'test'}
-            </Button>
-          </a>
-        </Link>
+    <Box height={'90vh'}>
+
+      {selectedLessons?.pdf?.attachment && (
+        <div style={{ width: '100%', height: '100%' }}>
+          <Grid
+            container
+            direction="row"
+            alignItems="flex-start"
+            style={{ marginBottom: '10px' }}
+          ></Grid>
+          <p
+            id="transition-modal-description"
+            style={{ width: '100%', height: '100%' }}
+          >
+            <embed
+              style={{
+                width: '100%',
+                height: '100%'
+              }}
+              type="application/pdf"
+              src={selectedLessons?.pdf?.attachment}
+            />
+          </p>
+        </div>
       )}
     </Box>
   );

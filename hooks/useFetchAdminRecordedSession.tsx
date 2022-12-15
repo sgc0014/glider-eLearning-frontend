@@ -15,9 +15,7 @@ const useFetchAdminRecordedSession = ({ isAdmin }: any) => {
   const { userProfile } = useStoreState((actions: any) => actions.auth);
   const { isLoading, isError, data, error } = useQuery({
     queryFn: () => {
-      if (userProfile?.role === UserRole.ADMIN) {
         return fetchRecordedSession();
-      }
     },
     onSuccess: (data) => {
       fetchRecordedSessionSuccess(data);
