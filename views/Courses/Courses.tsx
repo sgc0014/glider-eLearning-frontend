@@ -9,7 +9,9 @@ import { styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
 import CardList from 'components/CardList';
 import { useStoreState } from 'easy-peasy';
+import useFetchAdminRecordedSession from 'hooks/useFetchAdminRecordedSession';
 import useFetchCourse from 'hooks/useFetchCourse';
+import { useState } from 'react';
 import CourseCard from './component/courseCard';
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
@@ -25,7 +27,13 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
 export default function Courses() {
   useFetchCourse();
   const { courses } = useStoreState((actions: any) => actions.courses);
+  useFetchAdminRecordedSession({ isAdmin: true });
+  const { recordedSessions } = useStoreState(
+    (actions: any) => actions.adminRecordedSession
+  );
 
+  const [SelectedType, setSelectedType] = useState('Course');
+  console.log('SelectedType', SelectedType, recordedSessions, courses);
   return (
     <Box>
       <Box
@@ -38,16 +46,20 @@ export default function Courses() {
         <StyledSelect
           labelId="demo-simple-select-label"
           id="demo-simple-select"
-          value={10}
-          onChange={() => {}}
+          value={SelectedType}
+          onChange={(e: any) => {
+            setSelectedType(e.target.value);
+          }}
           sx={{ width: '240px', height: '51px' }}
         >
-          <MenuItem value={10}>All type</MenuItem>
-          <MenuItem value={20}>Twenty</MenuItem>
-          <MenuItem value={30}>Thirty</MenuItem>
+          <MenuItem value={'Course'}>Course</MenuItem>
+          <MenuItem value={'recordedSession'}>Recorded Session</MenuItem>
         </StyledSelect>
       </Box>
-      <CardList card={CourseCard} list={courses} />
+      <CardList
+        card={CourseCard}
+        list={SelectedType === 'Course' ? courses : recordedSessions}
+      />
     </Box>
   );
 }
