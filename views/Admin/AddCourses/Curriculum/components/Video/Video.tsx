@@ -83,10 +83,10 @@ function Video({
               component={TextField}
               name={`lessons.${activeLesson}.video.videoUrl`}
               fullWidth
-              placeholder="Select a video file "
+              placeholder="Enter URL"
             />
           </Grid>
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Videos from your library</StyledTypo1>
             </FormLabel>
@@ -99,7 +99,7 @@ function Video({
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />
-          </Grid>
+          </Grid> */}
           <Grid item xs={12}>
             <Accordion>
               <AccordionSummary
