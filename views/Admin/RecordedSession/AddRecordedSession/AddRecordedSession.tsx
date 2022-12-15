@@ -36,6 +36,8 @@ import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 import { isEmpty } from 'lodash';
 import Link from 'next/link';
 import moment from 'moment';
+import { useRouter } from 'next/router';
+import useFetchAdminRecordedSessionDetails from 'hooks/useFetchAdminRecordedSessionDetails';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -72,6 +74,10 @@ const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main
 }));
 function AddRecordedSession() {
+  const router = useRouter();
+  const id = router.query.slug;
+
+  useFetchAdminRecordedSessionDetails({ courseId: id });
   const { recordedSession } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
@@ -87,7 +93,7 @@ function AddRecordedSession() {
     mutationFn: (params: any) => {
       delete params?.instructors;
       if (!isEmpty(recordedSession)) {
-        return updateRecordedSession(params);
+        return updateRecordedSession({ ...params, id: recordedSession?.id });
       }
       return createRecordedSession(params);
     }
