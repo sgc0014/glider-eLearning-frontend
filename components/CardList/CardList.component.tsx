@@ -82,7 +82,7 @@ function CardList({ card, list }: IProps) {
                   src={
                     item?.imageUrl && item.imageUrl.includes('http')
                       ? item.imageUrl
-                      : '/images/test.png'
+                      : '/images/placeholder.png'
                   }
                   alt={'main'}
                   objectFit={'cover'}

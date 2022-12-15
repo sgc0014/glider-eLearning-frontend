@@ -13,7 +13,9 @@ import {
   Typography,
   TypographyProps,
   TextField as MuiTextField,
-  AutocompleteRenderInputParams
+  AutocompleteRenderInputParams,
+  Checkbox,
+  Button
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
@@ -28,6 +30,12 @@ import useFetchUsers from 'hooks/useUsersList';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
 import Wrapper from './Wrapper';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { DatePicker } from '@mui/x-date-pickers';
+import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
+import { isEmpty } from 'lodash';
+import Link from 'next/link';
+import moment from 'moment';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -64,7 +72,6 @@ const StyledBox = styled(Box)<BoxProps>(({ theme }) => ({
   background: theme.palette.primary.main
 }));
 function AddRecordedSession() {
-  
   const { recordedSession } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
@@ -77,8 +84,9 @@ function AddRecordedSession() {
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const mutation: any = useMutation({
-    mutationFn: (params) => {
-      if (recordedSession) {
+    mutationFn: (params: any) => {
+      delete params?.instructors;
+      if (!isEmpty(recordedSession)) {
         return updateRecordedSession(params);
       }
       return createRecordedSession(params);
@@ -134,49 +142,50 @@ function AddRecordedSession() {
       value: 'Night'
     }
   ];
+
   return (
     <Fragment>
       <Formik
         enableReinitialize
         initialValues={{
           title: recordedSession?.title ?? '',
-          // url: '',
-          instructors:
-            recordedSession?.instructors &&
-            recordedSession?.instructors.length > 0
-              ? instructors?.filter((elem: any) =>
-                  recordedSession?.instructors
-                    .map((el: any) => el?.id)
-                    .includes(elem?.id)
-                )
-              : [],
-          imageUrl: recordedSession?.imageUrl ?? '',
-          preview: '',
+          fileName: '',
+          instructors: null,
+          // imageUrl: recordedSession?.imageUrl ?? '',
+          videoUrl: recordedSession?.videoUrl ?? '',
+
+          // preview: '',
           sessionTime: {
             name: SessionTime.MORNING,
             title: '5 - 12 AM',
             value: 'Morning'
           },
-          description: recordedSession?.description ?? ''
+          postedDate: recordedSession?.postedDate ?? '',
+          description: recordedSession?.description ?? '',
+          attachment: ''
         }}
-        validationSchema={Yup.object({
-          title: Yup.string()
-            .required('Title is required')
-            .max(160, 'Maximum 160 characters allowed'),
-          // instructors: Yup.string()
-          //   .required('Instructor is required')
-          //   .max(160, 'Maximum 160 characters allowed'),
-          imageUrl: Yup.string(),
-          description: Yup.string()
-            .required('Description is required')
-            .max(160, 'Maximum 160 characters allowed')
-        })}
-        onSubmit={async (values, { resetForm }) => {
+        // validationSchema={Yup.object({
+        //   title: Yup.string()
+        //     .required('Title is required')
+        //     .max(160, 'Maximum 160 characters allowed'),
+        //   // instructors: Yup.string()
+        //   //   .required('Instructor is required')
+        //   //   .max(160, 'Maximum 160 characters allowed'),
+        //   imageUrl: Yup.string(),
+        //   description: Yup.string()
+        //     .required('Description is required')
+        //     .max(160, 'Maximum 160 characters allowed')
+        // })}
+        onSubmit={async (values: any, { resetForm }) => {
           try {
+            console.log(values);
             mutation.mutate(
               {
                 ...values,
-                instructors: values.instructors.map((el: any) => el?.id)
+                instructorId: values.instructors
+                  ? values.instructors?.id
+                  : null,
+                sessionTime: values?.sessionTime?.name
               },
               {
                 onSuccess: (data: any) => {
@@ -190,7 +199,12 @@ function AddRecordedSession() {
                 }
               }
             );
-          } catch (error) {}
+          } catch (error) {
+            openAlert({
+              severity: 'error',
+              message: 'Something went wrong'
+            });
+          }
         }}
       >
         {({
@@ -198,10 +212,11 @@ function AddRecordedSession() {
           errors,
           touched,
           values,
-          setFieldValue
+          setFieldValue,
+          submitForm
         }: FormikProps<any>) => {
           return (
-            <Wrapper>
+            <Wrapper submitForm={submitForm}>
               <Card>
                 <Grid container spacing={2}>
                   <Grid item xs={12}>
@@ -214,9 +229,10 @@ function AddRecordedSession() {
                     <Upload
                       url={values.imageUrl}
                       imageView={true}
-                      onComplete={({ preview, key }: any) => {
+                      onComplete={({ preview, key, fileName }: any) => {
                         setFieldValue('imageUrl', key);
                         setFieldValue('preview', key);
+                        setFieldValue(`fileName`, fileName ?? 'name');
                       }}
                     />
                   </Grid>
@@ -246,22 +262,37 @@ function AddRecordedSession() {
                   <Grid item xs={12}>
                     <Upload type="video" />
                   </Grid>
-                  <Grid item xs={12}>
+                  {values.attachment && (
+                    <Grid item xs={12}>
+                      <Link
+                        href={process.env.IMAGE_URL + values.attachment}
+                        passHref
+                      >
+                        <a target="_blank" rel="noopener noreferrer">
+                          <Button>
+                            {values.fileName ?? values.attachment}
+                          </Button>
+                        </a>
+                      </Link>
+                    </Grid>
+                  )}
+                  {/* <Grid item xs={12}>
                     <Upload
                       type="pdf"
                       infoText="You can upload files with the extension: pdf"
                       quickInfo=""
                       fileType="application/pdf"
                       onComplete={handleUpload}
+                      title={'Lecture handouts'}
                     />
-                  </Grid>
-                  <Grid item xs={12}>
+                  </Grid> */}
+                  <Grid item xs={6}>
                     <Field
                       name="sessionTime"
                       component={Autocomplete}
                       options={allSession}
                       getOptionLabel={(option: any) => option.value}
-                      style={{ width: 300 }}
+                      fullWidth
                       renderInput={(params: AutocompleteRenderInputParams) => (
                         <MuiTextField
                           {...params}
@@ -271,6 +302,68 @@ function AddRecordedSession() {
                             touched['sessionTime'] && !!errors['sessionTime']
                           }
                           label="Autocomplete"
+                          variant="outlined"
+                          fullWidth
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item xs={6}>
+                    <LocalizationProvider dateAdapter={AdapterMoment}>
+                      <DatePicker
+                        label="Posted Date"
+                        value={values.postedDate}
+                        onChange={(newValue) => {
+                          setFieldValue(
+                            'postedDate',
+                            moment(newValue).format('YYYY-MM-DD')
+                          );
+                        }}
+                        renderInput={(params: any) => (
+                          <MuiTextField {...params} fullWidth error="" />
+                        )}
+                      />
+                    </LocalizationProvider>
+                  </Grid>
+                  <Grid item xs={6}>
+                    <Field
+                      name="instructors"
+                      component={Autocomplete}
+                      options={instructors}
+                      getOptionLabel={(option: any) => option?.name}
+                      style={{ width: 300 }}
+                      renderOption={(
+                        props: any,
+                        option: any,
+                        { selected }: any
+                      ) => (
+                        <li {...props}>
+                          <Checkbox
+                            icon={icon}
+                            checkedIcon={checkedIcon}
+                            style={{ marginRight: 8 }}
+                            checked={selected}
+                          />
+                          <Box display={'flex'} flexDirection="column">
+                            <span style={{ fontWeight: 500 }}>
+                              {option.name}
+                            </span>
+                            <Typography variant="body2" color="textSecondary">
+                              {option?.email}
+                            </Typography>
+                          </Box>
+                        </li>
+                      )}
+                      renderInput={(params: any) => (
+                        <MuiTextField
+                          {...params}
+                          // We have to manually set the corresponding fields on the input component
+                          name="instructors"
+                          error={
+                            touched['instructors'] && !!errors['instructors']
+                          }
+                          helperText={errors['instructors']}
+                          label="Choose your instructor"
                           variant="outlined"
                         />
                       )}

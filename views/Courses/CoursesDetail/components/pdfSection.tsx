@@ -5,7 +5,6 @@ import React from 'react';
 function PdfSection({ selectedLessons, setSelectedLessons }: any) {
   return (
     <Box height={'90vh'}>
-      {console.log('selectedLessons?.pdf', selectedLessons)}
 
       {selectedLessons?.pdf?.attachment && (
         <div style={{ width: '100%', height: '100%' }}>

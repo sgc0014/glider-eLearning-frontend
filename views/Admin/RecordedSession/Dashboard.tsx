@@ -5,6 +5,7 @@ import { styled, TypographyProps } from '@mui/system';
 import AdminCourse from 'components/Admin/AdminCourse';
 import { useStoreState } from 'easy-peasy';
 import useAdminFetchCourse from 'hooks/useFetchAdminCourse';
+import useFetchAdminRecordedSession from 'hooks/useFetchAdminRecordedSession';
 import Image from 'next/image';
 import Link from 'next/link';
 import * as React from 'react';
@@ -23,8 +24,10 @@ const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 
 function Dashboard() {
-  useAdminFetchCourse({ isAdmin: true });
-  const { courses } = useStoreState((actions: any) => actions.adminCourses);
+  useFetchAdminRecordedSession({ isAdmin: true });
+  const { recordedSessions } = useStoreState(
+    (actions: any) => actions.adminRecordedSession
+  );
 
   const [value, setValue] = React.useState(0);
 
@@ -34,10 +37,26 @@ function Dashboard() {
   const handleOpen = () => {};
   return (
     <Box>
-      <StyledTypo>Recorded Session</StyledTypo>
+      <Box
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+      >
+        <StyledTypo>Recorded Session</StyledTypo>
+        <Link href={'/manage/recorded-session/create'} passHref>
+          <Button
+            variant="contained"
+            color={'primary'}
+            sx={{ margin: '0 0 auto auto' }}
+          >
+            New Recorded session
+          </Button>
+        </Link>
+      </Box>
+
       <Box mt={'25px'}>
         <Box mb={'20px'}>
-          <OutlinedInput
+          {/* <OutlinedInput
             fullWidth
             id="outlined-adornment-password"
             type={'text'}
@@ -54,20 +73,11 @@ function Dashboard() {
               </InputAdornment>
             }
             placeholder={'search here for health Tips, Lectures & Courses'}
-          />
-          <Link href={'/manage/recorded-session/create'} passHref>
-            <Button
-              variant="contained"
-              color={'primary'}
-              sx={{ margin: '0 0 auto auto' }}
-            >
-              New Recorded session
-            </Button>
-          </Link>
+          /> */}
         </Box>
 
         <Grid container spacing={2}>
-          {courses.map((course: any) => (
+          {recordedSessions.map((course: any) => (
             <Grid key={course?.id} item xs={4}>
               <AdminCourse course={course} />
             </Grid>
