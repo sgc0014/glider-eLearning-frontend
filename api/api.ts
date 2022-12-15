@@ -62,7 +62,7 @@ export const createRecordedSession = async (params: any) => {
 export const updateRecordedSession = async (params: any) => {
   const { data } = await instance.post(
     `/recorded-session/${params?.id}/update`,
-    params
+    { ...params }
   );
   return data;
 };

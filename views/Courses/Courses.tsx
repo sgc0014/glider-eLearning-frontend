@@ -25,15 +25,16 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
 }));
 
 export default function Courses() {
+  // useFetchAdminRecordedSession({ isAdmin: true });
   useFetchCourse();
+
   const { courses } = useStoreState((actions: any) => actions.courses);
-  useFetchAdminRecordedSession({ isAdmin: true });
-  const { recordedSessions } = useStoreState(
-    (actions: any) => actions.adminRecordedSession
-  );
+  // const { recordedSessions } = useStoreState(
+  //   (actions: any) => actions.adminRecordedSession
+  // );
 
   const [SelectedType, setSelectedType] = useState('Course');
-  console.log('SelectedType', SelectedType, recordedSessions, courses);
+  // console.log('SelectedType', SelectedType, recordedSessions, courses);
   return (
     <Box>
       <Box
@@ -56,10 +57,7 @@ export default function Courses() {
           <MenuItem value={'recordedSession'}>Recorded Session</MenuItem>
         </StyledSelect>
       </Box>
-      <CardList
-        card={CourseCard}
-        list={SelectedType === 'Course' ? courses : recordedSessions}
-      />
+      <CardList card={CourseCard} list={courses} />
     </Box>
   );
 }

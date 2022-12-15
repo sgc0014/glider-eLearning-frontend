@@ -151,7 +151,7 @@ export default function Courses() {
       message: 'Note saved.'
     });
   };
-  if (isLoading || loading) {
+  if (isLoading) {
     return (
       <Box
         height={'75vh'}
@@ -165,22 +165,10 @@ export default function Courses() {
   }
   return (
     <NewWrapper display={'flex'} gap={'10px'}>
-      <Box flex={'70%'} width={'100%'}>
-        <VideoSection
-          selectedLessons={selectedLessons}
-          setSelectedLessons={setSelectedLessons}
-        />
+      <Box flex={'100%'} width={'100%'}>
+        <VideoSection />
       </Box>
-      <Box flex={'30%'}>
-        {course?.chapters &&
-          course.chapters.map((chapter: any) => (
-            <CollapseCard
-              setSelectedLessons={setSelectedLessons}
-              chapter={chapter}
-              key={chapter?.id}
-            />
-          ))}
-      </Box>
+    
       <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
         <Box sx={{ width: '100%' }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>

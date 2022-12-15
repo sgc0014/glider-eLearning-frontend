@@ -151,6 +151,7 @@ const StyledTypography = styled(Typography, {
   ...(active && {
     borderBottom: '3px solid #006453'
   }),
+  whiteSpace: 'nowrap',
   [theme.breakpoints.down(768)]: {
     color: '#fff',
     fontSize: '12px'
@@ -193,6 +194,13 @@ export default function MiniDrawer() {
       icon: '/images/topbar/course.svg',
       active: false,
       visible: true
+    },
+    {
+      name: 'Recorded Session',
+      icon: '/images/topbar/recorded.svg',
+      active: false,
+      visible: true,
+      path: '/recorded-session'
     }
   ]);
 
@@ -209,7 +217,7 @@ export default function MiniDrawer() {
         tabsList.map((tab) => {
           return {
             ...tab,
-            active: router.pathname.includes(tab.path)
+            active: router.pathname === tab.path
           };
         })
       );
@@ -389,9 +397,9 @@ export default function MiniDrawer() {
             >
               <Link href={`/`} passHref>
                 <Image
-                  src={'/logo.png'}
-                  width={'102px'}
-                  height={'102px'}
+                  src={'/images/topbar/logo.svg'}
+                  width={'70px'}
+                  height={'58px'}
                   alt={'logo'}
                   style={{
                     cursor: 'pointer'
@@ -404,8 +412,9 @@ export default function MiniDrawer() {
                 width={'100%'}
                 gap={'43px'}
                 justifyContent={'center'}
+                maxWidth={'534px'}
               >
-                <OutlinedInput
+                {/* <OutlinedInput
                   id="outlined-adornment-password"
                   type={'text'}
                   value={''}
@@ -423,46 +432,44 @@ export default function MiniDrawer() {
                   placeholder={
                     'search here for health Tips, Lectures & Courses'
                   }
-                />
-                <List style={{ display: 'flex' }}>
-                  {tabsList
-                    .filter((item) => item?.visible === true)
+                /> */}
+                {tabsList
+                  .filter((item) => item?.visible === true)
 
-                    .map((tab, index) => (
-                      <Link key={index} href={tab?.path} passHref>
-                        <ListItem disablePadding sx={{ display: 'block' }}>
-                          <StyledListItemButton
+                  .map((tab, index) => (
+                    <Link key={index} href={tab?.path} passHref>
+                      <ListItem disablePadding sx={{ display: 'block' }}>
+                        <StyledListItemButton
+                          sx={{
+                            minHeight: 48,
+                            px: 2.5
+                          }}
+                          disableRipple
+                        >
+                          <ListItemIcon
                             sx={{
-                              minHeight: 48,
-                              px: 2.5
+                              minWidth: 0,
+                              mr: open ? 3 : 'auto',
+                              justifyContent: 'center'
                             }}
-                            disableRipple
                           >
-                            <ListItemIcon
-                              sx={{
-                                minWidth: 0,
-                                mr: open ? 3 : 'auto',
-                                justifyContent: 'center'
-                              }}
-                            >
-                              <Image
-                                src={tab?.icon}
-                                width={'27px'}
-                                height={'28px'}
-                              />
-                            </ListItemIcon>
-                            <ListItemText
-                              primary={
-                                <StyledTypography active={tab?.active}>
-                                  {tab?.name}
-                                </StyledTypography>
-                              }
+                            <Image
+                              src={tab?.icon}
+                              width={'27px'}
+                              height={'28px'}
                             />
-                          </StyledListItemButton>
-                        </ListItem>
-                      </Link>
-                    ))}
-                </List>
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={
+                              <StyledTypography active={tab?.active}>
+                                {tab?.name}
+                              </StyledTypography>
+                            }
+                          />
+                        </StyledListItemButton>
+                      </ListItem>
+                    </Link>
+                  ))}
               </Box>
               <Box pl={'30px'} display={'flex'} gap={'34px'}>
                 <Image

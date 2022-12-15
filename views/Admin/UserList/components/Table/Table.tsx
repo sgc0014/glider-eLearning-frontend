@@ -38,7 +38,9 @@ export default function CustomTable({
     setIsOnlyView(false);
     setOpenDeleteModal(id);
   };
-
+  {
+    console.log('users', users);
+  }
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">

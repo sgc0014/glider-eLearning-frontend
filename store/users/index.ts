@@ -21,16 +21,22 @@ const usersModel = {
     state.selectedStudents = payload;
   }),
   editUsersSuccess: action((state: any, payload) => {
-    const index = state.users.findIndex((elem: any) => elem?.id === payload.id);
-    if (index !== -1) {
-      if (payload.role === UserRole.INSTRUCTOR) {
+    console.log();
+    if (payload.role === UserRole.INSTRUCTOR) {
+      const index = state.instructors.findIndex(
+        (elem: any) => elem?.id === payload.id
+      );
+      if (index !== -1) {
         state.instructors[index] = payload;
       } else {
-        state.students[index] = payload;
+        state.instructors.push(payload);
       }
     } else {
-      if (payload.role === UserRole.INSTRUCTOR) {
-        state.instructors.push(payload);
+      const index = state.students.findIndex(
+        (elem: any) => elem?.id === payload.id
+      );
+      if (index !== -1) {
+        state.students[index] = payload;
       } else {
         state.students.push(payload);
       }

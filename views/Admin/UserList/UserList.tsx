@@ -99,7 +99,7 @@ function UserList() {
   return (
     <Box>
       <StyledTypo>Userlist</StyledTypo>
-      <Box mt={'25px'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+      <Box mt={'25px'} p={'24px'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs
           value={value}
           onChange={handleChange}
@@ -108,7 +108,7 @@ function UserList() {
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
         </Tabs>
-        <Box display={'flex'} justifyContent={'flex-end'} flex={1}>
+        <Box display={'flex'} justifyContent={'flex-end'} flex={1} padding={'0'}>
           <AddUser
             openModal={openEditModal}
             activeId={activeId}

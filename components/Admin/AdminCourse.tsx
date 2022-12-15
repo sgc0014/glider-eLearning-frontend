@@ -1,8 +1,7 @@
 import { Box, styled, Typography, TypographyProps } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react'
-
+import React from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '16px',
@@ -17,9 +16,16 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.common.black,
   opacity: 0.6
 }));
- const AdminCourse = ({ course }: any) => {
+const AdminCourse = ({ course }: any) => {
   return (
-    <Link href={`/manage/courses/${course.id}/add-chapter`} passHref>
+    <Link
+      href={
+        course?.sessionTime
+          ? `/manage/recorded-session/${course.id}`
+          : `/manage/courses/${course.id}/add-chapter`
+      }
+      passHref
+    >
       <Box
         sx={{ cursor: 'pointer' }}
         width={'100%'}
@@ -72,4 +78,4 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
     </Link>
   );
 };
-export default AdminCourse
+export default AdminCourse;
