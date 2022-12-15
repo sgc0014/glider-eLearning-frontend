@@ -27,7 +27,9 @@ const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   lineHeight: '24.2px',
   fontWeight: '400',
   fontFamily: 'Inter',
-  color: theme.palette.common.black
+  color: theme.palette.common.black,
+  paddingTop: '52px',
+  paddingBottom: '18px'
 }));
 
 const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
@@ -72,56 +74,62 @@ function InviteDropdown() {
   const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
   return (
-    <Formik
-      enableReinitialize
-      initialValues={{
-        students:
-          students?.filter((elem: any) =>
-            selectedStudents.map((el: any) => el?.id).includes(elem?.id)
-          ) ?? []
-      }}
-      onSubmit={(values, { setSubmitting }) => {
-        mutation.mutate(
-          {
-            courseId: slug,
-            users: values.students.map((el: any) => el?.id)
-            // removeUsers: difference(
-            //   studentList.map((el: any) => el?.id),
-            //   values.students.map((el: any) => el?.id)
-            // )
-          },
-          {
-            onSuccess: (data: any) => {
-              // courseUpdateSuccess(data);
-              openAlert({
-                severity: 'success',
-                message: 'Students assigned successfully.'
-              });
-            }
-          }
-        );
-        setSubmitting(false);
-      }}
-      // validationSchema={Yup.object({
-      //   students: Yup.array().of(
-      //     Yup.string().email('Email not valid').required('Email is required')
-      //   )
-      // })}
+    <Box
+      maxWidth={'817px'}
+      padding={'20px 0'}
+      borderRadius={'10px'}
+      pt={'20px'}
+      margin={'0 auto'}
+      minHeight={'90vh'}
     >
-      {({ values, touched, errors }) => (
-        <Form>
-          <Box
-            justifyContent={'center'}
-            textAlign={'center'}
-            p={'10px 20px'}
-            minHeight={'90vh'}
-          >
-            <Grid alignItems={'center'} justifyContent={'center'} container>
-              <Grid item xs={12}>
-                <StyledTypo>Add Students to course</StyledTypo>
-              </Grid>
+      <StyledTypo>Add Students to course</StyledTypo>
 
-              <Grid item xs={12}>
+      <Formik
+        enableReinitialize
+        initialValues={{
+          students:
+            students?.filter((elem: any) =>
+              selectedStudents.map((el: any) => el?.id).includes(elem?.id)
+            ) ?? []
+        }}
+        onSubmit={(values, { setSubmitting }) => {
+          mutation.mutate(
+            {
+              courseId: slug,
+              users: values.students.map((el: any) => el?.id)
+              // removeUsers: difference(
+              //   studentList.map((el: any) => el?.id),
+              //   values.students.map((el: any) => el?.id)
+              // )
+            },
+            {
+              onSuccess: (data: any) => {
+                // courseUpdateSuccess(data);
+                openAlert({
+                  severity: 'success',
+                  message: 'Students assigned successfully.'
+                });
+              }
+            }
+          );
+          setSubmitting(false);
+        }}
+        // validationSchema={Yup.object({
+        //   students: Yup.array().of(
+        //     Yup.string().email('Email not valid').required('Email is required')
+        //   )
+        // })}
+      >
+        {({ values, touched, errors }) => (
+          <Form>
+            <Card>
+              <Box
+                justifyContent={'center'}
+                textAlign={'center'}
+                p={'10px 20px'}
+                display={'flex'}
+                gap={'97px'}
+              >
                 <Field
                   name="students"
                   component={Autocomplete}
@@ -156,22 +164,20 @@ function InviteDropdown() {
                       name="students"
                       error={touched['students'] && !!errors['students']}
                       helperText={errors['students']}
-                      label="Choose your students"
+                      label="Search student by name"
                       variant="outlined"
                     />
                   )}
                 />
-              </Grid>
-              <Grid item xs={12}>
                 <Button type="submit" variant="contained">
-                  Submit
+                  SEND INVITE
                 </Button>
-              </Grid>
-            </Grid>
-          </Box>
-        </Form>
-      )}
-    </Formik>
+              </Box>
+            </Card>
+          </Form>
+        )}
+      </Formik>
+    </Box>
   );
 }
 
