@@ -6,6 +6,7 @@ import {
   FormGroup,
   Typography
 } from '@mui/material';
+import { Field } from 'formik';
 import React from 'react';
 
 function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
@@ -38,15 +39,20 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
           >
             Delete
           </Button>
-          <Button
-            onClick={() => {
-              submitForm();
-            }}
-            variant="contained"
-            color={'primary'}
-          >
-            Save
-          </Button>
+          <Field>
+            {({ form }: any) => (
+              <Button
+                onClick={() => {
+                  submitForm();
+                }}
+                variant="contained"
+                color={'primary'}
+                disabled={form?.isSubmitting}
+              >
+                Save
+              </Button>
+            )}
+          </Field>
         </Box>
       </Box>
       {children}
@@ -66,15 +72,20 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
         <Button variant="contained" onClick={handleDelete} color={'secondary'}>
           Delete
         </Button>
-        <Button
-          onClick={() => {
-            submitForm();
-          }}
-          variant="contained"
-          color={'primary'}
-        >
-          Save
-        </Button>
+        <Field>
+          {({ form }: any) => (
+            <Button
+              onClick={() => {
+                submitForm();
+              }}
+              variant="contained"
+              color={'primary'}
+              disabled={form?.isSubmitting}
+            >
+              Save
+            </Button>
+          )}
+        </Field>
       </Box>
     </Box>
   );

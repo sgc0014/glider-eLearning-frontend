@@ -49,11 +49,21 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   let currentQuestion =
     quiz?.questions && quiz?.questions[currentQuestionIndex];
+  console.log('currentQuestion', currentQuestion, selectedLessons);
 
+  useEffect(() => {
+    if (selectedLessons) {
+      setQuiz(selectedLessons?.quiz);
+    }
+  }, [selectedLessons]);
   useEffect(() => {
     const localQuiz = localStorage.getItem('localQuiz');
     const savedQuiz = localQuiz ? JSON.parse(localQuiz) : null;
-    if (savedQuiz && userProfile?.id === savedQuiz?.userId) {
+    if (
+      savedQuiz &&
+      userProfile?.id === savedQuiz?.userId &&
+      savedQuiz?.id === selectedLessons?.quiz?.id
+    ) {
       setQuiz(savedQuiz?.quiz);
     } else {
       selectedLessons?.quiz;
@@ -179,12 +189,12 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
               </Box>
             )}
             <Box display={'flex'} gap={'40px'} justifyContent={'flex-end'}>
-              {(!disablePrev && currentQuestionIndex !== 0) && (
+              {!disablePrev && currentQuestionIndex !== 0 && (
                 <Button onClick={handlePrevQuestion} variant="contained">
                   Prev
                 </Button>
               )}
-              {!!currentQuestion?.userAnswer?.length && (
+              {currentQuestionIndex !== quiz?.questions?.length && (
                 <Button onClick={handleNextQuestion} variant="contained">
                   Next
                 </Button>

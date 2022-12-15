@@ -50,10 +50,13 @@ const adminCoursesModel = {
     let chapterIndex = state.course.chapters.findIndex(
       (elem: any) => elem.id === payload?.chapterId
     );
+    console.log('chapterIndex', chapterIndex);
     if (chapterIndex !== -1) {
       let lessonsIndex = state.course.chapters[chapterIndex].lessons.findIndex(
         (elem: any) => elem.id === payload?.id
       );
+      console.log('lessonsIndex', lessonsIndex);
+
       if (lessonsIndex !== -1) {
         state.course.chapters[chapterIndex].lessons[lessonsIndex] = payload;
       } else {

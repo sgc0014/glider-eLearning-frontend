@@ -216,6 +216,7 @@ function Curriculum() {
                       message: 'Lesson updated.'
                     });
                   }
+                  setSubmitting(false);
 
                   queryClient.invalidateQueries({
                     queryKey: ['fetchCourseDetails']
@@ -226,16 +227,16 @@ function Curriculum() {
                     severity: 'error',
                     message: 'Lesson action failed'
                   });
+                  setSubmitting(false);
                 }
               }
             );
           }
         }
-        setSubmitting(false);
       }}
     >
-      {({ values, setFieldValue, submitForm, errors }) => {
-        console.log('test ===>', values, errors);
+      {({ values, setFieldValue, submitForm, errors, isSubmitting }) => {
+        console.log('test ===>', values, errors, isSubmitting);
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
