@@ -74,7 +74,7 @@ const StyledPlayer = styled(ReactPlayer)`
     left: 0;
   }
 `;
-function VideoSection({ selectedLessons, setSelectedLessons }: any) {
+function VideoSection() {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
   const videoPlayer = React.useRef();
@@ -84,21 +84,13 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
 
   const router = useRouter();
   const courseId = router.query.slug;
+  const { recordedSession: course } = useStoreState(
+    (state: any) => state.adminRecordedSession
+  );
 
-  useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
-  const { chapters, course } = useStoreState((state: any) => state.courses);
   React.useEffect(() => {
-    if (
-      !isEmpty(course) &&
-      !isEmpty(course.chapters) &&
-      !isEmpty(course.chapters[0].lessons) &&
-      !isEmpty(course.chapters[0].lessons[0].video) &&
-      !isEmpty(course.chapters[0].lessons[0].video?.videoUrl)
-    ) {
-      setSelectedLessons(course.chapters[0].lessons[0]);
-    }
     const localNote = localStorage.getItem('savedNote');
 
     const savedNote =
@@ -150,10 +142,8 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             onSeek={(e) => console.log('onSeek', e)}
             onError={(e) => console.log('onError', e)}
             url={
-              selectedLessons
-                ? selectedLessons.type === 'video'
-                  ? selectedLessons?.video?.videoUrl
-                  : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
+              course?.videoUrl
+                ? course?.videoUrl
                 : 'https://player.vimeo.com/video/76979871?h=8272103f6e'
             }
           />
@@ -221,7 +211,7 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
               {!isEmpty(course?.instructors) && (
                 <StyledTab label="About Instructor" />
               )}
-              {!isEmpty(selectedLessons?.video?.attachment) && (
+              {!isEmpty(course?.attachment) && (
                 <StyledTab label="Lecture Handouts" />
               )}
             </Tabs>
@@ -263,18 +253,10 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            {selectedLessons?.video?.attachment && (
-              <Link
-                href={
-                  process.env.IMAGE_URL + selectedLessons?.video?.attachment
-                }
-                passHref
-              >
+            {course?.attachment && (
+              <Link href={process.env.IMAGE_URL + course?.attachment} passHref>
                 <a target="_blank" rel="noopener noreferrer">
-                  <Button>
-                    {selectedLessons?.video?.fileName ??
-                      selectedLessons?.video?.attachment}
-                  </Button>
+                  <Button>{course?.attachment}</Button>
                 </a>
               </Link>
             )}

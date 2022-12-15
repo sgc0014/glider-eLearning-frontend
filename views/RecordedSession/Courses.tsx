@@ -24,7 +24,7 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
 }));
 
 export default function Courses() {
-  useFetchAdminRecordedSession({});
+  useFetchAdminRecordedSession({ isAdmin: true });
   const { recordedSessions } = useStoreState(
     (actions: any) => actions.adminRecordedSession
   );

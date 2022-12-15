@@ -8,19 +8,19 @@ const useFetchAdminRecordedSession = ({ isAdmin }: any) => {
   const { fetchRecordedSessionSuccess } = useStoreActions(
     (actions: any) => actions.adminRecordedSession
   );
-  const { recordedSession: adminRecordedSession } = useStoreState(
+  const { recordedSessions: adminRecordedSession } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
 
   const { userProfile } = useStoreState((actions: any) => actions.auth);
   const { isLoading, isError, data, error } = useQuery({
     queryFn: () => {
-        return fetchRecordedSession();
+      return fetchRecordedSession();
     },
     onSuccess: (data) => {
       fetchRecordedSessionSuccess(data);
     },
-    enabled: isAdmin && isEmpty(adminRecordedSession)
+    enabled: isEmpty(adminRecordedSession)
   });
 
   return { isLoading, error, data };
