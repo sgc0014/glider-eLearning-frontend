@@ -228,10 +228,10 @@ function AddRecordedSession() {
                   <Grid item xs={12}>
                     <StyledTypo1>Course Image</StyledTypo1>
                   </Grid>
-                  <Grid item xs={12}>
+                  {/* <Grid item xs={12}>
                     <StyledTypo2>Suggested Dimensions: 760x420px</StyledTypo2>
-                  </Grid>
-                  <Grid item xs={12}>
+                  </Grid> */}
+                  {/* <Grid item xs={12}>
                     <Upload
                       url={values.imageUrl}
                       imageView={true}
@@ -241,7 +241,7 @@ function AddRecordedSession() {
                         setFieldValue(`fileName`, fileName ?? 'name');
                       }}
                     />
-                  </Grid>
+                  </Grid> */}
                   <Grid item xs={12}>
                     <FormLabel>
                       <StyledTypo1>Title</StyledTypo1>
