@@ -266,7 +266,7 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            {
+            {parsedAttachment && (
               <Link href={parsedAttachment[0]?.url} passHref>
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
@@ -274,7 +274,7 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
                   </Button>
                 </a>
               </Link>
-            }
+            )}
           </TabPanel>
         </Box>
       </StyledBox1>
