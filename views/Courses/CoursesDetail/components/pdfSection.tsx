@@ -24,13 +24,7 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
                 height: '100%'
               }}
               type="application/pdf"
-              src={
-                isArray(selectedLessons?.pdf?.attachment)
-                  ? selectedLessons?.pdf?.attachment[0]
-                  : selectedLessons?.pdf?.attachment.includes('https')
-                  ? selectedLessons?.pdf?.attachment
-                  : process.env.IMAGE_URL + selectedLessons?.pdf?.attachment
-              }
+              src={selectedLessons?.pdf?.attachment}
             />
           </p>
         </div>

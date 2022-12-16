@@ -91,7 +91,7 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
 
         <Box mt={'2px'}>
           <StyledTypo4>
-            0/{chapter?.lessons && chapter?.lessons.length}
+            {/* 0/{chapter?.lessons && chapter?.lessons.length} */}
           </StyledTypo4>
         </Box>
       </Box>
@@ -131,7 +131,7 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
         }
       }}
     >
-      <Checkbox color={'primary'} defaultChecked />
+      {/* <Checkbox color={'primary'} defaultChecked /> */}
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>
           {lesson?.type === 'video'

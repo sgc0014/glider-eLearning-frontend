@@ -291,16 +291,7 @@ function AddRecordedSession() {
                   {console.log()}
                   {values.attachments && (
                     <Grid item xs={12}>
-                      <Link
-                        href={
-                          isArray(values?.attachments)
-                            ? values?.attachments[0]
-                            : values?.attachments.includes('https')
-                            ? values?.attachments
-                            : process.env.IMAGE_URL + values?.attachments
-                        }
-                        passHref
-                      >
+                      <Link href={values?.attachments} passHref>
                         <a target="_blank" rel="noopener noreferrer">
                           <Button>
                             {values.attachment ?? 'Download Notes'}
