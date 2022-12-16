@@ -264,16 +264,7 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
           </TabPanel>
           <TabPanel value={value} index={2}>
             {selectedLessons?.video?.attachment && (
-              <Link
-                href={
-                  isArray(selectedLessons?.video?.attachment)
-                    ? selectedLessons?.video?.attachment[0]
-                    : selectedLessons?.video?.attachment.includes('https')
-                    ? selectedLessons?.video?.attachment
-                    : process.env.IMAGE_URL + selectedLessons?.video?.attachment
-                }
-                passHref
-              >
+              <Link href={selectedLessons?.video?.attachment} passHref>
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
                     {selectedLessons?.video?.fileName ??

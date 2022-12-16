@@ -172,12 +172,14 @@ function Curriculum() {
                 oldChapters[activeChapter].id = data.id;
 
                 setFieldValue('chapters', oldChapters);
+                setSubmitting(false);
               },
               onError: () => {
                 openAlert({
                   severity: 'error',
                   message: 'Chapter action failed'
                 });
+                setSubmitting(false);
               }
             }
           );
