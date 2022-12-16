@@ -127,6 +127,13 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
       message: 'Note saved.'
     });
   };
+
+  const parsedAttachment =
+    selectedLessons?.video?.attachment &&
+    typeof selectedLessons?.video?.attachment === 'string'
+      ? JSON.parse(selectedLessons?.video?.attachment)
+      : selectedLessons?.video?.attachment;
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Fragment>
       <Box
@@ -218,12 +225,8 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
               variant="scrollable"
             >
               <StyledTab label="Lecture Notes" />
-              {!isEmpty(course?.instructors) && (
-                <StyledTab label="About Instructor" />
-              )}
-              {!isEmpty(selectedLessons?.video?.attachment) && (
-                <StyledTab label="Lecture Handouts" />
-              )}
+              {<StyledTab label="About Instructor" />}
+              {<StyledTab label="Lecture Handouts" />}
             </Tabs>
           </Box>
           <TabPanel value={value} index={0}>
@@ -263,16 +266,15 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            {selectedLessons?.video?.attachment && (
-              <Link href={selectedLessons?.video?.attachment} passHref>
+            {
+              <Link href={parsedAttachment[0]?.url} passHref>
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
-                    {selectedLessons?.video?.fileName ??
-                      'Download Lecture Notes'}
+                    {parsedAttachment[0]?.filename ?? 'Download Lecture Notes'}
                   </Button>
                 </a>
               </Link>
-            )}
+            }
           </TabPanel>
         </Box>
       </StyledBox1>

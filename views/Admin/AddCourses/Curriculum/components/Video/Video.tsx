@@ -56,13 +56,21 @@ function Video({
       JSON.stringify([
         {
           filename: fileName ?? 'name',
-          filePath: key
+          filePath: key,
+          url: preview
         }
       ])
     );
     setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
     setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
+
+  const parsedAttachment =
+    values.lessons[activeLesson]?.video?.attachment &&
+    typeof values.lessons[activeLesson]?.video?.attachment === 'string'
+      ? JSON.parse(values.lessons[activeLesson]?.video?.attachment)
+      : values.lessons[activeLesson]?.video?.attachment;
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Wrapper
       submitForm={submitForm}
@@ -122,16 +130,12 @@ function Video({
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
-                {values.lessons[activeLesson]?.video?.attachment && (
+                {parsedAttachment && !!parsedAttachment.length && (
                   <Grid item xs={12}>
-                    <Link
-                      href={values.lessons[activeLesson]?.video?.attachment}
-                      passHref
-                    >
+                    <Link href={parsedAttachment[0]?.url} passHref>
                       <a target="_blank" rel="noopener noreferrer">
                         <Button>
-                          {values.lessons[activeLesson]?.video?.fileName ??
-                            values.lessons[activeLesson]?.video?.attachment}
+                          {parsedAttachment[0].filename ?? 'Download PDF'}
                         </Button>
                       </a>
                     </Link>
