@@ -196,7 +196,7 @@ export default function Courses() {
             />
           ))}
       </Box>
-      <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+      {/* <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
         <Box sx={{ width: '100%' }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
@@ -234,7 +234,7 @@ export default function Courses() {
             Item Three
           </TabPanel>
         </Box>
-      </StyledBox2>
+      </StyledBox2> */}
     </NewWrapper>
   );
 }

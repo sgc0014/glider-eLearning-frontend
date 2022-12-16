@@ -288,8 +288,7 @@ function AddRecordedSession() {
                   {/* <Grid item xs={12}>
                     <Upload type="video" />
                   </Grid> */}
-                  {console.log()}
-                  {values.attachments && (
+                  {/* {values.attachments && (
                     <Grid item xs={12}>
                       <Link href={values?.attachments} passHref>
                         <a target="_blank" rel="noopener noreferrer">
@@ -309,7 +308,7 @@ function AddRecordedSession() {
                       onComplete={handleUpload}
                       title={'Lecture handouts'}
                     />
-                  </Grid>
+                  </Grid> */}
                   <Grid item xs={6}>
                     <Field
                       name="sessionTime"

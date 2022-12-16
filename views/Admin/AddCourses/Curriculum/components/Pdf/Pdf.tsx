@@ -43,7 +43,8 @@ function Pdf({
       JSON.stringify([
         {
           filename: fileName ?? 'name',
-          filePath: key
+          filePath: key,
+          url: preview
         }
       ])
     );
@@ -51,6 +52,13 @@ function Pdf({
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
     // setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
+
+  const parsedAttachment =
+    values.lessons[activeLesson]?.pdf?.attachment &&
+    typeof values.lessons[activeLesson]?.pdf?.attachment === 'string'
+      ? JSON.parse(values.lessons[activeLesson]?.pdf?.attachment)
+      : values.lessons[activeLesson]?.pdf?.attachment;
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Wrapper
       submitForm={submitForm}
@@ -84,16 +92,13 @@ function Pdf({
               placeholder="Select a video file "
             />
           </Grid> */}
-          {values.lessons[activeLesson]?.pdf?.attachment && (
+
+          {parsedAttachment && !!parsedAttachment.length && (
             <Grid item xs={12}>
-              <Link
-                href={values.lessons[activeLesson]?.pdf?.attachment}
-                passHref
-              >
+              <Link href={parsedAttachment[0]?.url} passHref>
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
-                    {values.lessons[activeLesson]?.pdf?.fileName ??
-                      values.lessons[activeLesson]?.pdf?.attachment}
+                    {parsedAttachment[0].filename ?? 'Download PDF'}
                   </Button>
                 </a>
               </Link>

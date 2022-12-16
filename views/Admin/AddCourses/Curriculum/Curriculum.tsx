@@ -16,7 +16,7 @@ import Video from './components/Video';
 import Wrapper from './components/Wrapper';
 
 import { TextField } from 'formik-mui';
-import { isEmpty, orderBy, random, uniqueId } from 'lodash';
+import { isArray, isEmpty, orderBy, random, uniqueId } from 'lodash';
 import { useRouter } from 'next/router';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -258,13 +258,25 @@ function Curriculum() {
             });
             let newLessons = allLessons.map((item: any) => {
               item['isCreate'] = false;
+              let oldVideo = item?.type === 'video' ? item?.video : null;
+              if (
+                oldVideo &&
+                oldVideo.attachment &&
+                isArray(oldVideo.attachment)
+              ) {
+                oldVideo.attachment = JSON.stringify(oldVideo?.attachment);
+              }
+              let oldPdf = item?.type === 'pdf' ? item?.pdf : null;
+              if (oldPdf && oldPdf.attachment && isArray(oldPdf.attachment)) {
+                oldPdf.attachment = JSON.stringify(oldPdf?.attachment);
+              }
 
               return {
-                ...item
-                // video: item?.type === 'video' ? item?.video[0] : null,
+                ...item,
+                video: oldVideo,
                 // quiz: item?.type === 'quiz' ? item?.quiz[0] : null
 
-                // pdf: item?.type === 'pdf' ? item?.pdf[0] : null
+                pdf: oldPdf
               };
             });
 

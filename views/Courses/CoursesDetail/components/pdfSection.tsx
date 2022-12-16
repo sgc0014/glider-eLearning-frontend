@@ -4,6 +4,12 @@ import Link from 'next/link';
 import React from 'react';
 
 function PdfSection({ selectedLessons, setSelectedLessons }: any) {
+  const parsedAttachment =
+    selectedLessons?.pdf?.attachment &&
+    typeof selectedLessons?.pdf?.attachment === 'string'
+      ? JSON.parse(selectedLessons?.pdf?.attachment)
+      : selectedLessons?.pdf?.attachment;
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Box height={'90vh'}>
       {selectedLessons?.pdf?.attachment && (
@@ -18,14 +24,16 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
             id="transition-modal-description"
             style={{ width: '100%', height: '100%' }}
           >
-            <embed
-              style={{
-                width: '100%',
-                height: '100%'
-              }}
-              type="application/pdf"
-              src={selectedLessons?.pdf?.attachment}
-            />
+            {parsedAttachment && !!parsedAttachment.length && (
+              <embed
+                style={{
+                  width: '100%',
+                  height: '100%'
+                }}
+                type="application/pdf"
+                src={parsedAttachment[0]?.url}
+              />
+            )}
           </p>
         </div>
       )}
