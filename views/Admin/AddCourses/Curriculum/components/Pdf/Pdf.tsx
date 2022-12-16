@@ -38,9 +38,18 @@ function Pdf({
 }: any) {
   const handleUpload = ({ preview, key, fileName }: any) => {
     console.log({ preview, key });
-    setFieldValue(`lessons.${activeLesson}.pdf.attachment`, key);
+    setFieldValue(
+      `lessons.${activeLesson}.pdf.attachment`,
+      JSON.stringify([
+        {
+          filename: fileName ?? 'name',
+          filePath: key
+        }
+      ])
+    );
+    // setFieldValue(`lessons.${activeLesson}.pdf.attachment`, key);
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
-    setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
+    // setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper

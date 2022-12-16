@@ -51,7 +51,15 @@ function Video({
   setFieldValue: any;
 }) {
   const handleUpload = ({ preview, key, fileName }: any) => {
-    setFieldValue(`lessons.${activeLesson}.video.attachment`, key);
+    setFieldValue(
+      `lessons.${activeLesson}.video.attachment`,
+      JSON.stringify([
+        {
+          filename: fileName ?? 'name',
+          filePath: key
+        }
+      ])
+    );
     setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
     setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
