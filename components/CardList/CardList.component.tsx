@@ -84,6 +84,12 @@ function CardList({ card, list }: IProps) {
                   position={'relative'}
                   height={{ xs: '104px', sm: '181px' }}
                   width={'100%'}
+                  sx={{
+                    border: '1px solid #BADBFF',
+                    borderRadius: ' 12px 12px 0 0',
+
+                    borderBottom:'none'
+                  }}
                 >
                   <Image
                     src={
@@ -92,7 +98,9 @@ function CardList({ card, list }: IProps) {
                     alt={'main'}
                     objectFit={'cover'}
                     layout={'fill'}
-                    style={{ borderRadius: '12px 12px 0px 0px' }}
+                    style={{
+                      borderRadius: '12px 12px 0px 0px'
+                    }}
                   />
                 </Box>
 
@@ -100,7 +108,6 @@ function CardList({ card, list }: IProps) {
                   sx={{
                     borderRadius: '0 0 6px 6px',
                     border: '1px solid #BADBFF',
-                    marginTop: '-5px'
                   }}
                   p={'16px'}
                 >
