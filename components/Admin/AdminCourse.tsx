@@ -72,7 +72,13 @@ const AdminCourse = ({ course }: any) => {
           <StyledTypo1>{course?.title ?? ''}</StyledTypo1>
         </Box>
         <Box width={'100%'} bgcolor={'grey.700'} p={'10px 5px'}>
-          <StyledTypo2>DRAFT</StyledTypo2>
+          <StyledTypo2>
+            {(course?.status
+              ? `${course?.status
+                  .slice(0, 1)
+                  .toUpperCase()}${course?.status.slice(1)}`
+              : 'Draft') ?? 'Draft'}
+          </StyledTypo2>
         </Box>
       </Box>
     </Link>

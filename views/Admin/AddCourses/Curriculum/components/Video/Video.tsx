@@ -51,7 +51,15 @@ function Video({
   setFieldValue: any;
 }) {
   const handleUpload = ({ preview, key, fileName }: any) => {
-    setFieldValue(`lessons.${activeLesson}.video.attachment`, key);
+    setFieldValue(
+      `lessons.${activeLesson}.video.attachment`,
+      JSON.stringify([
+        {
+          filename: fileName ?? 'name',
+          filePath: key
+        }
+      ])
+    );
     setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
     setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
@@ -121,7 +129,12 @@ function Video({
                         // process.env.IMAGE_URL +
                         isArray(values.lessons[activeLesson]?.video?.attachment)
                           ? values.lessons[activeLesson]?.video?.attachment[0]
-                          : values.lessons[activeLesson]?.video?.attachment
+                          : values.lessons[
+                              activeLesson
+                            ]?.video?.attachment.includes('https')
+                          ? values.lessons[activeLesson]?.video?.attachment
+                          : process.env.IMAGE_URL +
+                            values.lessons[activeLesson]?.video?.attachment
                       }
                       passHref
                     >

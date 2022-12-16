@@ -14,6 +14,7 @@ import {
 import Upload from 'components/Upload';
 import { Field } from 'formik';
 import { TextField } from 'formik-mui';
+import { isArray } from 'lodash';
 import Link from 'next/link';
 import React from 'react';
 import Wrapper from '../Wrapper';
@@ -37,9 +38,18 @@ function Pdf({
 }: any) {
   const handleUpload = ({ preview, key, fileName }: any) => {
     console.log({ preview, key });
-    setFieldValue(`lessons.${activeLesson}.pdf.attachment`, key);
+    setFieldValue(
+      `lessons.${activeLesson}.pdf.attachment`,
+      JSON.stringify([
+        {
+          filename: fileName ?? 'name',
+          filePath: key
+        }
+      ])
+    );
+    // setFieldValue(`lessons.${activeLesson}.pdf.attachment`, key);
     setFieldValue(`lessons.${activeLesson}.pdf.preview`, preview);
-    setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
+    // setFieldValue(`lessons.${activeLesson}.pdf.fileName`, fileName ?? 'name');
   };
   return (
     <Wrapper
@@ -77,7 +87,16 @@ function Pdf({
           {values.lessons[activeLesson]?.pdf?.attachment && (
             <Grid item xs={12}>
               <Link
-                href={values.lessons[activeLesson]?.pdf?.attachment}
+                href={
+                  isArray(values.lessons[activeLesson]?.pdf?.attachment)
+                    ? values.lessons[activeLesson]?.pdf?.attachment[0]
+                    : values.lessons[activeLesson]?.video?.attachment.includes(
+                        'https'
+                      )
+                    ? values.lessons[activeLesson]?.pdf?.attachment
+                    : process.env.IMAGE_URL +
+                      values.lessons[activeLesson]?.pdf?.attachment
+                }
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">

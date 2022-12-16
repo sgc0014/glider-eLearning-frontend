@@ -66,6 +66,7 @@ function Dashboard() {
   const { courses } = useStoreState((actions: any) => actions.adminCourses);
 
   const [value, setValue] = React.useState(0);
+  const [searchValue, setSearchValue] = React.useState('');
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -90,8 +91,10 @@ function Dashboard() {
               fullWidth
               id="outlined-adornment-password"
               type={'text'}
-              value={''}
-              onChange={() => {}}
+              value={searchValue}
+              onChange={(e) => {
+                setSearchValue(e.target.value);
+              }}
               startAdornment={
                 <InputAdornment sx={{ marginRight: '14px' }} position="end">
                   <Image
@@ -102,15 +105,17 @@ function Dashboard() {
                   />
                 </InputAdornment>
               }
-              placeholder={'search here for health Tips, Lectures & Courses'}
+              placeholder={'Search here for Courses'}
             />
           </Box>
           <Grid container spacing={2}>
-            {courses.map((course: any) => (
-              <Grid key={course?.id} item xs={4}>
-                <AdminCourse course={course} />
-              </Grid>
-            ))}
+            {courses
+              .filter((el: any) => el?.title?.includes(searchValue))
+              .map((course: any) => (
+                <Grid key={course?.id} item xs={4}>
+                  <AdminCourse course={course} />
+                </Grid>
+              ))}
           </Grid>
         </Box>
       </TabPanel>
