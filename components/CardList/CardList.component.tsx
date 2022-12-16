@@ -64,68 +64,68 @@ function CardList({ card, list }: IProps) {
               },
               '@media(min-width: 56rem)': {
                 width: '33.3333%'
-              }
+              },
+              cursor: 'pointer'
             }}
             padding={'1em'}
           >
-            <Box
-              width={'100%'}
-              position={'relative'}
-              onClick={(e) => handleClick(e)}
+            <Link
+              href={`/${!item?.sessionTime ? 'courses' : 'recorded-session'}/${
+                !item?.sessionTime ? item?.slug ?? item?.id : item?.id
+              }`}
+              passHref
             >
               <Box
-                position={'relative'}
-                height={{ xs: '104px', sm: '181px' }}
                 width={'100%'}
-              >
-                <Image
-                  src={
-                    item?.image ? item.image?.url : '/images/placeholder.png'
-                  }
-                  alt={'main'}
-                  objectFit={'cover'}
-                  layout={'fill'}
-                  style={{ borderRadius: '12px 12px 0px 0px' }}
-                />
-              </Box>
-
-              <Box
-                sx={{
-                  borderRadius: '0 0 6px 6px',
-                  border: '1px solid #BADBFF',
-                  marginTop: '-5px'
-                }}
-                p={'16px'}
+                position={'relative'}
+                onClick={(e) => handleClick(e)}
               >
                 <Box
-                  display={'flex'}
-                  mb={'17px'}
-                  justifyContent={'space-between'}
+                  position={'relative'}
+                  height={{ xs: '104px', sm: '181px' }}
+                  width={'100%'}
                 >
-                  <StyledTypo color={'primary'}>
-                    {item?.session ?? 'Session -01'}
-                  </StyledTypo>
-                  <StyledTypo1 color={'primary'}>
-                    {item?.lectureCount} Lectures
-                  </StyledTypo1>
+                  <Image
+                    src={
+                      item?.image ? item.image?.url : '/images/placeholder.png'
+                    }
+                    alt={'main'}
+                    objectFit={'cover'}
+                    layout={'fill'}
+                    style={{ borderRadius: '12px 12px 0px 0px' }}
+                  />
                 </Box>
+
                 <Box
-                  mt={'34px'}
-                  display={'flex'}
-                  justifyContent={'space-between'}
-                  alignItems={'center'}
+                  sx={{
+                    borderRadius: '0 0 6px 6px',
+                    border: '1px solid #BADBFF',
+                    marginTop: '-5px'
+                  }}
+                  p={'16px'}
                 >
-                  <StyledTypo2 color={'grey.100'} sx={{ width: '50%' }}>
-                    {item?.title ?? ''} |
-                  </StyledTypo2>
-                  <Link
-                    href={`/${
-                      !item?.sessionTime ? 'courses' : 'recorded-session'
-                    }/${
-                      !item?.sessionTime ? item?.slug ?? item?.id : item?.id
-                    }`}
-                    passHref
+                  <Box
+                    display={'flex'}
+                    mb={'17px'}
+                    justifyContent={'space-between'}
                   >
+                    <StyledTypo color={'primary'}>
+                      {item?.session ?? 'Session -01'}
+                    </StyledTypo>
+                    <StyledTypo1 color={'primary'}>
+                      {item?.lectureCount} Lectures
+                    </StyledTypo1>
+                  </Box>
+                  <Box
+                    mt={'34px'}
+                    display={'flex'}
+                    justifyContent={'space-between'}
+                    alignItems={'center'}
+                  >
+                    <StyledTypo2 color={'grey.100'} sx={{ width: '50%' }}>
+                      {item?.title ?? ''} |
+                    </StyledTypo2>
+
                     <StyledTypo1
                       sx={{
                         textDecoration: 'underline',
@@ -136,10 +136,9 @@ function CardList({ card, list }: IProps) {
                     >
                       See More Details
                     </StyledTypo1>
-                  </Link>
-                </Box>
+                  </Box>
 
-                {/* <Box mt={'34px'} display={'flex'} gap={'5px'}>
+                  {/* <Box mt={'34px'} display={'flex'} gap={'5px'}>
                   <StyledTypo1 color={'grey.300'}>
                     {item?.author ?? ''} |
                   </StyledTypo1>
@@ -147,7 +146,7 @@ function CardList({ card, list }: IProps) {
                     {item?.runtime ?? ''}{' '}
                   </StyledTypo1>
                 </Box> */}
-                {/* <Box mt={'20px'}>
+                  {/* <Box mt={'20px'}>
                   <Link href={`/courses/${item?.id}`} passHref>
                     <StyledTypo1
                       sx={{
@@ -161,8 +160,9 @@ function CardList({ card, list }: IProps) {
                     </StyledTypo1>
                   </Link>
                 </Box> */}
+                </Box>
               </Box>
-            </Box>
+            </Link>
           </Box>
         ))}
 
