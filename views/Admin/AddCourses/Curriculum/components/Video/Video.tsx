@@ -121,7 +121,12 @@ function Video({
                         // process.env.IMAGE_URL +
                         isArray(values.lessons[activeLesson]?.video?.attachment)
                           ? values.lessons[activeLesson]?.video?.attachment[0]
-                          : values.lessons[activeLesson]?.video?.attachment
+                          : values.lessons[
+                              activeLesson
+                            ]?.video?.attachment.includes('https')
+                          ? values.lessons[activeLesson]?.video?.attachment
+                          : process.env.IMAGE_URL +
+                            values.lessons[activeLesson]?.video?.attachment
                       }
                       passHref
                     >

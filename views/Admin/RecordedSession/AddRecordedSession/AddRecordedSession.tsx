@@ -33,7 +33,7 @@ import Wrapper from './Wrapper';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
-import { isEmpty } from 'lodash';
+import { isArray, isEmpty } from 'lodash';
 import Link from 'next/link';
 import moment from 'moment';
 import { useRouter } from 'next/router';
@@ -109,7 +109,6 @@ function AddRecordedSession() {
 
   const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
   const checkedIcon = <CheckBoxIcon fontSize="small" />;
-  const handleUpload = ({ preview, key }: any) => {};
 
   const allSession = [
     {
@@ -148,7 +147,16 @@ function AddRecordedSession() {
       value: 'Night'
     }
   ];
-
+  {
+    console.log(
+      'sdsd',
+      recordedSession?.instructors
+        ? instructors.find(
+            (el: any) => el?.id === recordedSession?.instructorId
+          )
+        : ''
+    );
+  }
   return (
     <Fragment>
       <Formik
@@ -156,7 +164,11 @@ function AddRecordedSession() {
         initialValues={{
           title: recordedSession?.title ?? '',
           fileName: '',
-          instructors: null,
+          instructors: recordedSession?.instructorId
+            ? instructors.find(
+                (el: any) => el?.id === recordedSession?.instructorId
+              )
+            : '' ?? '',
           // imageUrl: recordedSession?.imageUrl ?? '',
           videoUrl: recordedSession?.videoUrl ?? '',
 
@@ -168,7 +180,7 @@ function AddRecordedSession() {
           },
           postedDate: recordedSession?.postedDate ?? '',
           description: recordedSession?.description ?? '',
-          attachment: ''
+          attachments: recordedSession?.attachments ?? ''
         }}
         // validationSchema={Yup.object({
         //   title: Yup.string()
@@ -202,6 +214,7 @@ function AddRecordedSession() {
                     severity: 'success',
                     message: 'Course created.'
                   });
+                  router.push('/manage/recorded-session');
                 }
               }
             );
@@ -221,6 +234,10 @@ function AddRecordedSession() {
           setFieldValue,
           submitForm
         }: FormikProps<any>) => {
+          const handleUpload = ({ preview, key }: any) => {
+            setFieldValue('attachments', key);
+          };
+          console.log(values);
           return (
             <Wrapper submitForm={submitForm}>
               <Card>
@@ -250,7 +267,7 @@ function AddRecordedSession() {
                       component={TextField}
                       name={`title`}
                       fullWidth
-                      placeholder="Select a video file "
+                      placeholder="Enter Session title"
                     />
                   </Grid>
 
@@ -262,27 +279,34 @@ function AddRecordedSession() {
                       component={TextField}
                       name={`videoUrl`}
                       fullWidth
-                      placeholder="Select a video file "
+                      placeholder="Enter URL"
                     />
                   </Grid>
-                  <Grid item xs={12}>
+                  {/* <Grid item xs={12}>
                     <Upload type="video" />
-                  </Grid>
-                  {values.attachment && (
+                  </Grid> */}
+                  {console.log()}
+                  {values.attachments && (
                     <Grid item xs={12}>
                       <Link
-                        href={process.env.IMAGE_URL + values.attachment}
+                        href={
+                          isArray(values?.attachments)
+                            ? values?.attachments[0]
+                            : values?.attachments.includes('https')
+                            ? values?.attachments
+                            : process.env.IMAGE_URL + values?.attachments
+                        }
                         passHref
                       >
                         <a target="_blank" rel="noopener noreferrer">
                           <Button>
-                            {values.fileName ?? values.attachment}
+                            {values.attachment ?? 'Download Notes'}
                           </Button>
                         </a>
                       </Link>
                     </Grid>
                   )}
-                  {/* <Grid item xs={12}>
+                  <Grid item xs={12}>
                     <Upload
                       type="pdf"
                       infoText="You can upload files with the extension: pdf"
@@ -291,7 +315,7 @@ function AddRecordedSession() {
                       onComplete={handleUpload}
                       title={'Lecture handouts'}
                     />
-                  </Grid> */}
+                  </Grid>
                   <Grid item xs={6}>
                     <Field
                       name="sessionTime"

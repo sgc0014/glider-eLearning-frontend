@@ -268,7 +268,9 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
                 href={
                   isArray(selectedLessons?.video?.attachment)
                     ? selectedLessons?.video?.attachment[0]
-                    : selectedLessons?.video?.attachment
+                    : selectedLessons?.video?.attachment.includes('https')
+                    ? selectedLessons?.video?.attachment
+                    : process.env.IMAGE_URL + selectedLessons?.video?.attachment
                 }
                 passHref
               >
