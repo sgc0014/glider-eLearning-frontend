@@ -163,8 +163,8 @@ function Settings() {
                     .includes(elem?.id)
                 )
               : [],
-          preview: course?.imageUrl ?? '',
-          imageUrl: course?.imageUrl ?? '',
+          preview: course?.image?.url ?? '',
+          imageUrl: course?.image?.url ?? '',
           description: course?.description ?? ''
         }}
         onSubmit={async (values, { resetForm }) => {
@@ -306,7 +306,7 @@ function Settings() {
                     </Grid>
                     <Grid item xs={12}>
                       <Upload
-                        url={values.imageUrl}
+                        url={values.image?.url}
                         imageView={true}
                         onComplete={({ preview, key }: any) => {
                           setFieldValue('imageUrl', key);

@@ -69,7 +69,7 @@ function UserList() {
   const { students, instructors } = useStoreState(
     (actions: any) => actions.users
   );
-  console.log('students',students, instructors);
+  console.log('students', students, instructors);
   const [value, setValue] = React.useState(0);
   const [activeId, setActiveId] = React.useState(null);
   const [openEditModal, setOpenEditModal] = React.useState(null);
@@ -99,7 +99,11 @@ function UserList() {
   return (
     <Box>
       <StyledTypo>Userlist</StyledTypo>
-      <Box mt={'25px'} p={'24px'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+      <Box
+        mt={'25px'}
+        p={'24px'}
+        sx={{ borderBottom: 1, borderColor: 'divider' }}
+      >
         <Tabs
           value={value}
           onChange={handleChange}
@@ -108,7 +112,12 @@ function UserList() {
           <Tab label="Student List" {...a11yProps(0)} />
           <Tab label="Instructors" {...a11yProps(1)} />
         </Tabs>
-        <Box display={'flex'} justifyContent={'flex-end'} flex={1} padding={'0'}>
+        <Box
+          display={'flex'}
+          justifyContent={'flex-end'}
+          flex={1}
+          padding={'0'}
+        >
           <AddUser
             openModal={openEditModal}
             activeId={activeId}
@@ -174,11 +183,7 @@ export const Courses = ({ course }: any) => {
             alt={'emty'}
             width={'90px'}
             height={'90px'}
-            src={
-              course?.imageUrl && course.imageUrl.includes('http')
-                ? course?.imageUrl
-                : '/images/empty.svg'
-            }
+            src={course?.image?.url ? course?.image?.url : '/images/empty.svg'}
           />
         </Box>
         <Box bgcolor={'grey.600'} p={'15px 23px'}>
