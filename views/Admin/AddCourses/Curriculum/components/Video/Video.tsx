@@ -24,6 +24,7 @@ import Wrapper from '../Wrapper';
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Link from 'next/link';
+import { isArray } from 'lodash';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -82,10 +83,10 @@ function Video({
               component={TextField}
               name={`lessons.${activeLesson}.video.videoUrl`}
               fullWidth
-              placeholder="Select a video file "
+              placeholder="Enter URL"
             />
           </Grid>
-          <Grid item xs={12}>
+          {/* <Grid item xs={12}>
             <FormLabel>
               <StyledTypo1>Videos from your library</StyledTypo1>
             </FormLabel>
@@ -98,7 +99,7 @@ function Video({
           </Grid>
           <Grid item xs={12}>
             <Upload type="video" />
-          </Grid>
+          </Grid> */}
           <Grid item xs={12}>
             <Accordion>
               <AccordionSummary
@@ -117,8 +118,10 @@ function Video({
                   <Grid item xs={12}>
                     <Link
                       href={
-                        process.env.IMAGE_URL +
-                        values.lessons[activeLesson]?.video?.attachment
+                        // process.env.IMAGE_URL +
+                        isArray(values.lessons[activeLesson]?.video?.attachment)
+                          ? values.lessons[activeLesson]?.video?.attachment[0]
+                          : values.lessons[activeLesson]?.video?.attachment
                       }
                       passHref
                     >

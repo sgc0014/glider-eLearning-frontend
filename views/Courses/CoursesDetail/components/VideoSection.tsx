@@ -14,7 +14,7 @@ import {
 import { Box } from '@mui/system';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
-import { isEmpty } from 'lodash';
+import { isArray, isEmpty } from 'lodash';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -266,14 +266,16 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             {selectedLessons?.video?.attachment && (
               <Link
                 href={
-                  process.env.IMAGE_URL + selectedLessons?.video?.attachment
+                  isArray(selectedLessons?.video?.attachment)
+                    ? selectedLessons?.video?.attachment[0]
+                    : selectedLessons?.video?.attachment
                 }
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>
                     {selectedLessons?.video?.fileName ??
-                      selectedLessons?.video?.attachment}
+                      'Download Lecture Notes'}
                   </Button>
                 </a>
               </Link>

@@ -118,9 +118,8 @@ function Publish() {
           />
           <Box pt={'10px'} pb={'20px'} paddingLeft="30px">
             <StyledTypo2>
-              Students cannot purchase or enroll in this course. For students
-              that are already enrolled, this course will not appear on their
-              Student Dashboard.
+              For students that are already enrolled, this course will not
+              appear on their course List.
             </StyledTypo2>
           </Box>
           <FormControlLabel
@@ -130,9 +129,8 @@ function Publish() {
           />
           <Box pt={'10px'} paddingLeft="30px">
             <StyledTypo2>
-              Students cannot purchase or enroll in this course. For students
-              that are already enrolled, this course will not appear on their
-              Student Dashboard.
+              For students that are already enrolled, this course will appear on
+              their course List.
             </StyledTypo2>
           </Box>
         </RadioGroup>
