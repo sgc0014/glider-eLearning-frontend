@@ -77,10 +77,7 @@ function Pdf({
           {values.lessons[activeLesson]?.pdf?.attachment && (
             <Grid item xs={12}>
               <Link
-                href={
-                  process.env.IMAGE_URL +
-                  values.lessons[activeLesson]?.pdf?.attachment
-                }
+                href={values.lessons[activeLesson]?.pdf?.attachment}
                 passHref
               >
                 <a target="_blank" rel="noopener noreferrer">
