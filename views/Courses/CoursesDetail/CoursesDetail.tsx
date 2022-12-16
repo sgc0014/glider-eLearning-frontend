@@ -193,6 +193,7 @@ export default function Courses() {
               setSelectedLessons={setSelectedLessons}
               chapter={chapter}
               key={chapter?.id}
+              selectedLessons={selectedLessons}
             />
           ))}
       </Box>

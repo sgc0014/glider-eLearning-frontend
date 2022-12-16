@@ -64,7 +64,7 @@ const StyledBox = styled(Box, {
   }
 }));
 
-function CollapseCard({ chapter, setSelectedLessons }: any) {
+function CollapseCard({ chapter, setSelectedLessons, selectedLessons }: any) {
   const [collapse, setCollapse] = React.useState(true);
   return (
     <Box minWidth={'381px'}>
@@ -91,7 +91,7 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
 
         <Box mt={'2px'}>
           <StyledTypo4>
-            {/* 0/{chapter?.lessons && chapter?.lessons.length} */}
+            0/{chapter?.lessons && chapter?.lessons.length}
           </StyledTypo4>
         </Box>
       </Box>
@@ -104,6 +104,7 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
                 lesson={lesson}
                 collapse={collapse}
                 setSelectedLessons={setSelectedLessons}
+                selectedLessons={selectedLessons}
               />
             ))}
         </Box>
@@ -111,7 +112,12 @@ function CollapseCard({ chapter, setSelectedLessons }: any) {
     </Box>
   );
 }
-export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
+export const Chapter = ({
+  collapse,
+  lesson,
+  setSelectedLessons,
+  selectedLessons
+}: any) => {
   const router = useRouter();
   return (
     <StyledBox
@@ -131,7 +137,10 @@ export const Chapter = ({ collapse, lesson, setSelectedLessons }: any) => {
         }
       }}
     >
-      {/* <Checkbox color={'primary'} defaultChecked /> */}
+      <Checkbox
+        color={'primary'}
+        checked={lesson?.id === selectedLessons?.id ?? false}
+      />
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>
           {lesson?.type === 'video'
