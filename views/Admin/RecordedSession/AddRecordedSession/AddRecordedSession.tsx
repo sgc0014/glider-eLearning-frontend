@@ -1,6 +1,7 @@
-import CheckBoxIcon from '@mui/icons-material/CheckBox';
-import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import React, { Fragment } from 'react';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
+
 import {
   Accordion,
   AccordionDetails,
@@ -18,26 +19,28 @@ import {
   Button
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { useMutation } from '@tanstack/react-query';
-import { createCourse } from 'api';
-import { createRecordedSession, updateRecordedSession } from 'api/api';
-import Upload from 'components/Upload';
-import { SessionTime, UserRole } from 'constant';
-import { useStoreActions, useStoreState } from 'easy-peasy';
-import { Field, Formik, FormikProps } from 'formik';
-import { Autocomplete, TextField } from 'formik-mui';
-import useFetchUsers from 'hooks/useUsersList';
-import React, { Fragment } from 'react';
-import * as Yup from 'yup';
-import Wrapper from './Wrapper';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+
+import { useMutation } from '@tanstack/react-query';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import { Field, Formik, FormikProps } from 'formik';
+import { Autocomplete, TextField } from 'formik-mui';
+
 import { isArray, isEmpty } from 'lodash';
-import Link from 'next/link';
 import moment from 'moment';
-import { useRouter } from 'next/router';
+
+import Upload from 'components/Upload';
+import { SessionTime, UserRole } from 'constant';
+import { createRecordedSession, updateRecordedSession } from 'api/api';
 import useFetchAdminRecordedSessionDetails from 'hooks/useFetchAdminRecordedSessionDetails';
+import useFetchUsers from 'hooks/useUsersList';
+
+import Wrapper from './Wrapper';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -343,7 +346,7 @@ function AddRecordedSession() {
                       <DatePicker
                         label="Posted Date"
                         value={values.postedDate}
-                        onChange={(newValue) => {
+                        onChange={(newValue: any) => {
                           setFieldValue(
                             'postedDate',
                             moment(newValue).format('YYYY-MM-DD')

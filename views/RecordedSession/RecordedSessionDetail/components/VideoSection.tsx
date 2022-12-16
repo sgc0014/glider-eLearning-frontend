@@ -254,7 +254,7 @@ function VideoSection() {
           </TabPanel>
           <TabPanel value={value} index={2}>
             {course?.attachment && (
-              <Link href={process.env.IMAGE_URL + course?.attachment} passHref>
+              <Link href={course?.attachment} passHref>
                 <a target="_blank" rel="noopener noreferrer">
                   <Button>{course?.attachment}</Button>
                 </a>
