@@ -32,7 +32,7 @@ const AdminCourse = ({ course }: any) => {
         borderRadius={'5px'}
         overflow={'hidden'}
       >
-        {course?.imageUrl && course.imageUrl.includes('http') ? (
+        {course?.image ? (
           <Box
             width={'100%'}
             display={'flex'}
@@ -47,7 +47,7 @@ const AdminCourse = ({ course }: any) => {
               alt={'emty'}
               layout="fill"
               objectFit="cover"
-              src={course?.imageUrl}
+              src={course?.image?.url}
             />
           </Box>
         ) : (
