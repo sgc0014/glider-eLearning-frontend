@@ -154,7 +154,7 @@ export default function Courses() {
       message: 'Note saved.'
     });
   };
-  if (isLoading || loading) {
+  if (loading) {
     return (
       <Box
         height={'75vh'}
@@ -193,6 +193,7 @@ export default function Courses() {
               setSelectedLessons={setSelectedLessons}
               chapter={chapter}
               key={chapter?.id}
+              selectedLessons={selectedLessons}
             />
           ))}
       </Box>

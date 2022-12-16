@@ -151,6 +151,7 @@ export default function Courses() {
       message: 'Note saved.'
     });
   };
+  console.log('isLoading', isLoading);
   if (isLoading) {
     return (
       <Box
@@ -168,7 +169,7 @@ export default function Courses() {
       <Box flex={'100%'} width={'100%'}>
         <VideoSection />
       </Box>
-    
+
       <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
         <Box sx={{ width: '100%' }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
