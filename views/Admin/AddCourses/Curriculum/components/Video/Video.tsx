@@ -67,9 +67,9 @@ function Video({
       values.lessons[activeLesson].video?.attachment
         ? JSON.stringify([
             ...JSON.parse(values.lessons[activeLesson].video?.attachment),
-            newUrl
+            ...newUrl
           ])
-        : JSON.stringify(newUrl)
+        : JSON.stringify([...newUrl])
     );
   };
 
@@ -86,6 +86,7 @@ function Video({
       JSON.stringify(parsedAttachment)
     );
   };
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Wrapper
       submitForm={submitForm}
