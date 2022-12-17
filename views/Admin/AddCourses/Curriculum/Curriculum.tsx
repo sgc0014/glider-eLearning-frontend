@@ -120,6 +120,7 @@ function Curriculum() {
   const [activeLesson, setActiveLesson] = React.useState<number | null>(0);
   const [activeLessonType, setActiveLessonType] = React.useState<any>(null);
 
+  //add validation only for type quiz
   const validation =
     activeLessonType && activeLessonType === 'quiz'
       ? Yup.object()

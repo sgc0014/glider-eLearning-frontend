@@ -115,7 +115,7 @@ Your score
               <Box
                 display={'flex'}
                 justifyContent={'space-between'}
-                alignItems={'center'}
+                alignItems={'flex-start'}
               >
                 <StyledTypo1>
                   <span>{index + 1}.</span>
