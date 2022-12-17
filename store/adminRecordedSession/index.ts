@@ -4,8 +4,10 @@ import { orderBy } from 'lodash';
 const adminRecordedSession = {
   recordedSessions: [],
   recordedSession: {},
+  filter:false,
   fetchRecordedSessionSuccess: action((state: any, payload) => {
-    state.recordedSessions = payload;
+    state.recordedSessions = payload.data;
+    state.filter = payload.filter
   }),
   recordedSessionCreateSuccess: action((state: any, payload) => {
     state.recordedSessions.push(payload);

@@ -45,8 +45,16 @@ export const deleteCourse = async (id: any) => {
   return data;
 };
 
-export const fetchRecordedSession = async () => {
-  const { data } = await instance.get('/recorded-session/list');
+export const fetchRecordedSession = async (params?: any) => {
+  const query = {
+    session: params?.session ?? undefined,
+    dateFrom: params?.dateFrom ?? undefined,
+    dateTo: params?.dateTo ?? undefined,
+    name: params?.name ?? undefined
+  };
+  const { data } = await instance.get('/recorded-session/list', {
+    params: query
+  });
   return data;
 };
 export const fetchRecordedSessionDetail = async (id: string) => {
