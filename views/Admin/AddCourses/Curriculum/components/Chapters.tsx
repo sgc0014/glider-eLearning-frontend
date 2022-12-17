@@ -2,7 +2,8 @@ import { Box, Button, Card, Paper, Typography } from '@mui/material';
 import React from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import { uniqueId } from 'lodash';
-
+import VideocamIcon from '@mui/icons-material/Videocam';
+import Image from 'next/image';
 interface IProps {
   values: any;
   item: any;
@@ -68,30 +69,102 @@ function Chapters({
             values?.lessons
               .filter((elem: any) => elem.chapterId === item.id)
               .map((lesson: any, i: any) => (
-                <Box mt={'10px'} mb={'10px'} key={lesson?.id}>
-                  <Button
-                    onClick={() => {
-                      // setFieldValue('activeLesson', i);
-                      const lessonIndex = values?.lessons.findIndex(
-                        (elem: any) => elem.id === lesson.id
-                      );
-                      lessonIndex !== -1 && setActiveLesson(lessonIndex);
-                      setActiveChapter(null);
-                    }}
-                  >
-                    <Typography textTransform={'capitalize'}>
-                      {!lesson?.type
-                        ? 'Lesson'
-                        : lesson?.video
-                        ? lesson?.video?.title
-                        : lesson?.pdf
-                        ? lesson?.pdf.title
-                        : lesson?.quiz
-                        ? lesson?.quiz?.title
-                        : 'Lesson'}
-                    </Typography>
-                  </Button>
-                </Box>
+                <Button
+                  sx={{
+                    border: '1px solid #CACCD6',
+                    marginTop: '10px',
+                    cursor: 'pointer',
+                    justifyContent: 'start'
+                  }}
+                  key={lesson?.id}
+                  onClick={() => {
+                    // setFieldValue('activeLesson', i);
+                    const lessonIndex = values?.lessons.findIndex(
+                      (elem: any) => elem.id === lesson.id
+                    );
+                    lessonIndex !== -1 && setActiveLesson(lessonIndex);
+                    setActiveChapter(null);
+                  }}
+                >
+                  <Card sx={{ background: 'transparent', width: '100%' }}>
+                    <Box
+                      display={'flex'}
+                      justifyContent={'start'}
+                      flexDirection={'column'}
+                      textAlign={'left'}
+                      mb={'10px'}
+                    >
+                      <Typography textTransform={'capitalize'}>
+                        {!lesson?.type
+                          ? 'Lesson'
+                          : lesson?.video
+                          ? lesson?.video?.title
+                          : lesson?.pdf
+                          ? lesson?.pdf.title
+                          : lesson?.quiz
+                          ? lesson?.quiz?.title
+                          : 'Lesson'}
+                      </Typography>
+                      <Box
+                        display={'flex'}
+                        justifyContent={'space-between'}
+                        mt={'10px'}
+                        width={'100%'}
+                      >
+                        {lesson?.type ? (
+                          <Image
+                            src={
+                              lesson?.type === 'video'
+                                ? '/images/video.svg'
+                                : lesson?.type === 'pdf'
+                                ? '/images/pdf.svg'
+                                : '/images/quiz.svg'
+                            }
+                            width={'25px'}
+                            height={'20px'}
+                            alt={'video'}
+                          />
+                        ) : (
+                          <div />
+                        )}
+                        {!lesson?.type ||
+                        (lesson?.type === 'video' &&
+                          !lesson?.video?.videoUrl) ||
+                        (lesson?.type === 'pdf' && !lesson?.pdf?.attachment) ||
+                        (lesson?.type === 'quiz' &&
+                          !lesson?.quiz?.questions[0]?.question?.length) ? (
+                          <Typography
+                            sx={{
+                              background: '#d83232',
+                              color: '#fff',
+                              padding: '2px',
+                              borderRadius: '4px',
+                              fontSize: '11px'
+                            }}
+                            textTransform={'capitalize'}
+                          >
+                            No content
+                          </Typography>
+                        ) : lesson?.isCreate ? (
+                          <Typography
+                            sx={{
+                              background: '#ff7e40',
+                              color: '#fff',
+                              padding: '2px',
+                              borderRadius: '4px',
+                              fontSize: '11px'
+                            }}
+                            textTransform={'capitalize'}
+                          >
+                            Draft
+                          </Typography>
+                        ) : (
+                          <div />
+                        )}
+                      </Box>
+                    </Box>
+                  </Card>
+                </Button>
               ))}
         </Box>
       </Card>
@@ -112,6 +185,8 @@ function Chapters({
                   isCreate: true
                 }
               ]);
+              setActiveLesson(values.lessons.length);
+              setActiveChapter(null);
             }}
           >
             ADD LESSON

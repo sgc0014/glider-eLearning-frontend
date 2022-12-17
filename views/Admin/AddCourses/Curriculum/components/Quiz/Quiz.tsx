@@ -75,7 +75,6 @@ function Quiz({
               component={TextField}
               name={`lessons.${activeLesson}.quiz.title`}
               fullWidth
-              placeholder="Select a video file "
             />
           </Grid>
         </Grid>

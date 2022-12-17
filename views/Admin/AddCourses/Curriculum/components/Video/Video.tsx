@@ -88,7 +88,6 @@ function Video({
               component={TextField}
               name={`lessons.${activeLesson}.video.title`}
               fullWidth
-              placeholder="Select a video file "
             />
           </Grid>
           <Grid item xs={12}>
