@@ -306,7 +306,7 @@ function Settings() {
                     </Grid>
                     <Grid item xs={12}>
                       <Upload
-                        url={values.image?.url}
+                        url={course?.image?.url}
                         imageView={true}
                         onComplete={({ preview, key }: any) => {
                           setFieldValue('imageUrl', key);

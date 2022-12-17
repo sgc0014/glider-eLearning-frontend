@@ -19,11 +19,12 @@ import CourseCard from './component/courseCard';
 import CustomDay from './component/DatePicker';
 import { useEffect, useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
-import { SessionTime } from 'constant';
+import { SessionTime, UserRole } from 'constant';
 import SearchIcon from '@mui/icons-material/Search';
 import { useMutation } from '@tanstack/react-query';
 import { fetchRecordedSession } from 'api/api';
 import { debounce } from 'lodash';
+import useFetchUsers from 'hooks/useUsersList';
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
   lineHeight: '29px',
@@ -53,9 +54,14 @@ export default function Courses() {
   const { fetchRecordedSessionSuccess } = useStoreActions(
     (actions: any) => actions.adminRecordedSession
   );
+
+  useFetchUsers({ role: UserRole.INSTRUCTOR });
+  const { instructors } = useStoreState((actions: any) => actions.users);
+
   const [date, setDate] = useState<Dayjs | null>(null);
   const [session, setSession] = useState(null);
   const [search, setSearch] = useState(null);
+  const [instructor, setInstructor] = useState(null);
 
   const start = date && date.startOf('week');
   const end = date && date.endOf('week');
@@ -66,7 +72,8 @@ export default function Courses() {
         dateFrom: start ? start?.format('YYYY-MM-DD') : undefined,
         dateTo: end ? end?.format('YYYY-MM-DD') : undefined,
         session: session ? session : undefined,
-        name: search ? search : undefined
+        name: search ? search : undefined,
+        instructor: instructor ? instructor : undefined
       });
     }
   });
@@ -130,7 +137,7 @@ export default function Courses() {
   }, 1000);
   useEffect(() => {
     runFilter();
-  }, [date, search, session, search]);
+  }, [date, search, session, search, instructor]);
 
   return (
     <Box>
@@ -148,32 +155,38 @@ export default function Courses() {
       >
         <Box display={'flex'} alignItems={'center'} gap={'17px'}>
           <Box>
-            <InputLabel id="demo-simple-select-label">Select Date</InputLabel>
+            <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
+              Select Date
+            </InputLabel>
             <FormControl fullWidth>
               <CustomDay value={date} setValue={setDate} />
             </FormControl>
           </Box>
-          {/* <Box>
-            <InputLabel id="demo-simple-select-label">
+          <Box>
+            <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
               Select Instructors
             </InputLabel>
             <FormControl fullWidth>
               <StyledSelect
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
-                value={10}
-                onChange={() => {}}
+                value={instructor}
+                onChange={(e: any) => {
+                  setInstructor(e.target.value);
+                }}
                 sx={{ width: '240px', height: '51px' }}
                 MenuProps={MenuProps}
               >
-                <MenuItem value={10}>All type</MenuItem>
-                <MenuItem value={20}>Twenty</MenuItem>
-                <MenuItem value={30}>Thirty</MenuItem>
+                {instructors.map((user: any) => (
+                  <MenuItem key={user?.id} value={user?.id}>
+                    {user?.name}
+                  </MenuItem>
+                ))}
               </StyledSelect>
             </FormControl>
-          </Box> */}
+          </Box>
           <Box>
-            <InputLabel id="demo-simple-select-label">
+            <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
               Select Session Time
             </InputLabel>
             <FormControl fullWidth>
@@ -198,7 +211,9 @@ export default function Courses() {
           </Box>
         </Box>
         <Box>
-          <InputLabel id="demo-simple-select-label">Search Course</InputLabel>
+          <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
+            Search Course
+          </InputLabel>
           <TextField
             placeholder="Search"
             InputProps={{

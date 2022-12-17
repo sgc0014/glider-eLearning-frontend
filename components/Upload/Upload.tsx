@@ -71,7 +71,7 @@ function Upload({
   const [preview, setPreview] = useState('');
 
   useEffect(() => {
-    if (!isEmpty(url) && url.includes('s3.ap-southeast-1.amazonaws')) {
+    if (!isEmpty(url) && url.includes('https')) {
       setPreview(url);
     }
   }, [url]);

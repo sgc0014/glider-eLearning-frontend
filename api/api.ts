@@ -50,7 +50,8 @@ export const fetchRecordedSession = async (params?: any) => {
     session: params?.session ?? undefined,
     dateFrom: params?.dateFrom ?? undefined,
     dateTo: params?.dateTo ?? undefined,
-    name: params?.name ?? undefined
+    name: params?.name ?? undefined,
+    instructor: params?.instructor ?? undefined
   };
   const { data } = await instance.get('/recorded-session/list', {
     params: query
