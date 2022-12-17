@@ -40,6 +40,12 @@ const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
   lineHeight: '14px',
   fontWeight: '400'
 }));
+const StyledTypo5 = styled(Typography)<TypographyProps>(({ theme }) => ({
+  fontSize: '19px',
+  lineHeight: '19px',
+  fontWeight: '400',
+  color: '#5D5D5D'
+}));
 function QuizResult({ quiz, resetQuiz }: any) {
   const [rightAnswer, setRightAnswer] = useState(0);
   React.useEffect(() => {
@@ -158,6 +164,9 @@ Your score
                     </Box>
                   </Box>
                 ))}
+              <Box>
+                <StyledTypo5>{question?.explanation ?? ''}</StyledTypo5>
+              </Box>
             </Box>
           ))}
       </Box>
