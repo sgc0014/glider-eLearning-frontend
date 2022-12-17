@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 
@@ -96,7 +96,7 @@ function AddRecordedSession() {
   const mutation: any = useMutation({
     mutationFn: (params: any) => {
       delete params?.instructors;
-      if (!isEmpty(recordedSession)) {
+      if (!isEmpty(recordedSession && id)) {
         return updateRecordedSession({ ...params, id: recordedSession?.id });
       }
       return createRecordedSession(params);
@@ -155,7 +155,7 @@ function AddRecordedSession() {
   return (
     <Fragment>
       <Formik
-        enableReinitialize
+        enableReinitialize={id ? true : false}
         initialValues={{
           title: recordedSession?.title ?? '',
           fileName: '',
@@ -226,7 +226,7 @@ function AddRecordedSession() {
         }: FormikProps<any>) => {
           const handleUpload = ({ preview, key, fileName }: any) => {
             setFieldValue(
-              `l.attachment`,
+              `attachments`,
               JSON.stringify([
                 {
                   filename: fileName ?? 'name',
@@ -240,7 +240,8 @@ function AddRecordedSession() {
             values.attachment && typeof values.attachment === 'string'
               ? JSON.parse(values.attachment)
               : values.attachment;
-          console.log('parsedAttachment', parsedAttachment);
+          console.log('parsedAttachment', parsedAttachment,values);
+
           return (
             <Wrapper submitForm={submitForm}>
               <Card>

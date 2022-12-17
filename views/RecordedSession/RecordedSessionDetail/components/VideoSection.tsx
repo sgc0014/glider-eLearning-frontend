@@ -21,11 +21,7 @@ import { useRouter } from 'next/router';
 import React, { Fragment } from 'react';
 import ReactPlayer from 'react-player';
 
-const StyledBox1 = styled(Box)<BoxProps>(({ theme }) => ({
-  [theme.breakpoints.down(768)]: {
-    display: 'none'
-  }
-}));
+const StyledBox1 = styled(Box)<BoxProps>(({ theme }) => ({}));
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -54,7 +50,11 @@ const StyledTab = styled(Tab)<TabProps>(({ theme }) => ({
   fontSize: '15px',
   lineHeight: '18.29px',
   fontWeight: 700,
-  padding: '44px'
+  padding: '44px',
+  [theme.breakpoints.down(768)]: {
+    padding: '14px',
+    fontSize: '13px'
+  }
 }));
 const StyledTextField = styled(TextField)<TextFieldProps>(({ theme }) => ({
   background: '#FAFBFC',
@@ -119,6 +119,12 @@ function VideoSection() {
       message: 'Note saved.'
     });
   };
+
+  const parsedAttachment =
+    course?.attachments && typeof course?.attachments === 'string'
+      ? JSON.parse(course?.attachments)
+      : course?.attachments;
+  console.log('parsedAttachments', parsedAttachment);
   return (
     <Fragment>
       <Box
@@ -208,12 +214,9 @@ function VideoSection() {
               variant="scrollable"
             >
               <StyledTab label="Lecture Notes" />
-              {!isEmpty(course?.instructors) && (
-                <StyledTab label="About Instructor" />
-              )}
-              {!isEmpty(course?.attachment) && (
-                <StyledTab label="Lecture Handouts" />
-              )}
+
+              <StyledTab label="About Instructor" />
+              <StyledTab label="Lecture Handouts" />
             </Tabs>
           </Box>
           <TabPanel value={value} index={0}>
@@ -253,10 +256,12 @@ function VideoSection() {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            {course?.attachment && (
-              <Link href={course?.attachment} passHref>
+            {parsedAttachment && (
+              <Link href={parsedAttachment[0]?.url} passHref>
                 <a target="_blank" rel="noopener noreferrer">
-                  <Button>{course?.attachment}</Button>
+                  <Button>
+                    {parsedAttachment[0]?.filename ?? 'Download Lecture Notes'}
+                  </Button>
                 </a>
               </Link>
             )}
