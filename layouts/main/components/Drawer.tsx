@@ -86,7 +86,7 @@ const AppBar = styled(MuiAppBar, {
   [theme.breakpoints.down(768)]: {
     backgroundColor: theme.palette.primary.main,
     borderRadius: '0 0 20px 20px',
-    height: '180px'
+    height: 'auto'
   }
 
   // ...(open && {
@@ -263,6 +263,7 @@ export default function MiniDrawer() {
                 width={'100%'}
                 display={'flex'}
                 justifyContent={'space-around'}
+                flexWrap={'wrap'}
               >
                 <List style={{ display: 'flex' }}>
                   {tabsList
@@ -280,7 +281,7 @@ export default function MiniDrawer() {
                             <ListItemIcon
                               sx={{
                                 minWidth: 0,
-                                mr: open ? 3 : 'auto',
+                                mr: '5px',
                                 justifyContent: 'center'
                               }}
                             >
@@ -370,23 +371,6 @@ export default function MiniDrawer() {
                   </Popover>
                 </Box>
               </Box>
-              <OutlinedInput
-                id="outlined-adornment-password"
-                type={'text'}
-                value={''}
-                onChange={() => {}}
-                endAdornment={
-                  <InputAdornment position="end">
-                    <Image
-                      src={'/images/topbar/search.svg'}
-                      width={'19px'}
-                      height={'19px'}
-                      alt={'image'}
-                    />
-                  </InputAdornment>
-                }
-                placeholder={'search here for health Tips, Lectures & Courses'}
-              />
             </Box>
           ) : (
             <Box

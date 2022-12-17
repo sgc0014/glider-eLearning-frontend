@@ -194,11 +194,15 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
                   Prev
                 </Button>
               )}
-              {currentQuestionIndex !== quiz?.questions?.length && (
-                <Button onClick={handleNextQuestion} variant="contained">
-                  Next
-                </Button>
-              )}
+
+              {currentQuestion?.userAnswer &&
+                currentQuestionIndex !== quiz?.questions?.length && (
+                  <Button onClick={handleNextQuestion} variant="contained">
+                    {currentQuestionIndex + 1 === quiz?.questions?.length
+                      ? 'Submit'
+                      : 'Next'}
+                  </Button>
+                )}
             </Box>
           </Container>
         ) : (

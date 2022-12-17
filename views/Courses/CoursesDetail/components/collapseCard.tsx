@@ -42,8 +42,24 @@ const StyledTypo6 = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 const StyledBox = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'collapse'
-})<any>(({ theme, collapse }) => ({
-  background: 'transparent',
+})<any>(({ theme, collapse, active }) => ({
+  background: active ? theme.palette.primary.main : 'transparent',
+  ...(active && {
+    '& > span >svg': {
+      fill: '#fff'
+    },
+    '& > span ': {
+      color: theme.palette.primary.main
+    },
+    '& >div >p': {
+      color: '#fff',
+      opacity: 1
+    },
+    '& >div>div >p': {
+      color: '#fff',
+      opacity: 0.8
+    }
+  }),
   '&:hover': {
     background: theme.palette.primary.main,
     cursor: 'pointer',
@@ -127,6 +143,7 @@ export const Chapter = ({
       alignItems={'start'}
       gap={'23px'}
       p={'18px'}
+      active={lesson?.id === selectedLessons?.id}
       onClick={() => {
         if (lesson.type === 'video') {
           setSelectedLessons(lesson);

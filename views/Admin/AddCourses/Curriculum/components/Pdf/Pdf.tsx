@@ -78,7 +78,6 @@ function Pdf({
               component={TextField}
               name={`lessons.${activeLesson}.pdf.title`}
               fullWidth
-              placeholder="Select a video file "
             />
           </Grid>
           {/* <Grid item xs={12}>

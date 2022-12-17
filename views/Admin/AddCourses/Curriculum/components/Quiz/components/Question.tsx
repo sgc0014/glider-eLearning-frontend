@@ -6,17 +6,18 @@ import {
   FormGroup,
   FormLabel,
   Grid,
+  IconButton,
   MenuItem,
-  styled,
   Typography,
-  TypographyProps
+  TypographyProps,
+  styled
 } from '@mui/material';
+import { Box } from '@mui/system';
 import { QuestionType } from 'constant';
-import { FastField, Field, FieldArray, FieldArrayRenderProps } from 'formik';
-import { CheckboxWithLabel, Select, TextField } from 'formik-mui';
-import usePrevious from 'hooks/usePrevious';
-import { random, uniqueId } from 'lodash';
+import { Field, FieldArray, FieldArrayRenderProps } from 'formik';
+import { Select, TextField } from 'formik-mui';
 import React, { Fragment, useEffect } from 'react';
+import DeleteIcon from '@mui/icons-material/Delete';
 
 const StyledTitle = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '18px',
@@ -38,13 +39,15 @@ const Question = ({
   question,
   activeLesson,
   activeQuestion,
-  setFieldValue
+  setFieldValue,
+  deleteQuestion
 }: {
   values: any;
   question: any;
   activeLesson: any;
   activeQuestion: any;
   setFieldValue: any;
+  deleteQuestion: any;
 }) => {
   let formQuestion =
     values.lessons[activeLesson].quiz.questions[activeQuestion];
@@ -56,12 +59,23 @@ const Question = ({
       isCorrect: false
     });
   };
-  
+
   return (
     <Card sx={{ marginTop: '20px' }}>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid item xs={6}>
           <StyledTitle>Question {activeQuestion + 1}</StyledTitle>
+        </Grid>
+        <Grid item xs={6}>
+          <Box display={'flex'} justifyContent={'end'}>
+            <IconButton
+              onClick={() => {
+                deleteQuestion(activeQuestion);
+              }}
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Box>
         </Grid>
         <Grid item xs={12}>
           <WrappedField
@@ -112,6 +126,12 @@ const Question = ({
                     activeAnswer={index}
                     values={values}
                     setFieldValue={setFieldValue}
+                    questionTypeChange={
+                      values.lessons[activeLesson].quiz.questions[
+                        activeQuestion
+                      ].type
+                    }
+                    arrayHelpers={arrayHelpers}
                   />
                 ))}
                 <Button
@@ -124,6 +144,24 @@ const Question = ({
             )}
           />
         </Grid>
+        <Grid item xs={12}>
+          <FormLabel>
+            <StyledTypo1>Explanation </StyledTypo1>
+          </FormLabel>
+          <WrappedField
+            component={TextField}
+            name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.explanation`}
+            fullWidth
+            placeholder="Type Something"
+            multiline
+            minRows={4}
+            setFieldValue={setFieldValue}
+            formikValue={
+              values.lessons[activeLesson].quiz.questions[activeQuestion]
+                .explanation
+            }
+          />
+        </Grid>
       </Grid>
     </Card>
   );
@@ -134,7 +172,9 @@ export const Answer = ({
   activeQuestion,
   activeAnswer,
   values,
-  setFieldValue
+  setFieldValue,
+  questionTypeChange,
+  arrayHelpers
 }: any) => {
   let formAnswer =
     values.lessons[activeLesson].quiz.questions[activeQuestion].answers[
@@ -143,12 +183,36 @@ export const Answer = ({
   let formQuestion =
     values.lessons[activeLesson].quiz.questions[activeQuestion];
 
+  useEffect(() => {
+    setFieldValue(
+      `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+      false
+    );
+  }, [questionTypeChange]);
+
+  const handleDeleteChoice = (helper: FieldArrayRenderProps, index: any) => {
+    helper.remove(index);
+  };
+
   return (
     <Grid container>
-      <Grid item xs={12}>
+      <Grid item xs={6}>
         <FormLabel>
           <StyledTypo1>Choice {activeAnswer + 1} </StyledTypo1>
         </FormLabel>
+      </Grid>
+      <Grid item xs={6}>
+        <Box display={'flex'} justifyContent={'end'}>
+          <IconButton
+            onClick={() => {
+              handleDeleteChoice(arrayHelpers, activeAnswer);
+            }}
+          >
+            <DeleteIcon />
+          </IconButton>
+        </Box>
+      </Grid>
+      <Grid item xs={12}>
         <WrappedField
           component={TextField}
           name={`lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.text`}

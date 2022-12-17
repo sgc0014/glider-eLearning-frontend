@@ -170,45 +170,7 @@ export default function Courses() {
         <VideoSection />
       </Box>
 
-      <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
-        <Box sx={{ width: '100%' }}>
-          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-            <Tabs
-              value={value}
-              onChange={handleChange}
-              aria-label="basic tabs example"
-            >
-              <StyledTab label="Item One" />
-              <StyledTab label="Item Two" />
-              <StyledTab label="Item Three" />
-            </Tabs>
-          </Box>
-          <TabPanel value={value} index={0}>
-            <StyledTextField
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              fullWidth
-              multiline
-              minRows={10}
-            />
-            <Box mt={'50px'}>
-              <Button
-                variant="contained"
-                sx={{ borderRadius: '6px', padding: '14px 40px' }}
-                onClick={handleSaveNotes}
-              >
-                Save Notes
-              </Button>
-            </Box>
-          </TabPanel>
-          <TabPanel value={value} index={1}>
-            Item Two
-          </TabPanel>
-          <TabPanel value={value} index={2}>
-            Item Three
-          </TabPanel>
-        </Box>
-      </StyledBox2>
+     
     </NewWrapper>
   );
 }
