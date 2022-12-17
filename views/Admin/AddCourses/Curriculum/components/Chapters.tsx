@@ -11,6 +11,7 @@ interface IProps {
   index: any;
   setActiveLesson: any;
   setFieldValue: any;
+  setActiveLessonType: any;
 }
 function Chapters({
   values,
@@ -18,7 +19,8 @@ function Chapters({
   setActiveChapter,
   index,
   setActiveLesson,
-  setFieldValue
+  setFieldValue,
+  setActiveLessonType
 }: IProps) {
   const chapterRef: any = React.useRef(null);
   const [initialLoad, setInitialLoad] = React.useState(false);
@@ -83,6 +85,7 @@ function Chapters({
                       (elem: any) => elem.id === lesson.id
                     );
                     lessonIndex !== -1 && setActiveLesson(lessonIndex);
+                    setActiveLessonType(values?.lessons[lessonIndex]?.type);
                     setActiveChapter(null);
                   }}
                 >

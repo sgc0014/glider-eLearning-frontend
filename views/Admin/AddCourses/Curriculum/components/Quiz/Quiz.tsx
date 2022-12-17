@@ -1,23 +1,16 @@
 import {
-  Box,
   Button,
   Card,
-  Checkbox,
-  FormControlLabel,
-  FormGroup,
   FormLabel,
   Grid,
-  styled,
-  TextField as MuiTextfield,
   Typography,
-  TypographyProps
+  TypographyProps,
+  styled
 } from '@mui/material';
-import Upload from 'components/Upload';
 import { QuestionType } from 'constant';
 import { Field, FieldArray, FieldArrayRenderProps } from 'formik';
 import { TextField } from 'formik-mui';
-import { random, uniqueId } from 'lodash';
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import Wrapper from '../Wrapper';
 import Question from './components/Question';
 
@@ -52,7 +45,8 @@ function Quiz({
       quizId: values.lessons[activeLesson].quiz.id,
       order: values.lessons[activeLesson].quiz.questions.length + 1,
       type: QuestionType.SINGLE,
-      answers: []
+      answers: [],
+      explanation: ''
     });
   };
   const handleDeleteQuestion = (helper: FieldArrayRenderProps, index: any) => {
@@ -79,10 +73,7 @@ function Quiz({
           </Grid>
         </Grid>
       </Card>
-      {console.log(
-        'values.lessons[activeLesson].quiz.questions',
-        values.lessons[activeLesson].quiz.questions
-      )}
+
       <FieldArray
         name={`lessons.${activeLesson}.quiz.questions`}
         render={(arrayHelpers) => (

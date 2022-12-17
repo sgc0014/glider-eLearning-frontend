@@ -118,6 +118,34 @@ function Curriculum() {
 
   const [activeChapter, setActiveChapter] = React.useState<number | null>(0);
   const [activeLesson, setActiveLesson] = React.useState<number | null>(0);
+  const [activeLessonType, setActiveLessonType] = React.useState<any>(null);
+
+  const validation =
+    activeLessonType && activeLessonType === 'quiz'
+      ? Yup.object()
+          .shape({
+            questions: Yup.array().of(
+              Yup.object().shape({
+                question: Yup.string()
+                  .required('Question is required')
+                  .max(160, 'Maximum 160 characters allowed'),
+                answers: Yup.array().of(
+                  Yup.object().shape({
+                    text: Yup.string().required('Answer is required')
+                  })
+                ),
+                explanation: Yup.string().required('Explanation is required')
+              })
+            )
+          })
+          .nullable()
+      : Yup.object().shape({}).nullable();
+  console.log(
+    'activeLesson',
+    activeLesson,
+    activeLessonType,
+    activeLessonType && activeLessonType === 'quiz'
+  );
 
   return (
     <Formik
@@ -139,6 +167,11 @@ function Curriculum() {
             title: Yup.string()
               .required('Title is required')
               .max(160, 'Maximum 160 characters allowed')
+          })
+        ),
+        lessons: Yup.array().of(
+          Yup.object().shape({
+            quiz: validation
           })
         )
       })}
@@ -336,6 +369,7 @@ function Curriculum() {
                             index={index}
                             setActiveLesson={setActiveLesson}
                             setFieldValue={setFieldValue}
+                            setActiveLessonType={setActiveLessonType}
                           />
                         ))}
                       </Box>

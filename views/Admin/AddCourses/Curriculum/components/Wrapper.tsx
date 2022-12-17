@@ -56,6 +56,7 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
           <Field>
             {({ form }: any) => (
               <Button
+                type={'submit'}
                 onClick={() => {
                   submitForm();
                 }}
