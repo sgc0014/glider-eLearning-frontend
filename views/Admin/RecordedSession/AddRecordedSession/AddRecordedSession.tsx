@@ -41,6 +41,7 @@ import useFetchAdminRecordedSessionDetails from 'hooks/useFetchAdminRecordedSess
 import useFetchUsers from 'hooks/useUsersList';
 
 import Wrapper from './Wrapper';
+import * as Yup from 'yup';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -150,16 +151,7 @@ function AddRecordedSession() {
       value: 'Night'
     }
   ];
-  {
-    console.log(
-      'sdsd',
-      recordedSession?.instructors
-        ? instructors.find(
-            (el: any) => el?.id === recordedSession?.instructorId
-          )
-        : ''
-    );
-  }
+
   return (
     <Fragment>
       <Formik
@@ -172,10 +164,8 @@ function AddRecordedSession() {
                 (el: any) => el?.id === recordedSession?.instructorId
               )
             : '' ?? '',
-          // imageUrl: recordedSession?.imageUrl ?? '',
           videoUrl: recordedSession?.videoUrl ?? '',
 
-          // preview: '',
           sessionTime: {
             name: SessionTime.MORNING,
             title: '5 - 12 AM',
@@ -185,18 +175,15 @@ function AddRecordedSession() {
           description: recordedSession?.description ?? '',
           attachments: recordedSession?.attachments ?? ''
         }}
-        // validationSchema={Yup.object({
-        //   title: Yup.string()
-        //     .required('Title is required')
-        //     .max(160, 'Maximum 160 characters allowed'),
-        //   // instructors: Yup.string()
-        //   //   .required('Instructor is required')
-        //   //   .max(160, 'Maximum 160 characters allowed'),
-        //   imageUrl: Yup.string(),
-        //   description: Yup.string()
-        //     .required('Description is required')
-        //     .max(160, 'Maximum 160 characters allowed')
-        // })}
+        validationSchema={Yup.object({
+          title: Yup.string()
+            .required('Title is required')
+            .max(160, 'Maximum 160 characters allowed'),
+          description: Yup.string(),
+          postedDate: Yup.string()
+            .required('Date is required')
+            .max(160, 'Maximum 160 characters allowed')
+        })}
         onSubmit={async (values: any, { resetForm }) => {
           try {
             console.log(values);
@@ -237,10 +224,23 @@ function AddRecordedSession() {
           setFieldValue,
           submitForm
         }: FormikProps<any>) => {
-          const handleUpload = ({ preview, key }: any) => {
-            setFieldValue('attachments', key);
+          const handleUpload = ({ preview, key, fileName }: any) => {
+            setFieldValue(
+              `l.attachment`,
+              JSON.stringify([
+                {
+                  filename: fileName ?? 'name',
+                  filePath: key,
+                  url: preview
+                }
+              ])
+            );
           };
-          console.log(values);
+          const parsedAttachment =
+            values.attachment && typeof values.attachment === 'string'
+              ? JSON.parse(values.attachment)
+              : values.attachment;
+          console.log('parsedAttachment', parsedAttachment);
           return (
             <Wrapper submitForm={submitForm}>
               <Card>
@@ -288,12 +288,12 @@ function AddRecordedSession() {
                   {/* <Grid item xs={12}>
                     <Upload type="video" />
                   </Grid> */}
-                  {/* {values.attachments && (
+                  {parsedAttachment && !!parsedAttachment.length && (
                     <Grid item xs={12}>
-                      <Link href={values?.attachments} passHref>
+                      <Link href={parsedAttachment[0]?.url} passHref>
                         <a target="_blank" rel="noopener noreferrer">
                           <Button>
-                            {values.attachment ?? 'Download Notes'}
+                            {parsedAttachment[0].filename ?? 'Download PDF'}
                           </Button>
                         </a>
                       </Link>
@@ -308,7 +308,7 @@ function AddRecordedSession() {
                       onComplete={handleUpload}
                       title={'Lecture handouts'}
                     />
-                  </Grid> */}
+                  </Grid>
                   <Grid item xs={6}>
                     <Field
                       name="sessionTime"

@@ -1,7 +1,10 @@
 import {
+  FormControl,
+  InputLabel,
   MenuItem,
   Select,
   SelectProps,
+  TextField,
   Typography,
   TypographyProps
 } from '@mui/material';
@@ -23,6 +26,16 @@ const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
   borderRadius: '6px'
 }));
 
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
 export default function Courses() {
   useFetchAdminRecordedSession({ isAdmin: true });
   const { recordedSessions } = useStoreState(
@@ -37,18 +50,66 @@ export default function Courses() {
         justifyContent={'space-between'}
         mb={'46px'}
       >
-        <StyledTypo>Glider Online courses</StyledTypo>
-        <StyledSelect
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
-          value={10}
-          onChange={() => {}}
-          sx={{ width: '240px', height: '51px' }}
-        >
-          <MenuItem value={10}>All type</MenuItem>
-          <MenuItem value={20}>Twenty</MenuItem>
-          <MenuItem value={30}>Thirty</MenuItem>
-        </StyledSelect>
+        <StyledTypo>Glider recorded sessions</StyledTypo>
+      </Box>
+      <Box
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+        mb={'46px'}
+      >
+        <Box display={'flex'} alignItems={'center'} gap={'17px'}>
+          <FormControl fullWidth>
+            <InputLabel id="demo-simple-select-label">Select date</InputLabel>
+            <StyledSelect
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={10}
+              onChange={() => {}}
+              sx={{ width: '240px', height: '51px' }}
+              MenuProps={MenuProps}
+            >
+              <MenuItem value={10}>All type</MenuItem>
+              <MenuItem value={20}>Twenty</MenuItem>
+              <MenuItem value={30}>Thirty</MenuItem>
+            </StyledSelect>
+          </FormControl>
+          <FormControl fullWidth>
+            <InputLabel id="demo-simple-select-label">
+              Select Instructors
+            </InputLabel>
+            <StyledSelect
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={10}
+              onChange={() => {}}
+              sx={{ width: '240px', height: '51px' }}
+              MenuProps={MenuProps}
+            >
+              <MenuItem value={10}>All type</MenuItem>
+              <MenuItem value={20}>Twenty</MenuItem>
+              <MenuItem value={30}>Thirty</MenuItem>
+            </StyledSelect>
+          </FormControl>
+          <FormControl fullWidth>
+            <InputLabel id="demo-simple-select-label">
+              Select Session Time
+            </InputLabel>
+            <StyledSelect
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={10}
+              onChange={() => {}}
+              sx={{ width: '240px', height: '51px' }}
+              MenuProps={MenuProps}
+            >
+              <MenuItem value={10}>All type</MenuItem>
+              <MenuItem value={20}>Twenty</MenuItem>
+              <MenuItem value={30}>Thirty</MenuItem>
+            </StyledSelect>
+          </FormControl>
+        </Box>
+        <TextField placeholder="Search" />
       </Box>
       <CardList card={CourseCard} list={recordedSessions} />
     </Box>
