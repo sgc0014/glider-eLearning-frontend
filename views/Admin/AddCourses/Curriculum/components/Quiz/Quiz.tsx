@@ -55,13 +55,15 @@ function Quiz({
       answers: []
     });
   };
+  const handleDeleteQuestion = (helper: FieldArrayRenderProps, index: any) => {
+    helper.remove(index);
+  };
   return (
     <Wrapper
       submitForm={submitForm}
       values={values}
       handleDelete={() => handleDelete(values.lessons[activeLesson])}
       title={values.lessons[activeLesson].quiz.title ?? 'New lesson'}
-
     >
       <Card>
         <Grid container spacing={2}>
@@ -96,6 +98,9 @@ function Quiz({
                     activeLesson={activeLesson}
                     activeQuestion={index}
                     setFieldValue={setFieldValue}
+                    deleteQuestion={(id: any) => {
+                      handleDeleteQuestion(arrayHelpers, id);
+                    }}
                   />
                 )
               )}
@@ -103,6 +108,7 @@ function Quiz({
             <Button
               onClick={() => handleAddQuestion(arrayHelpers)}
               variant="contained"
+              sx={{ marginTop: '15px' }}
             >
               Add Question
             </Button>
