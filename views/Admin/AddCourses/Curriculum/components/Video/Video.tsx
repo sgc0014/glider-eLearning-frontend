@@ -14,7 +14,8 @@ import {
   styled,
   TextField as MuiTextfield,
   Typography,
-  TypographyProps
+  TypographyProps,
+  IconButton
 } from '@mui/material';
 import Upload from 'components/Upload';
 import { Field } from 'formik';
@@ -23,6 +24,8 @@ import React, { useState } from 'react';
 import Wrapper from '../Wrapper';
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Close from '@mui/icons-material/Close';
+
 import Link from 'next/link';
 import { isArray } from 'lodash';
 
@@ -50,27 +53,39 @@ function Video({
   activeLesson: any;
   setFieldValue: any;
 }) {
-  const handleUpload = ({ preview, key, fileName }: any) => {
+  const handleUpload = (multipleUrl: any) => {
+    let newUrl = multipleUrl.map((obj: any) => {
+      return {
+        filename: obj?.fileName,
+        filePath: obj?.key,
+        url: obj?.preview
+      };
+    });
+
     setFieldValue(
       `lessons.${activeLesson}.video.attachment`,
-      JSON.stringify([
-        {
-          filename: fileName ?? 'name',
-          filePath: key,
-          url: preview
-        }
-      ])
+      values.lessons[activeLesson].video?.attachment
+        ? JSON.stringify([
+            ...JSON.parse(values.lessons[activeLesson].video?.attachment),
+            newUrl
+          ])
+        : JSON.stringify(newUrl)
     );
-    setFieldValue(`lessons.${activeLesson}.video.preview`, preview);
-    setFieldValue(`lessons.${activeLesson}.video.fileName`, fileName ?? 'name');
   };
 
-  const parsedAttachment =
+  let parsedAttachment =
     values.lessons[activeLesson]?.video?.attachment &&
     typeof values.lessons[activeLesson]?.video?.attachment === 'string'
       ? JSON.parse(values.lessons[activeLesson]?.video?.attachment)
       : values.lessons[activeLesson]?.video?.attachment;
-  console.log('parsedAttachment', parsedAttachment);
+
+  const handledelPdf = (index: any) => {
+    parsedAttachment.splice(index, 1);
+    setFieldValue(
+      `lessons.${activeLesson}.video.attachment`,
+      JSON.stringify(parsedAttachment)
+    );
+  };
   return (
     <Wrapper
       submitForm={submitForm}
@@ -129,23 +144,33 @@ function Video({
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
-                {parsedAttachment && !!parsedAttachment.length && (
-                  <Grid item xs={12}>
-                    <Link href={parsedAttachment[0]?.url} passHref>
-                      <a target="_blank" rel="noopener noreferrer">
-                        <Button>
-                          {parsedAttachment[0].filename ?? 'Download PDF'}
-                        </Button>
-                      </a>
-                    </Link>
-                  </Grid>
-                )}
+                {parsedAttachment &&
+                  !!parsedAttachment.length &&
+                  parsedAttachment.map((attachment: any, index: any) => (
+                    <Grid key={attachment?.url} container item xs={12}>
+                      <Grid key={attachment?.url} item xs={6}>
+                        <Link href={attachment?.url} passHref>
+                          <a target="_blank" rel="noopener noreferrer">
+                            <Button>
+                              {attachment.filename ?? 'Download PDF'}
+                            </Button>
+                          </a>
+                        </Link>
+                      </Grid>
+                      <Grid key={attachment?.url} item xs={6}>
+                        <IconButton onClick={() => handledelPdf(index)}>
+                          <Close />
+                        </IconButton>
+                      </Grid>
+                    </Grid>
+                  ))}
                 <Upload
                   type="pdf"
                   infoText="You can upload files with the extension: pdf"
                   quickInfo=""
                   fileType="application/pdf"
                   onComplete={handleUpload}
+                  multiple={true}
                 />
               </AccordionDetails>
             </Accordion>

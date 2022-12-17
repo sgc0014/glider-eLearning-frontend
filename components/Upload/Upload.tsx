@@ -50,6 +50,7 @@ interface IProps {
   onComplete?: any;
   imageView?: any;
   url?: any;
+  multiple?: any;
 }
 function Upload({
   title,
@@ -61,7 +62,8 @@ function Upload({
   id,
   onComplete,
   imageView = false,
-  url
+  url,
+  multiple = false
 }: IProps) {
   const inputRef: any = React.useRef();
 
@@ -78,22 +80,47 @@ function Upload({
 
   const handleChange = async (e: any) => {
     const file = e.target.files[0];
-    if (file) {
-      if (imageView) {
-        const imgUrl = URL.createObjectURL(file);
-        console.log(imgUrl);
-        setPreview(imgUrl);
-      }
-      const { preview, key, fileName } = await uploadFile(file, setProgress);
-      console.log('url', { preview, key, fileName });
+    console.log(e.target.files);
+    if (multiple) {
+      const multipleFiles = e.target.files;
+      let multipleUrl = [];
+      setProgress(0);
+      for (let index = 0; index < multipleFiles.length; index++) {
+        const element = multipleFiles[index];
+        let part = 100 / multipleFiles.length;
+        setProgress((prev) => prev + part);
 
-      onComplete({ preview, key, fileName });
+        const { preview, key, fileName } = await uploadFile(
+          element,
+          () => {},
+          true
+        );
+        multipleUrl.push({ preview, key, fileName });
+      }
+      openAlert({
+        severity: 'success',
+        message: 'File uploaded.'
+      });
+      onComplete(multipleUrl);
+    } else {
+      if (file) {
+        if (imageView) {
+          const imgUrl = URL.createObjectURL(file);
+          console.log(imgUrl);
+          setPreview(imgUrl);
+        }
+        const { preview, key, fileName } = await uploadFile(file, setProgress);
+        console.log('url', { preview, key, fileName });
+
+        onComplete({ preview, key, fileName });
+      }
     }
   };
 
   async function uploadFile(
     file: File,
-    onProgress: (percentage: number) => void
+    onProgress: (percentage: number) => void,
+    noAlert?: any
   ) {
     try {
       let key = null;
@@ -116,10 +143,13 @@ function Upload({
       });
 
       onProgress(100);
-      openAlert({
-        severity: 'success',
-        message: imageView ? 'Image uploaded.' : 'File uploaded.'
-      });
+      if (!noAlert) {
+        openAlert({
+          severity: 'success',
+          message: imageView ? 'Image uploaded.' : 'File uploaded.'
+        });
+      }
+
       return { preview: url, key: data.fileName, fileName: file.name };
     } catch (err) {
       console.error('error received>>>', err);
@@ -141,6 +171,7 @@ function Upload({
           type={'file'}
           accept={fileType ?? 'video/*,image/*'}
           onChange={handleChange}
+          multiple={multiple}
         />
         <div>
           {imageView ? (

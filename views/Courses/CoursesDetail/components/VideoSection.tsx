@@ -266,15 +266,19 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            {parsedAttachment && (
-              <Link href={parsedAttachment[0]?.url} passHref>
-                <a target="_blank" rel="noopener noreferrer">
-                  <Button>
-                    {parsedAttachment[0]?.filename ?? 'Download Lecture Notes'}
-                  </Button>
-                </a>
-              </Link>
-            )}
+            <Box display={'flex'} flexDirection={'column'} gap={'10px'}>
+              {parsedAttachment &&
+                parsedAttachment.map((attachment: any, index: any) => (
+                  <Link key={index} href={attachment[index]?.url} passHref>
+                    <a target="_blank" rel="noopener noreferrer">
+                      <Button>
+                        {attachment[index]?.filename ??
+                          'Download Lecture Notes'}
+                      </Button>
+                    </a>
+                  </Link>
+                ))}
+            </Box>
           </TabPanel>
         </Box>
       </StyledBox1>
