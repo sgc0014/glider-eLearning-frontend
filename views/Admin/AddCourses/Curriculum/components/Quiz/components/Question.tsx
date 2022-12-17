@@ -56,7 +56,7 @@ const Question = ({
       isCorrect: false
     });
   };
-  
+
   return (
     <Card sx={{ marginTop: '20px' }}>
       <Grid container spacing={2}>
@@ -112,6 +112,11 @@ const Question = ({
                     activeAnswer={index}
                     values={values}
                     setFieldValue={setFieldValue}
+                    questionTypeChange={
+                      values.lessons[activeLesson].quiz.questions[
+                        activeQuestion
+                      ].type
+                    }
                   />
                 ))}
                 <Button
@@ -134,7 +139,8 @@ export const Answer = ({
   activeQuestion,
   activeAnswer,
   values,
-  setFieldValue
+  setFieldValue,
+  questionTypeChange
 }: any) => {
   let formAnswer =
     values.lessons[activeLesson].quiz.questions[activeQuestion].answers[
@@ -142,6 +148,13 @@ export const Answer = ({
     ].isCorrect;
   let formQuestion =
     values.lessons[activeLesson].quiz.questions[activeQuestion];
+
+  useEffect(() => {
+    setFieldValue(
+      `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+      false
+    );
+  }, [questionTypeChange]);
 
   return (
     <Grid container>
