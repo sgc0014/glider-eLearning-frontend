@@ -16,7 +16,8 @@ import {
   TextField as MuiTextField,
   AutocompleteRenderInputParams,
   Checkbox,
-  Button
+  Button,
+  IconButton
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -42,6 +43,7 @@ import useFetchUsers from 'hooks/useUsersList';
 
 import Wrapper from './Wrapper';
 import * as Yup from 'yup';
+import { Close } from '@mui/icons-material';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -224,24 +226,32 @@ function AddRecordedSession() {
           setFieldValue,
           submitForm
         }: FormikProps<any>) => {
-          const handleUpload = ({ preview, key, fileName }: any) => {
+          const handleUpload = (multipleUrl: any) => {
+            let newUrl = multipleUrl.map((obj: any) => {
+              return {
+                filename: obj?.fileName,
+                filePath: obj?.key,
+                url: obj?.preview
+              };
+            });
+
             setFieldValue(
               `attachments`,
-              JSON.stringify([
-                {
-                  filename: fileName ?? 'name',
-                  filePath: key,
-                  url: preview
-                }
-              ])
+              values.attachments
+                ? JSON.stringify([...JSON.parse(values.attachments), newUrl])
+                : JSON.stringify(newUrl)
             );
           };
-          const parsedAttachment =
+          let parsedAttachment =
             values.attachment && typeof values.attachment === 'string'
               ? JSON.parse(values.attachment)
               : values.attachment;
-          console.log('parsedAttachment', parsedAttachment,values);
+          console.log('parsedAttachment', parsedAttachment, values);
 
+          const handledelPdf = (index: any) => {
+            parsedAttachment.splice(index, 1);
+            setFieldValue(`attachments`, JSON.stringify(parsedAttachment));
+          };
           return (
             <Wrapper submitForm={submitForm}>
               <Card>
@@ -289,17 +299,27 @@ function AddRecordedSession() {
                   {/* <Grid item xs={12}>
                     <Upload type="video" />
                   </Grid> */}
-                  {parsedAttachment && !!parsedAttachment.length && (
-                    <Grid item xs={12}>
-                      <Link href={parsedAttachment[0]?.url} passHref>
-                        <a target="_blank" rel="noopener noreferrer">
-                          <Button>
-                            {parsedAttachment[0].filename ?? 'Download PDF'}
-                          </Button>
-                        </a>
-                      </Link>
-                    </Grid>
-                  )}
+
+                  {parsedAttachment &&
+                    !!parsedAttachment.length &&
+                    parsedAttachment.map((attachment: any, index: any) => (
+                      <Grid key={attachment?.url} container item xs={12}>
+                        <Grid key={attachment?.url} item xs={6}>
+                          <Link href={attachment?.url} passHref>
+                            <a target="_blank" rel="noopener noreferrer">
+                              <Button>
+                                {attachment.filename ?? 'Download PDF'}
+                              </Button>
+                            </a>
+                          </Link>
+                        </Grid>
+                        <Grid key={attachment?.url} item xs={6}>
+                          <IconButton onClick={() => handledelPdf(index)}>
+                            <Close />
+                          </IconButton>
+                        </Grid>
+                      </Grid>
+                    ))}
                   <Grid item xs={12}>
                     <Upload
                       type="pdf"
@@ -308,6 +328,7 @@ function AddRecordedSession() {
                       fileType="application/pdf"
                       onComplete={handleUpload}
                       title={'Lecture handouts'}
+                      multiple
                     />
                   </Grid>
                   <Grid item xs={6}>
