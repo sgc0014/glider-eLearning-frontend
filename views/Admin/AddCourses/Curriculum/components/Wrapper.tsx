@@ -6,10 +6,16 @@ import {
   FormGroup,
   Typography
 } from '@mui/material';
+import ConfirmationDialog from 'components/Confirmation';
 import { Field } from 'formik';
 import React from 'react';
 
 function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
+  const [openModal, setOpenModal] = React.useState(false);
+
+  const redirect = () => {
+    setOpenModal(true);
+  };
   return (
     <Box>
       <Box
@@ -34,11 +40,19 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
           </FormGroup> */}
           <Button
             variant="contained"
-            onClick={handleDelete}
+            onClick={() => setOpenModal(true)}
             color={'secondary'}
           >
             Delete
           </Button>
+          <ConfirmationDialog
+            setOpenModal={setOpenModal}
+            openModal={openModal}
+            acceptText={'Confirm'}
+            rejectText={'Cancel'}
+            title={'Are you sure you want to delete the lesson?'}
+            handleConfirm={() => handleDelete()}
+          />
           <Field>
             {({ form }: any) => (
               <Button
