@@ -269,11 +269,10 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
             <Box display={'flex'} flexDirection={'column'} gap={'10px'}>
               {parsedAttachment &&
                 parsedAttachment.map((attachment: any, index: any) => (
-                  <Link key={index} href={attachment[index]?.url} passHref>
+                  <Link key={index} href={attachment?.url ?? '/'} passHref>
                     <a target="_blank" rel="noopener noreferrer">
                       <Button>
-                        {attachment[index]?.filename ??
-                          'Download Lecture Notes'}
+                        {attachment?.filename ?? 'Download Lecture Notes'}
                       </Button>
                     </a>
                   </Link>

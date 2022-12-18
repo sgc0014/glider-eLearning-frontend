@@ -238,15 +238,15 @@ function AddRecordedSession() {
             setFieldValue(
               `attachments`,
               values.attachments
-                ? JSON.stringify([...JSON.parse(values.attachments), newUrl])
+                ? JSON.stringify([...JSON.parse(values.attachments), ...newUrl])
                 : JSON.stringify(newUrl)
             );
           };
           let parsedAttachment =
-            values.attachment && typeof values.attachment === 'string'
-              ? JSON.parse(values.attachment)
-              : values.attachment;
-          console.log('parsedAttachment', parsedAttachment, values);
+            values.attachments && typeof values.attachments === 'string'
+              ? JSON.parse(values.attachments)
+              : values.attachments;
+          console.log('parsedAttachments', parsedAttachment, values);
 
           const handledelPdf = (index: any) => {
             parsedAttachment.splice(index, 1);

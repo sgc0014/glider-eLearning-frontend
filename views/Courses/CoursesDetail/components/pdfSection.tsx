@@ -9,7 +9,7 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
     typeof selectedLessons?.pdf?.attachment === 'string'
       ? JSON.parse(selectedLessons?.pdf?.attachment)
       : selectedLessons?.pdf?.attachment;
-  console.log('parsedAttachment', parsedAttachment);
+  console.log('parsedAttachment', parsedAttachment, parsedAttachment[0]);
   return (
     <Box height={'90vh'}>
       {selectedLessons?.pdf?.attachment && (
