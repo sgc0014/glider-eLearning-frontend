@@ -208,7 +208,7 @@ function Settings() {
                           fullWidth
                         />
                       </Grid>
-                      <Grid item xs={12}>
+                      {/* <Grid item xs={12}>
                         <Box pb={'10px'}>
                           <FormLabel>
                             <StyledTypo1>Course Url</StyledTypo1>
@@ -227,7 +227,7 @@ function Settings() {
                               course?.slug}
                           </StyledTypo1>
                         </Box>
-                      </Grid>
+                      </Grid> */}
                     </Grid>
                     <Grid item xs={12}>
                       <Field
