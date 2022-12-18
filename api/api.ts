@@ -67,7 +67,7 @@ export const createRecordedSession = async (params: any) => {
   if (p && p.attachments) {
     let oldAttachment = JSON.parse(p.attachments);
     const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
+      delete attachment?.url;
       return attachment;
     });
 
@@ -141,27 +141,16 @@ export const createLesson = async (params: any) => {
   if (oldVideo && oldVideo.attachment) {
     let oldAttachment = JSON.parse(oldVideo.attachment);
     const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
+      delete attachment?.url;
       return attachment;
     });
 
     oldVideo.attachment = JSON.stringify(newAttachment);
   }
-  let oldPdf = p?.type === 'pdf' ? p?.video : null;
-  if (oldPdf && oldPdf.attachment) {
-    let oldAttachment = JSON.parse(oldPdf.attachment);
-    const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
-      return attachment;
-    });
-
-    oldPdf.attachment = JSON.stringify(newAttachment);
-  }
 
   const { data } = await instance.post('/lesson/create', {
     ...p,
-    video: oldVideo ?? null,
-    pdf: oldPdf ?? null
+    video: oldVideo ?? null
   });
   return data;
 };
@@ -171,26 +160,16 @@ export const updateLesson = async (params: any) => {
   if (oldVideo && oldVideo.attachment) {
     let oldAttachment = JSON.parse(oldVideo.attachment);
     const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
+      delete attachment?.url;
       return attachment;
     });
 
     oldVideo.attachment = JSON.stringify(newAttachment);
   }
-  let oldPdf = params?.type === 'pdf' ? params?.video : null;
-  if (oldPdf && oldPdf.attachment) {
-    let oldAttachment = JSON.parse(oldPdf.attachment);
-    const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
-      return attachment;
-    });
 
-    oldPdf.attachment = JSON.stringify(newAttachment);
-  }
   const { data } = await instance.post(`/lesson/${params?.id}/update`, {
     ...params,
-    video: oldVideo ?? null,
-    pdf: oldPdf ?? null
+    video: oldVideo ?? null
   });
   return data;
 };
