@@ -221,8 +221,8 @@ function Curriculum() {
           setActiveChapter(null);
         } else {
           if (activeLesson !== null) {
-            let oldLessons: any = values.lessons;
-
+            const oldLessons: any = values.lessons;
+            
             lessonMutation.mutate(
               {
                 chapterId: oldLessons[activeLesson].chapterId,
@@ -276,7 +276,11 @@ function Curriculum() {
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
+          console.log('course1', course);
+
           if (!isEmpty(course) && !isEmpty(course.chapters)) {
+            console.log('course', course);
+
             let newChapters = course.chapters.map((item: any) => {
               item['isCreate'] = false;
 

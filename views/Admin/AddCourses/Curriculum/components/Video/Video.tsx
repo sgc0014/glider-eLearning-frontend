@@ -67,9 +67,9 @@ function Video({
       values.lessons[activeLesson].video?.attachment
         ? JSON.stringify([
             ...JSON.parse(values.lessons[activeLesson].video?.attachment),
-            newUrl
+            ...newUrl
           ])
-        : JSON.stringify(newUrl)
+        : JSON.stringify([...newUrl])
     );
   };
 
@@ -86,6 +86,7 @@ function Video({
       JSON.stringify(parsedAttachment)
     );
   };
+  console.log('parsedAttachment', parsedAttachment);
   return (
     <Wrapper
       submitForm={submitForm}
@@ -149,7 +150,7 @@ function Video({
                   parsedAttachment.map((attachment: any, index: any) => (
                     <Grid key={attachment?.url} container item xs={12}>
                       <Grid key={attachment?.url} item xs={6}>
-                        <Link href={attachment?.url} passHref>
+                        <Link href={attachment?.url ?? '/'} passHref>
                           <a target="_blank" rel="noopener noreferrer">
                             <Button>
                               {attachment.filename ?? 'Download PDF'}

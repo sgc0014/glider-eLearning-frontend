@@ -46,8 +46,17 @@ export const deleteCourse = async (id: any) => {
   return data;
 };
 
-export const fetchRecordedSession = async () => {
-  const { data } = await instance.get('/recorded-session/list');
+export const fetchRecordedSession = async (params?: any) => {
+  const query = {
+    session: params?.session ?? undefined,
+    dateFrom: params?.dateFrom ?? undefined,
+    dateTo: params?.dateTo ?? undefined,
+    name: params?.name ?? undefined,
+    instructor: params?.instructor ?? undefined
+  };
+  const { data } = await instance.get('/recorded-session/list', {
+    params: query
+  });
   return data;
 };
 export const fetchRecordedSessionDetail = async (id: string) => {
@@ -55,14 +64,34 @@ export const fetchRecordedSessionDetail = async (id: string) => {
   return data;
 };
 export const createRecordedSession = async (params: any) => {
-  const { data } = await instance.post('/recorded-session/create', params);
+  let p = params;
+  if (p && p.attachments) {
+    let oldAttachment = JSON.parse(p.attachments);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    p.attachments = JSON.stringify(newAttachment);
+  }
+  const { data } = await instance.post('/recorded-session/create', { ...p });
   return data;
 };
 
 export const updateRecordedSession = async (params: any) => {
+  let p = params;
+  if (p && p.attachments) {
+    let oldAttachment = JSON.parse(p.attachments);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    p.attachments = JSON.stringify(newAttachment);
+  }
   const { data } = await instance.post(
     `/recorded-session/${params?.id}/update`,
-    { ...params }
+    { ...p }
   );
   return data;
 };
@@ -105,12 +134,62 @@ export const fetchLesons = async (chapterId: any) => {
 };
 
 export const createLesson = async (params: any) => {
-  const { data } = await instance.post('/lesson/create', params);
+  const p = params;
+  let oldVideo = p?.type === 'video' ? p?.video : null;
+  if (oldVideo && oldVideo.attachment) {
+    let oldAttachment = JSON.parse(oldVideo.attachment);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    oldVideo.attachment = JSON.stringify(newAttachment);
+  }
+  let oldPdf = p?.type === 'pdf' ? p?.video : null;
+  if (oldPdf && oldPdf.attachment) {
+    let oldAttachment = JSON.parse(oldPdf.attachment);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    oldPdf.attachment = JSON.stringify(newAttachment);
+  }
+
+  const { data } = await instance.post('/lesson/create', {
+    ...p,
+    video: oldVideo ?? null,
+    pdf: oldPdf ?? null
+  });
   return data;
 };
 
 export const updateLesson = async (params: any) => {
-  const { data } = await instance.post(`/lesson/${params?.id}/update`, params);
+  let oldVideo = params?.type === 'video' ? params?.video : null;
+  if (oldVideo && oldVideo.attachment) {
+    let oldAttachment = JSON.parse(oldVideo.attachment);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    oldVideo.attachment = JSON.stringify(newAttachment);
+  }
+  let oldPdf = params?.type === 'pdf' ? params?.video : null;
+  if (oldPdf && oldPdf.attachment) {
+    let oldAttachment = JSON.parse(oldPdf.attachment);
+    const newAttachment = oldAttachment.map((attachment: any) => {
+      // delete attachment?.url;
+      return attachment;
+    });
+
+    oldPdf.attachment = JSON.stringify(newAttachment);
+  }
+  const { data } = await instance.post(`/lesson/${params?.id}/update`, {
+    ...params,
+    video: oldVideo ?? null,
+    pdf: oldPdf ?? null
+  });
   return data;
 };
 

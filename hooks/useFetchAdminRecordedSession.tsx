@@ -8,7 +8,7 @@ const useFetchAdminRecordedSession = ({ isAdmin }: any) => {
   const { fetchRecordedSessionSuccess } = useStoreActions(
     (actions: any) => actions.adminRecordedSession
   );
-  const { recordedSessions: adminRecordedSession } = useStoreState(
+  const { recordedSessions: adminRecordedSession, filter } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
 
@@ -18,9 +18,9 @@ const useFetchAdminRecordedSession = ({ isAdmin }: any) => {
       return fetchRecordedSession();
     },
     onSuccess: (data) => {
-      fetchRecordedSessionSuccess(data);
+      fetchRecordedSessionSuccess({ data: data });
     },
-    enabled: isEmpty(adminRecordedSession)
+    enabled: !filter && isEmpty(adminRecordedSession)
   });
 
   return { isLoading, error, data };
