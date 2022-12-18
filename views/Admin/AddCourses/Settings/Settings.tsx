@@ -11,6 +11,7 @@ import {
   TextField as MuiTextField,
   Checkbox
 } from '@mui/material';
+import InputAdornment from '@mui/material/InputAdornment';
 import { Box } from '@mui/system';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { deleteCourse, fetchStudentInCourse, updateCourse } from 'api/api';
@@ -28,7 +29,9 @@ import React, { useState } from 'react';
 import DeleteConfirmation from './components/DeleteConfirmation';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import _ from 'lodash';
+import copy from 'clipboard-copy';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -104,6 +107,11 @@ function Settings() {
       return updateCourse(params);
     }
   });
+
+  const handleCopy = (content: any) => {
+    const url = window.origin + '/courses/' + content;
+    copy(url);
+  };
 
   const handleChangeInstructors = (values: any) => {
     console.log(values);
@@ -220,13 +228,20 @@ function Settings() {
                           placeholder="Your First Course"
                           value={course?.slug ?? ''}
                           disabled={true}
+                          InputProps={{
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  aria-label="toggle password visibility"
+                                  onClick={handleCopy}
+                                  edge="end"
+                                >
+                                  <ContentCopyIcon />
+                                </IconButton>
+                              </InputAdornment>
+                            )
+                          }}
                         />
-                        <Box pt={'30px'}>
-                          <StyledTypo1>
-                            {' https://codemasters.thinkific.com/courses/' +
-                              course?.slug}
-                          </StyledTypo1>
-                        </Box>
                       </Grid>
                     </Grid>
                     <Grid item xs={12}>
