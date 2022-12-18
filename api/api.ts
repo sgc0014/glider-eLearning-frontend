@@ -82,7 +82,7 @@ export const updateRecordedSession = async (params: any) => {
   if (p && p.attachments) {
     let oldAttachment = JSON.parse(p.attachments);
     const newAttachment = oldAttachment.map((attachment: any) => {
-      // delete attachment?.url;
+      delete attachment?.url;
       return attachment;
     });
 
