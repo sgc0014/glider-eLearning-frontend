@@ -204,7 +204,9 @@ function Curriculum() {
                 }
                 oldChapters[activeChapter].isCreate = false;
                 oldChapters[activeChapter].id = data.id;
-
+                data['isCreate'] = false;
+                data['lessons'] = [];
+                chapterCreateSuccess(data);
                 setFieldValue('chapters', oldChapters);
                 setSubmitting(false);
               },
@@ -222,7 +224,7 @@ function Curriculum() {
         } else {
           if (activeLesson !== null) {
             const oldLessons: any = values.lessons;
-            
+
             lessonMutation.mutate(
               {
                 chapterId: oldLessons[activeLesson].chapterId,
@@ -276,11 +278,7 @@ function Curriculum() {
 
         // eslint-disable-next-line react-hooks/rules-of-hooks
         React.useEffect(() => {
-          console.log('course1', course);
-
           if (!isEmpty(course) && !isEmpty(course.chapters)) {
-            console.log('course', course);
-
             let newChapters = course.chapters.map((item: any) => {
               item['isCreate'] = false;
 
@@ -317,7 +315,7 @@ function Curriculum() {
                 pdf: oldPdf
               };
             });
-
+            console.log('newLesson', newLessons);
             setFieldValue('lessons', orderBy(newLessons, ['orderNo']));
           } else {
             setFieldValue(

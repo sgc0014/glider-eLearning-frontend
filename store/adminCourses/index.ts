@@ -34,8 +34,9 @@ const adminCoursesModel = {
     );
     if (chapterExists !== -1) {
       state.course.chapters[chapterExists] = payload;
+    } else {
+      state.course.chapters.push(payload);
     }
-    state.course.chapters.push(payload);
   }),
   chapterDeleteSuccess: action((state: any, payload) => {
     state.course.chapters = state.course?.chapters?.filter(
