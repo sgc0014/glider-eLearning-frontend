@@ -62,7 +62,7 @@ function Chapters({
             sx={{ cursor: 'pointer' }}
             onClick={() => setActiveChapter(index)}
           >
-            <Typography>Draft</Typography>
+            <Typography>{item?.isCreate ? 'Draft' : ''}</Typography>
             <Typography>
               {item?.title ? item?.title : `Chapter ${index + 1}`}
             </Typography>
