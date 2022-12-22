@@ -75,15 +75,6 @@ function Curriculum() {
   const chapterDeleteMutation: any = useMutation({
     mutationFn: (params: any) => {
       return deleteChapter(params);
-    },
-    onSuccess: (data: any) => {
-      console.log('data', data);
-      openAlert({
-        severity: 'success',
-        message: 'Chapter deleted.'
-      });
-      chapterDeleteSuccess(data);
-      // queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
     }
   });
   const lessonMutation: any = useMutation({
@@ -415,10 +406,24 @@ function Curriculum() {
                               );
                             } else {
                               chapterDeleteMutation.mutate(
-                                values.chapters[activeChapter]
+                                values.chapters[activeChapter],
+                                {
+                                  onSuccess: (data: any) => {
+                                    console.log('data', data);
+                                    openAlert({
+                                    severity: 'success',
+                                      message: 'Chapter deleted.'
+                                    });
+                                    chapterDeleteSuccess(
+                                      values.chapters[activeChapter]
+                                    );
+                                    setActiveChapter(null);
+                                    setActiveLesson(null);
+                                    // queryClient.invalidateQueries({ queryKey: ['fetchCourseDetails'] });
+                                  }
+                                }
                               );
                             }
-                            setActiveChapter(null);
                           }}
                           title={
                             values.chapters[activeChapter]?.title ?? 'Chapter'

@@ -110,7 +110,9 @@ function Dashboard() {
           </Box>
           <Grid container spacing={2}>
             {courses
-              .filter((el: any) => el?.title?.includes(searchValue))
+              .filter((el: any) =>
+                el?.title?.toLowerCase().includes(searchValue.toLowerCase())
+              )
               .map((course: any) => (
                 <Grid key={course?.id} item xs={4}>
                   <AdminCourse course={course} />

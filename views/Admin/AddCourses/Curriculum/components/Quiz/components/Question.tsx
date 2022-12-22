@@ -195,7 +195,7 @@ export const Answer = ({
   };
 
   return (
-    <Grid container>
+    <Grid container alignItems={'center'}>
       <Grid item xs={6}>
         <FormLabel>
           <StyledTypo1>Choice {activeAnswer + 1} </StyledTypo1>

@@ -40,7 +40,7 @@ const adminCoursesModel = {
   }),
   chapterDeleteSuccess: action((state: any, payload) => {
     state.course.chapters = state.course?.chapters?.filter(
-      (elem: any) => elem.id !== payload?.chapterId
+      (elem: any) => elem.id !== payload?.id
     );
   }),
   lessons: [],
