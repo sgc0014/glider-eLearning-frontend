@@ -86,14 +86,14 @@ function QuizResult({ quiz, resetQuiz }: any) {
 Your score
 `}</StyledTypo>
         <StyledScore color={'primary'}>{calculatePercentage()}%</StyledScore>
-        <Link href={'/'} passHref>
+        {/* <Link href={'/'} passHref>
           <Button
             sx={{ maxWidth: '145px', margin: '0 auto' }}
             variant="contained"
           >
             Go to course
           </Button>
-        </Link>
+        </Link> */}
         <Button
           onClick={resetQuiz}
           sx={{ maxWidth: '145px', margin: '0 auto' }}

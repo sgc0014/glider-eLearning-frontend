@@ -89,6 +89,8 @@ function Settings() {
   const { course } = useStoreState((state: any) => state.adminCourses);
   const { instructors } = useStoreState((actions: any) => actions.users);
 
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
+
   const [instructorChange, setInstructorChange] = useState<any>([
     {
       added: [],
@@ -172,7 +174,7 @@ function Settings() {
                 )
               : [],
           preview: course?.image?.url ?? '',
-          imageUrl: course?.image?.url ?? '',
+          imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
         }}
         onSubmit={async (values, { resetForm }) => {
@@ -186,6 +188,10 @@ function Settings() {
               {
                 onSuccess: (data: any) => {
                   courseCreateSuccess(data);
+                  openAlert({
+                    severity: 'success',
+                    message: 'Chapter updated.'
+                  });
                 }
               }
             );

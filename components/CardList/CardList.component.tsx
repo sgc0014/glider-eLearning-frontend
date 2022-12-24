@@ -13,6 +13,7 @@ import Image from 'next/image';
 import React from 'react';
 import Popover from '@mui/material/Popover';
 import Link from 'next/link';
+import { isEmpty } from 'lodash';
 interface IProps {
   card?: any;
   list?: any[];
@@ -88,12 +89,14 @@ function CardList({ card, list }: IProps) {
                     border: '1px solid #BADBFF',
                     borderRadius: ' 12px 12px 0 0',
 
-                    borderBottom:'none'
+                    borderBottom: 'none'
                   }}
                 >
                   <Image
                     src={
-                      item?.image ? item.image?.url : '/images/placeholder.png'
+                      item?.image && !isEmpty(item?.image?.url)
+                        ? item.image?.url
+                        : '/images/placeholder.png'
                     }
                     alt={'main'}
                     objectFit={'cover'}
@@ -107,7 +110,7 @@ function CardList({ card, list }: IProps) {
                 <Box
                   sx={{
                     borderRadius: '0 0 6px 6px',
-                    border: '1px solid #BADBFF',
+                    border: '1px solid #BADBFF'
                   }}
                   p={'16px'}
                 >
