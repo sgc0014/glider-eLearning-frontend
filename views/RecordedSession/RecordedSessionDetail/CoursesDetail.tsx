@@ -1,4 +1,5 @@
 import {
+  Container,
   BoxProps,
   Button,
   Checkbox,
@@ -166,11 +167,9 @@ export default function Courses() {
   }
   return (
     <NewWrapper display={'flex'} gap={'10px'}>
-      <Box flex={'100%'} width={'100%'}>
+      <Container>
         <VideoSection />
-      </Box>
-
-     
+      </Container>
     </NewWrapper>
   );
 }
