@@ -59,10 +59,11 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
   useEffect(() => {
     const localQuiz = localStorage.getItem('localQuiz');
     const savedQuiz = localQuiz ? JSON.parse(localQuiz) : null;
+    console.log('userProfile', userProfile);
     if (
       savedQuiz &&
       userProfile?.id === savedQuiz?.userId &&
-      savedQuiz?.id === selectedLessons?.quiz?.id
+      savedQuiz?.quiz?.id === selectedLessons?.quiz?.id
     ) {
       setQuiz(savedQuiz?.quiz);
     } else {
@@ -132,7 +133,13 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
 
   const resetQuiz = () => {
     setCurrentQuestionIndex(0);
-    setQuiz(selectedLessons?.quiz);
+    let oldQuiz = quiz;
+    let newQuestions = oldQuiz?.questions.map((item: any) => {
+      delete item?.userAnswer;
+      return item;
+    });
+    oldQuiz['questions'] = newQuestions;
+    setQuiz(oldQuiz);
     setQuizEnd(false);
     localStorage.removeItem('localQuiz');
   };

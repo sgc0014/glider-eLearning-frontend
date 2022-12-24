@@ -28,7 +28,6 @@ import * as Yup from 'yup';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 
-
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
   lineHeight: '24.2px',
@@ -217,8 +216,8 @@ function AddCourseModal() {
                             component={Autocomplete}
                             options={instructors}
                             getOptionLabel={(option: any) => option?.name}
-                            style={{ width: 300 }}
                             multiple
+                            fullWidth
                             renderOption={(
                               props: any,
                               option: any,
