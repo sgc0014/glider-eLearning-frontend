@@ -1,4 +1,5 @@
 import { Box, styled, Typography, TypographyProps } from '@mui/material';
+import { isEmpty } from 'lodash';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -47,7 +48,11 @@ const AdminCourse = ({ course }: any) => {
               alt={'emty'}
               layout="fill"
               objectFit="cover"
-              src={course?.image?.url}
+              src={
+                course?.image && !isEmpty(course?.image?.url)
+                  ? course.image?.url
+                  : '/images/placeholder.png'
+              }
             />
           </Box>
         ) : (
