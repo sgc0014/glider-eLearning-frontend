@@ -91,7 +91,6 @@ function Settings() {
 
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
-
   const [instructorChange, setInstructorChange] = useState<any>([
     {
       added: [],
@@ -175,7 +174,7 @@ function Settings() {
                 )
               : [],
           preview: course?.image?.url ?? '',
-          imageUrl: course?.image?.url ?? '',
+          imageUrl: course?.imageUrl ?? '',
           description: course?.description ?? ''
         }}
         onSubmit={async (values, { resetForm }) => {
