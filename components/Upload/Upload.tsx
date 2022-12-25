@@ -13,7 +13,7 @@ import axios from 'axios';
 import { useStoreActions } from 'easy-peasy';
 import { isEmpty } from 'lodash';
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '14px',
@@ -51,6 +51,7 @@ interface IProps {
   imageView?: any;
   url?: any;
   multiple?: any;
+  imageViewWithFile?: any;
 }
 function Upload({
   title,
@@ -63,7 +64,8 @@ function Upload({
   onComplete,
   imageView = false,
   url,
-  multiple = false
+  multiple = false,
+  imageViewWithFile = false
 }: IProps) {
   const inputRef: any = React.useRef();
 
@@ -80,7 +82,6 @@ function Upload({
 
   const handleChange = async (e: any) => {
     const file = e.target.files[0];
-    console.log(e.target.files);
     if (multiple) {
       const multipleFiles = e.target.files;
       let multipleUrl = [];
@@ -104,7 +105,9 @@ function Upload({
       onComplete(multipleUrl);
     } else {
       if (file) {
-        if (imageView) {
+       
+        if (imageView || imageViewWithFile) {
+
           const imgUrl = URL.createObjectURL(file);
           console.log(imgUrl);
           setPreview(imgUrl);
@@ -236,37 +239,55 @@ function Upload({
                 border={'0.5px dashed #006453'}
                 mt={'12px'}
               >
-                <StyledTypo1>
-                  Drag & drop {type ?? ''} file here
-                  <br />
-                  or <br />
-                </StyledTypo1>
-                <Box mt={'17px'}>
-                  <Button
-                    onClick={() => inputRef?.current.click()}
-                    variant={'contained'}
-                    color={'primary'}
+               
+                {imageViewWithFile && preview ? (
+                  <Box
+                    minWidth={'392px'}
+                    height={'156px'}
+                    position={'relative'}
                   >
-                    {buttonText ?? 'SELECT FILE'}
-                  </Button>
-                </Box>
-                <Box
-                  sx={{
-                    background: 'rgba(0, 100, 83, 0.4)',
-                    borderRadius: '0px 0px 5px 5px',
-                    textAlign: 'center'
-                  }}
-                  mt={'30px'}
-                  p={'18px'}
-                >
-                  <StyledTypo2 color={'primary'}>
-                    {infoText ??
-                      `You can upload files with the extensions: 3g2, 3gp, 3gpp, 3gpp2,
+                    <Image
+                      src={preview ? preview : '/images/img.svg'}
+                      layout={'fill'}
+                      objectFit={'contain'}
+                      alt={'logo'}
+                    />
+                  </Box>
+                ) : (
+                  <Fragment>
+                    <StyledTypo1>
+                      Drag & drop {type ?? ''} file here
+                      <br />
+                      or <br />
+                    </StyledTypo1>
+                    <Box mt={'17px'}>
+                      <Button
+                        onClick={() => inputRef?.current.click()}
+                        variant={'contained'}
+                        color={'primary'}
+                      >
+                        {buttonText ?? 'SELECT FILE'}
+                      </Button>
+                    </Box>
+                    <Box
+                      sx={{
+                        background: 'rgba(0, 100, 83, 0.4)',
+                        borderRadius: '0px 0px 5px 5px',
+                        textAlign: 'center'
+                      }}
+                      mt={'30px'}
+                      p={'18px'}
+                    >
+                      <StyledTypo2 color={'primary'}>
+                        {infoText ??
+                          `You can upload files with the extensions: 3g2, 3gp, 3gpp, 3gpp2,
          asf, asx, avi, dv, f4p, f4v, flv, mjpeg, mjpg, mkv, mov, movie, mp2,
          mp3g, mp4, mpe, mpeg, mpg, mpg4, ogg, ogv, ogx, qt, rm, viv, vivo,
          webm, wm, wmv, wmx, wvx, m4v`}
-                  </StyledTypo2>
-                </Box>
+                      </StyledTypo2>
+                    </Box>
+                  </Fragment>
+                )}
               </Box>
               <Box mt={'12px'}>
                 <StyledTypo1>

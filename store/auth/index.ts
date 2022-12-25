@@ -23,6 +23,10 @@ const authModel = {
     }
     state.loading = false;
   }),
+  updateCompany: action((state: any, payload) => {
+    state.userProfile.company = { ...state.userProfile.company, ...payload };
+    state.loading = false;
+  }),
   signInSuccess: action((state: any, payload) => {
     localStorage.setItem('refreshToken', payload.refreshToken);
     localStorage.setItem('accessToken', payload.accessToken);
