@@ -5,8 +5,10 @@ import Typography from '@mui/material/Typography';
 import { TypographyProps, styled } from '@mui/system';
 import { useStoreState } from 'easy-peasy';
 import * as React from 'react';
+import GeneralProfile from './components/GeneralProfile';
 import CompanyProfile from './components/CompanyProfile';
 import SocialProfile from './components/SocialProfile';
+import Security from './components/Security';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -76,14 +78,22 @@ function Settings() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab label="Company Profile" {...a11yProps(0)} />
-          <Tab label="Social Profiles" {...a11yProps(1)} />
+          <Tab label="General" {...a11yProps(0)} />
+          <Tab label="Security" {...a11yProps(1)} />
+          <Tab label="Company" {...a11yProps(2)} />
+          <Tab label="Social Profiles" {...a11yProps(3)} />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <CompanyProfile userProfile={userProfile} />
+        <GeneralProfile userProfile={userProfile} />
       </TabPanel>
       <TabPanel value={value} index={1}>
+        <Security  />
+      </TabPanel>
+      <TabPanel value={value} index={2}>
+        <CompanyProfile userProfile={userProfile} />
+      </TabPanel>
+      <TabPanel value={value} index={3}>
         <SocialProfile userProfile={userProfile} />
       </TabPanel>
     </Box>
