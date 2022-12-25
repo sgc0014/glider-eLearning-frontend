@@ -89,6 +89,11 @@ export default function MiniDrawer() {
       icon: <MailIcon />
     },
     {
+      name: 'Settings',
+      route: '/manage/settings',
+      icon: <MailIcon />
+    },
+    {
       name: 'User list',
       route: '/manage/userList',
       icon: <MailIcon />

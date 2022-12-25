@@ -201,6 +201,12 @@ export const fetchMe = async () => {
   const { data } = await instance.get('/users/me/profile');
   return data;
 };
+export const updateMe = async (params: any) => {
+  const { data } = await instance.post('/users/me/profile', {
+    ...params
+  });
+  return data;
+};
 
 export const fetchUsersList = async (role?: any) => {
   const { data } = await instance.get('/users/list' + `?role=${role}`);
