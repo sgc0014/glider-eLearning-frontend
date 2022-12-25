@@ -8,7 +8,7 @@ import {
   styled
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
-import { updateMe } from 'api/api';
+import { updateCompany, updateMe } from 'api/api';
 import Upload from 'components/Upload';
 import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
@@ -24,10 +24,12 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 function CompanyProfile({ userProfile: { company } }: any) {
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
-  const { updateCompany } = useStoreActions((actions: any) => actions.auth);
+  const { updateCompany: updateCompanyState } = useStoreActions(
+    (actions: any) => actions.auth
+  );
   const updateProfile: any = useMutation({
     mutationFn: (params) => {
-      return updateMe(params);
+      return updateCompany(params);
     }
   });
 
@@ -42,19 +44,20 @@ function CompanyProfile({ userProfile: { company } }: any) {
         address: company?.address ?? '',
         logoUrl: company?.logoUrl ?? null,
         favIconUrl: company?.favIconUrl ?? null,
-        logoPreview: company?.logoUrl ?? '',
+        logoPreview: company?.logo?.url ?? '',
         favIcoPreview: company?.favIconUrl ?? ''
       }}
       onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
         updateProfile.mutate(
           {
-            ...values
+            ...values,
+            id: company?.id
           },
           {
             onSuccess: (data: any) => {
               resetForm();
               console.log('data', data);
-              updateCompany(data);
+              updateCompanyState(data);
 
               openAlert({
                 severity: 'success',
@@ -132,6 +135,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
                   <Upload
                     title={'Logo'}
                     imageViewWithFile={true}
+                    url={values?.logoPreview}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('logoUrl', key);
                       setFieldValue('logoPreview', key);
@@ -142,6 +146,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
                 </Grid>
                 <Grid item xs={6}>
                   <Upload
+                    url={values?.favIcoPreview}
                     title={'Fav Icon'}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('favIconUrl', key);

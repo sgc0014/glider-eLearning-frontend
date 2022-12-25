@@ -24,7 +24,7 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 function CompanyProfile({ userProfile }: any) {
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
-  const { updateCompany } = useStoreActions((actions: any) => actions.auth);
+  const { updateProfile:updateProfileState } = useStoreActions((actions: any) => actions.auth);
   const updateProfile: any = useMutation({
     mutationFn: (params) => {
       return updateMe(params);
@@ -42,6 +42,23 @@ function CompanyProfile({ userProfile }: any) {
         address: userProfile?.address ?? ''
       }}
       onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
+        updateProfile.mutate(
+          {
+            ...values
+          },
+          {
+            onSuccess: (data: any) => {
+              resetForm();
+              console.log('data', data);
+              updateProfileState(data);
+
+              openAlert({
+                severity: 'success',
+                message: 'Info updated'
+              });
+            }
+          }
+        );
         setSubmitting(false);
       }}
     >
