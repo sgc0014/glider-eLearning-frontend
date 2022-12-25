@@ -101,36 +101,6 @@ const AppBar = styled(MuiAppBar, {
   // })
 }));
 
-const Drawer = styled(MuiDrawer, {
-  shouldForwardProp: (prop) => prop !== 'open'
-})(({ theme, open }) => ({
-  width: drawerWidth,
-  flexShrink: 0,
-  whiteSpace: 'nowrap',
-  boxSizing: 'border-box',
-  ...(open && {
-    ...openedMixin(theme),
-    '& .MuiDrawer-paper': openedMixin(theme)
-  }),
-  ...(!open && {
-    ...closedMixin(theme),
-    '& .MuiDrawer-paper': closedMixin(theme)
-  })
-}));
-const OutlinedInput = styled(MuiOutlinedInput, {
-  shouldForwardProp: (prop) => prop !== 'open'
-})(({ theme }) => ({
-  width: '100%',
-  padding: '0 38.8px',
-  height: '50px',
-  [theme.breakpoints.up(768)]: {
-    maxWidth: '484px'
-  },
-  [theme.breakpoints.down(768)]: {
-    background: '#fff'
-  }
-  // border: `1px solid ${theme.palette.grey[400]}`
-}));
 const Button = styled(MuiButton, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme }) => ({
@@ -159,20 +129,6 @@ const StyledTypography = styled(Typography, {
     fontSize: '12px'
   }
 }));
-const StyledTypography1 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
-})<IProps>(({ theme, active }: any) => ({
-  ...(active && {
-    fontSize: '16px',
-    fontWeight: 600,
-    lineHeight: '19.36px',
-    color: theme.palette.grey[300],
-    [theme.breakpoints.down(768)]: {
-      borderBottom: '3px solid #fff',
-      color: '#fff'
-    }
-  })
-}));
 
 export default function MiniDrawer() {
   const theme = useTheme();
@@ -183,13 +139,6 @@ export default function MiniDrawer() {
   const [open, setOpen] = React.useState(true);
 
   const [tabsList, setTabsList] = React.useState([
-    {
-      name: 'Dashboard',
-      path: '/manage/dashboard',
-      icon: '/images/topbar/dashboard.svg',
-      active: false,
-      visible: userProfile?.role === UserRole.ADMIN
-    },
     {
       name: 'Courses',
       path: '/',
@@ -343,30 +292,57 @@ export default function MiniDrawer() {
                     }}
                   >
                     <List>
+                      <Link href="/manage/dashboard" passHref>
+                        <ListItem disablePadding component="a">
+                          <ListItemButton>
+                            <ListItemIcon>
+                              <Image
+                                width={'26px'}
+                                height={'26px'}
+                                src={'/images/topbar/dashboard.svg'}
+                                alt={'icon'}
+                              />
+                            </ListItemIcon>
+                            <ListItemText primary="Dashboard" />
+                          </ListItemButton>
+                        </ListItem>
+                      </Link>
+                      <Link href="/manage/settings" passHref>
+                        <ListItem disablePadding component="a">
+                          <ListItemButton>
+                            <ListItemIcon>
+                              <Image
+                                width={'26px'}
+                                height={'26px'}
+                                src={'/images/user.svg'}
+                                alt={'icon'}
+                              />
+                            </ListItemIcon>
+                            <ListItemText primary="User Profile" />
+                          </ListItemButton>
+                        </ListItem>
+                      </Link>
+                      <Link href="/manage/settings" passHref>
+                        <ListItem disablePadding component="a">
+                          <ListItemButton>
+                            <ListItemIcon>
+                              <Image
+                                width={'26px'}
+                                height={'26px'}
+                                src={'/images/settings.svg'}
+                                alt={'icon'}
+                              />
+                            </ListItemIcon>
+                            <ListItemText primary="Settings" />
+                          </ListItemButton>
+                        </ListItem>
+                      </Link>
                       <ListItem disablePadding>
-                        <ListItemButton>
+                        <ListItemButton onClick={handleLogout}>
                           <ListItemIcon>
-                            <Image
-                              width={'26px'}
-                              height={'26px'}
-                              src={'/images/user.svg'}
-                              alt={'icon'}
-                            />
+                            <LogoutIcon />
                           </ListItemIcon>
-                          <ListItemText primary="User Profile" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem disablePadding>
-                        <ListItemButton>
-                          <ListItemIcon>
-                            <Image
-                              width={'26px'}
-                              height={'26px'}
-                              src={'/images/settings.svg'}
-                              alt={'icon'}
-                            />
-                          </ListItemIcon>
-                          <ListItemText primary="Settings" />
+                          <ListItemText primary="Sign out" />
                         </ListItemButton>
                       </ListItem>
                     </List>
@@ -497,32 +473,51 @@ export default function MiniDrawer() {
                   }}
                 >
                   <List>
-                    <ListItem disablePadding>
-                      <ListItemButton>
-                        <ListItemIcon>
-                          <Image
-                            width={'26px'}
-                            height={'26px'}
-                            src={'/images/user.svg'}
-                            alt={'icon'}
-                          />
-                        </ListItemIcon>
-                        <ListItemText primary="User Profile" />
-                      </ListItemButton>
-                    </ListItem>
-                    <ListItem disablePadding>
-                      <ListItemButton>
-                        <ListItemIcon>
-                          <Image
-                            width={'26px'}
-                            height={'26px'}
-                            src={'/images/settings.svg'}
-                            alt={'icon'}
-                          />
-                        </ListItemIcon>
-                        <ListItemText primary="Settings" />
-                      </ListItemButton>
-                    </ListItem>
+                    <Link href="/manage/dashboard" passHref>
+                      <ListItem disablePadding component="a">
+                        <ListItemButton>
+                          <ListItemIcon>
+                            <Image
+                              width={'26px'}
+                              height={'26px'}
+                              src={'/images/topbar/dashboard.svg'}
+                              alt={'icon'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                    </Link>
+                    <Link href="/manage/settings" passHref>
+                      <ListItem disablePadding component="a">
+                        <ListItemButton>
+                          <ListItemIcon>
+                            <Image
+                              width={'26px'}
+                              height={'26px'}
+                              src={'/images/user.svg'}
+                              alt={'icon'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText primary="User Profile" />
+                        </ListItemButton>
+                      </ListItem>
+                    </Link>
+                    <Link href="/manage/settings" passHref>
+                      <ListItem disablePadding component="a">
+                        <ListItemButton>
+                          <ListItemIcon>
+                            <Image
+                              width={'26px'}
+                              height={'26px'}
+                              src={'/images/settings.svg'}
+                              alt={'icon'}
+                            />
+                          </ListItemIcon>
+                          <ListItemText primary="Settings" />
+                        </ListItemButton>
+                      </ListItem>
+                    </Link>
                     <ListItem disablePadding>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemIcon>
