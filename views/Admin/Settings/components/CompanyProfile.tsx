@@ -8,7 +8,7 @@ import {
   styled
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
-import { updateMe } from 'api/api';
+import { updateCompany, updateMe } from 'api/api';
 import Upload from 'components/Upload';
 import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
@@ -24,16 +24,17 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
 }));
 function CompanyProfile({ userProfile: { company } }: any) {
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
-  const { updateCompany } = useStoreActions((actions: any) => actions.auth);
+  const { updateCompany: updateCompanyState } = useStoreActions(
+    (actions: any) => actions.auth
+  );
   const updateProfile: any = useMutation({
     mutationFn: (params) => {
-      return updateMe(params);
+      return updateCompany(params);
     }
   });
 
   return (
     <Formik
-      enableReinitialize
       initialValues={{
         name: company?.name ?? '',
         email: company?.email ?? '',
@@ -41,20 +42,20 @@ function CompanyProfile({ userProfile: { company } }: any) {
         phonenumber: company?.phonenumber ?? '',
         address: company?.address ?? '',
         logoUrl: company?.logoUrl ?? null,
-        favIconUrl: company?.favIconUrl ?? null,
-        logoPreview: company?.logoUrl ?? '',
-        favIcoPreview: company?.favIconUrl ?? ''
+        faviconUrl: company?.faviconUrl ?? null,
+        logoPreview: company?.logo?.url ?? '',
+        favIcoPreview: company?.favicon?.url ?? ''
       }}
       onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
         updateProfile.mutate(
           {
-            ...values
+            ...values,
+            id: company?.id
           },
           {
             onSuccess: (data: any) => {
-              resetForm();
-              console.log('data', data);
-              updateCompany(data);
+
+              updateCompanyState(data);
 
               openAlert({
                 severity: 'success',
@@ -130,8 +131,10 @@ function CompanyProfile({ userProfile: { company } }: any) {
               <Grid xs={12} container item spacing={2}>
                 <Grid item xs={6}>
                   <Upload
+                    id={'logo'}
                     title={'Logo'}
                     imageViewWithFile={true}
+                    url={values?.logoPreview}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('logoUrl', key);
                       setFieldValue('logoPreview', key);
@@ -142,9 +145,12 @@ function CompanyProfile({ userProfile: { company } }: any) {
                 </Grid>
                 <Grid item xs={6}>
                   <Upload
+                    id={'favicon'}
+                    url={values?.favIcoPreview}
+                    imageViewWithFile={true}
                     title={'Fav Icon'}
                     onComplete={({ preview, key }: any) => {
-                      setFieldValue('favIconUrl', key);
+                      setFieldValue('faviconUrl', key);
                       setFieldValue('favIcoPreview', key);
                     }}
                     infoText={''}

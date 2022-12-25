@@ -207,6 +207,18 @@ export const updateMe = async (params: any) => {
   });
   return data;
 };
+export const updateMyPassword = async (params: any) => {
+  const { data } = await instance.post('/users/me/change-password', {
+    ...params
+  });
+  return data;
+};
+export const updateCompany = async (params: any) => {
+  const { data } = await instance.post('/company/add-update', {
+    ...params
+  });
+  return data;
+};
 
 export const fetchUsersList = async (role?: any) => {
   const { data } = await instance.get('/users/list' + `?role=${role}`);

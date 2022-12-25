@@ -381,7 +381,9 @@ export default function MiniDrawer() {
             >
               <Link href={`/`} passHref>
                 <Image
-                  src={'/images/topbar/logo.svg'}
+                  src={
+                    userProfile?.company?.logo?.url ?? '/images/topbar/logo.svg'
+                  }
                   width={'70px'}
                   height={'58px'}
                   alt={'logo'}
