@@ -18,6 +18,8 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import InboxIcon from '@mui/icons-material/MoveToInbox';
 import MailIcon from '@mui/icons-material/Mail';
+import LogoutIcon from '@mui/icons-material/Logout';
+
 import Image from 'next/image';
 import {
   Button as MuiButton,
@@ -524,12 +526,7 @@ export default function MiniDrawer() {
                     <ListItem disablePadding>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemIcon>
-                          <Image
-                            width={'26px'}
-                            height={'26px'}
-                            src={'/images/settings.svg'}
-                            alt={'icon'}
-                          />
+                          <LogoutIcon />
                         </ListItemIcon>
                         <ListItemText primary="Sign out" />
                       </ListItemButton>
