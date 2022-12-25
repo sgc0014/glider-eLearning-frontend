@@ -43,9 +43,9 @@ function CompanyProfile({ userProfile: { company } }: any) {
         phonenumber: company?.phonenumber ?? '',
         address: company?.address ?? '',
         logoUrl: company?.logoUrl ?? null,
-        favIconUrl: company?.favIconUrl ?? null,
+        faviconUrl: company?.faviconUrl ?? null,
         logoPreview: company?.logo?.url ?? '',
-        favIcoPreview: company?.favIconUrl ?? ''
+        favIcoPreview: company?.favicon?.url ?? ''
       }}
       onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
         updateProfile.mutate(
@@ -149,7 +149,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
                     url={values?.favIcoPreview}
                     title={'Fav Icon'}
                     onComplete={({ preview, key }: any) => {
-                      setFieldValue('favIconUrl', key);
+                      setFieldValue('faviconUrl', key);
                       setFieldValue('favIcoPreview', key);
                     }}
                     infoText={''}
