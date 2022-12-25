@@ -120,7 +120,7 @@ function Curriculum() {
               Yup.object().shape({
                 question: Yup.string()
                   .required('Question is required')
-                  .max(160, 'Maximum 160 characters allowed'),
+                  .max(260, 'Maximum 160 characters allowed'),
                 answers: Yup.array().of(
                   Yup.object().shape({
                     text: Yup.string().required('Answer is required')

@@ -35,7 +35,6 @@ function CompanyProfile({ userProfile: { company } }: any) {
 
   return (
     <Formik
-      enableReinitialize
       initialValues={{
         name: company?.name ?? '',
         email: company?.email ?? '',
@@ -55,8 +54,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
           },
           {
             onSuccess: (data: any) => {
-              resetForm();
-              console.log('data', data);
+
               updateCompanyState(data);
 
               openAlert({
@@ -133,6 +131,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
               <Grid xs={12} container item spacing={2}>
                 <Grid item xs={6}>
                   <Upload
+                    id={'logo'}
                     title={'Logo'}
                     imageViewWithFile={true}
                     url={values?.logoPreview}
@@ -146,7 +145,9 @@ function CompanyProfile({ userProfile: { company } }: any) {
                 </Grid>
                 <Grid item xs={6}>
                   <Upload
+                    id={'favicon'}
                     url={values?.favIcoPreview}
+                    imageViewWithFile={true}
                     title={'Fav Icon'}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('faviconUrl', key);

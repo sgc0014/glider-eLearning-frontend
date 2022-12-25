@@ -183,12 +183,12 @@ export const Answer = ({
   let formQuestion =
     values.lessons[activeLesson].quiz.questions[activeQuestion];
 
-  useEffect(() => {
-    setFieldValue(
-      `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
-      false
-    );
-  }, [questionTypeChange]);
+  // useEffect(() => {
+  //   setFieldValue(
+  //     `lessons.${activeLesson}.quiz.questions.${activeQuestion}.answers.${activeAnswer}.isCorrect`,
+  //     false
+  //   );
+  // }, [questionTypeChange]);
 
   const handleDeleteChoice = (helper: FieldArrayRenderProps, index: any) => {
     helper.remove(index);
