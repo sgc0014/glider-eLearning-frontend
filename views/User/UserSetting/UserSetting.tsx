@@ -4,6 +4,7 @@ import { useStoreState } from 'easy-peasy';
 import Image from 'next/image';
 import React from 'react';
 import EditUser from './components/EditModal';
+import ChangePassword from './components/ChangePasswordModal';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
@@ -36,7 +37,7 @@ function UserSetting() {
         <Box display={'flex'} alignItems={'center'} gap={'26px'}>
           <EditUser userProfile={userProfile} />
 
-          <Button variant={'contained'}>Change password</Button>
+          <ChangePassword />
         </Box>
       </Box>
     </Box>

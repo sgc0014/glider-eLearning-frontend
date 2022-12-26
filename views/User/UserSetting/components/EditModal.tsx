@@ -2,15 +2,13 @@ import {
   Button,
   Dialog,
   DialogContent,
-  DialogTitle,
   FormLabel,
   Grid,
-  List,
   Typography
 } from '@mui/material';
-import { Box, styled, TypographyProps } from '@mui/system';
+import { Box, TypographyProps, styled } from '@mui/system';
 import { useMutation } from '@tanstack/react-query';
-import { createUsers, updateMe, updateUsers } from 'api/api';
+import { updateMe } from 'api/api';
 import { UserRole } from 'constant';
 import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
