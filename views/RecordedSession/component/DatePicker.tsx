@@ -8,6 +8,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { StaticDatePicker } from '@mui/x-date-pickers/StaticDatePicker';
 import { PickersDay, PickersDayProps } from '@mui/x-date-pickers/PickersDay';
 import { Popover } from '@mui/material';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
 dayjs.extend(isBetweenPlugin);
 
@@ -90,6 +91,9 @@ export default function CustomDay({ value, setValue }: any) {
         aria-describedby={id}
         onClick={(e: any) => handleClick(e)}
         placeholder={'MM DD - MM DD'}
+        InputProps={{
+          endAdornment: <CalendarMonthIcon />
+        }}
       />
       <Popover
         id={id}

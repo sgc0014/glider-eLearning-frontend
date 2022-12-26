@@ -212,10 +212,10 @@ export default function Courses() {
         </Box>
         <Box>
           <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
-            Search Course
+            Search Recorded Session
           </InputLabel>
           <TextField
-            placeholder="Search"
+            placeholder="search by session name"
             InputProps={{
               endAdornment: <SearchIcon />
             }}

@@ -154,7 +154,32 @@ export default function MiniDrawer() {
       path: '/recorded-session'
     }
   ]);
-
+  {
+    console.log('userProfile', userProfile);
+  }
+  const SubMenu = [
+    {
+      name: 'Dashboard',
+      path: '/manage/dashboard',
+      icon: '/images/topbar/dashboard.svg',
+      active: false,
+      visible: userProfile?.role === UserRole.ADMIN
+    },
+    {
+      name: 'User Profile',
+      path: '/user',
+      icon: '/images/user.svg',
+      active: false,
+      visible: userProfile?.role === UserRole.MEMBER
+    },
+    {
+      name: 'Settings',
+      path: '/manage/settings',
+      icon: '/images/settings.svg',
+      active: false,
+      visible: userProfile?.role === UserRole.ADMIN
+    }
+  ];
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -292,7 +317,26 @@ export default function MiniDrawer() {
                     }}
                   >
                     <List>
-                      <Link href="/manage/dashboard" passHref>
+                      {SubMenu?.filter((item: any) => item?.visible).map(
+                        (menu: any) => (
+                          <Link key={menu?.link} href={menu?.path} passHref>
+                            <ListItem disablePadding component="a">
+                              <ListItemButton>
+                                <ListItemIcon>
+                                  <Image
+                                    width={'26px'}
+                                    height={'26px'}
+                                    src={menu?.icon}
+                                    alt={'icon'}
+                                  />
+                                </ListItemIcon>
+                                <ListItemText primary={menu?.name} />
+                              </ListItemButton>
+                            </ListItem>
+                          </Link>
+                        )
+                      )}
+                      {/* <Link href="/manage/dashboard" passHref>
                         <ListItem disablePadding component="a">
                           <ListItemButton>
                             <ListItemIcon>
@@ -336,7 +380,7 @@ export default function MiniDrawer() {
                             <ListItemText primary="Settings" />
                           </ListItemButton>
                         </ListItem>
-                      </Link>
+                      </Link> */}
                       <ListItem disablePadding>
                         <ListItemButton onClick={handleLogout}>
                           <ListItemIcon>
@@ -473,51 +517,26 @@ export default function MiniDrawer() {
                   }}
                 >
                   <List>
-                    <Link href="/manage/dashboard" passHref>
-                      <ListItem disablePadding component="a">
-                        <ListItemButton>
-                          <ListItemIcon>
-                            <Image
-                              width={'26px'}
-                              height={'26px'}
-                              src={'/images/topbar/dashboard.svg'}
-                              alt={'icon'}
-                            />
-                          </ListItemIcon>
-                          <ListItemText primary="Dashboard" />
-                        </ListItemButton>
-                      </ListItem>
-                    </Link>
-                    <Link href="/manage/settings" passHref>
-                      <ListItem disablePadding component="a">
-                        <ListItemButton>
-                          <ListItemIcon>
-                            <Image
-                              width={'26px'}
-                              height={'26px'}
-                              src={'/images/user.svg'}
-                              alt={'icon'}
-                            />
-                          </ListItemIcon>
-                          <ListItemText primary="User Profile" />
-                        </ListItemButton>
-                      </ListItem>
-                    </Link>
-                    <Link href="/manage/settings" passHref>
-                      <ListItem disablePadding component="a">
-                        <ListItemButton>
-                          <ListItemIcon>
-                            <Image
-                              width={'26px'}
-                              height={'26px'}
-                              src={'/images/settings.svg'}
-                              alt={'icon'}
-                            />
-                          </ListItemIcon>
-                          <ListItemText primary="Settings" />
-                        </ListItemButton>
-                      </ListItem>
-                    </Link>
+                    {SubMenu?.filter((item: any) => item?.visible).map(
+                      (menu: any) => (
+                        <Link key={menu?.link} href={menu?.path} passHref>
+                          <ListItem disablePadding component="a">
+                            <ListItemButton>
+                              <ListItemIcon>
+                                <Image
+                                  width={'26px'}
+                                  height={'26px'}
+                                  src={menu?.icon}
+                                  alt={'icon'}
+                                />
+                              </ListItemIcon>
+                              <ListItemText primary={menu?.name} />
+                            </ListItemButton>
+                          </ListItem>
+                        </Link>
+                      )
+                    )}
+
                     <ListItem disablePadding>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemIcon>

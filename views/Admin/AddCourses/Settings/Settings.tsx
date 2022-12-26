@@ -253,10 +253,10 @@ function Settings() {
                     <Grid item xs={12}>
                       <Field
                         name="instructors"
+                        fullWidth
                         component={Autocomplete}
                         options={instructors}
                         getOptionLabel={(option: any) => option?.name}
-                        style={{ width: 300 }}
                         multiple
                         onChange={(event: any, values: any) => {
                           handleChangeInstructors(values);

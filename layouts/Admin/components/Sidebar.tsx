@@ -16,8 +16,9 @@ import ListItemText from '@mui/material/ListItemText';
 import InboxIcon from '@mui/icons-material/MoveToInbox';
 import MailIcon from '@mui/icons-material/Mail';
 import { Box } from '@mui/system';
+import Image from 'next/image';
 
-const drawerWidth = 240;
+const drawerWidth = 315;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -81,22 +82,22 @@ export default function MiniDrawer() {
     {
       name: 'Courses',
       route: '/manage/dashboard',
-      icon: <InboxIcon />
+      icon: '/images/Courses.png'
     },
     {
       name: 'Recorded Session',
       route: '/manage/recorded-session',
-      icon: <MailIcon />
+      icon: '/images/video.png'
     },
     {
       name: 'Settings',
       route: '/manage/settings',
-      icon: <MailIcon />
+      icon: '/images/Settings.png'
     },
     {
       name: 'User list',
       route: '/manage/userList',
-      icon: <MailIcon />
+      icon: '/images/userList.png'
     }
   ];
 
@@ -114,23 +115,31 @@ export default function MiniDrawer() {
       open={open}
     >
       <DrawerHeader>
-        <Box textAlign={'center'} flex={1}>
+        <Box flex={1} pl={'22px'}>
           {open && (
-            <Link href={`/`} passHref>
-              <Typography
-                sx={{
-                  fontWeight: 400,
-                  fontsize: '22px',
-                  lineheight: '27px',
-                  color: '#fff',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.2em',
-                  cursor: 'pointer'
-                }}
-              >
-                Glider
-              </Typography>
-            </Link>
+            <Box display={'flex'} gap={'15px'}>
+              <Image
+                src={'/images/altLogo.png'}
+                width={'48px'}
+                height={'41px'}
+                objectFit={'contain'}
+                alt={'logo'}
+              />
+              <Link href={`/`} passHref>
+                <Typography
+                  sx={{
+                    fontWeight: 400,
+                    fontsize: '16px',
+                    lineheight: '19px',
+                    color: '#fff',
+                    cursor: 'pointer'
+                  }}
+                >
+                  Glider
+                  <br /> Consultancy
+                </Typography>
+              </Link>
+            </Box>
           )}
         </Box>
         <Box>
@@ -145,7 +154,7 @@ export default function MiniDrawer() {
           )}
         </Box>
       </DrawerHeader>
-      <Divider />
+      <Divider sx={{ marginBottom: '30px' }} />
       <List>
         {path.map((item, index) => (
           <Link key={item.name} href={item?.route}>
@@ -165,7 +174,12 @@ export default function MiniDrawer() {
                     color: 'white'
                   }}
                 >
-                  {item.icon}
+                  <Image
+                    src={item.icon ?? '/'}
+                    width={'24px'}
+                    height={'24px'}
+                    alt={'icons'}
+                  />
                 </ListItemIcon>
                 <ListItemText
                   primary={<Typography color={'white'}>{item.name}</Typography>}
