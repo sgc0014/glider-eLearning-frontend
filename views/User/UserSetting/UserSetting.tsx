@@ -20,13 +20,14 @@ function UserSetting() {
   const { userProfile } = useStoreState((actions: any) => actions.auth);
 
   return (
-    <Box display={'flex'} gap={'50px'} alignItems={'center'}>
+    <Box display={'flex'} gap={'50px'} alignItems={'center'} mb={'60px'}>
       <Box>
         <Image
           width={'253px'}
           height={'245px'}
           src={'/images/user.png'}
           alt={'user'}
+          objectFit={'contain'}
         />
       </Box>
       <Box display={'flex'} gap={'15px'} flexDirection={'column'}>
@@ -36,7 +37,6 @@ function UserSetting() {
         </Box>
         <Box display={'flex'} alignItems={'center'} gap={'26px'}>
           <EditUser userProfile={userProfile} />
-
           <ChangePassword />
         </Box>
       </Box>

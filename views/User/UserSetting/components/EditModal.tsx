@@ -40,8 +40,8 @@ function EditUser({ userProfile }: any) {
   };
 
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
-  const { editUsersSuccess, deleteUsersSuccess } = useStoreActions(
-    (actions: any) => actions.users
+  const { updateProfile: updateProfileState } = useStoreActions(
+    (actions: any) => actions.auth
   );
 
   const createUserMutation: any = useMutation({
@@ -76,10 +76,10 @@ function EditUser({ userProfile }: any) {
                 {
                   onSuccess: (data: any) => {
                     resetForm();
-                    editUsersSuccess(data);
+                    updateProfileState(data);
                     openAlert({
                       severity: 'success',
-                      message: 'User updated.'
+                      message: 'Password updated.'
                     });
                     handleClose();
                   }

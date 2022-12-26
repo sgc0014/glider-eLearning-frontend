@@ -317,23 +317,25 @@ export default function MiniDrawer() {
                     }}
                   >
                     <List>
-                      {SubMenu?.map((menu: any) => (
-                        <Link key={menu?.link} href={menu?.path} passHref>
-                          <ListItem disablePadding component="a">
-                            <ListItemButton>
-                              <ListItemIcon>
-                                <Image
-                                  width={'26px'}
-                                  height={'26px'}
-                                  src={menu?.icon}
-                                  alt={'icon'}
-                                />
-                              </ListItemIcon>
-                              <ListItemText primary={menu?.name} />
-                            </ListItemButton>
-                          </ListItem>
-                        </Link>
-                      ))}
+                      {SubMenu?.filter((item: any) => item?.visible).map(
+                        (menu: any) => (
+                          <Link key={menu?.link} href={menu?.path} passHref>
+                            <ListItem disablePadding component="a">
+                              <ListItemButton>
+                                <ListItemIcon>
+                                  <Image
+                                    width={'26px'}
+                                    height={'26px'}
+                                    src={menu?.icon}
+                                    alt={'icon'}
+                                  />
+                                </ListItemIcon>
+                                <ListItemText primary={menu?.name} />
+                              </ListItemButton>
+                            </ListItem>
+                          </Link>
+                        )
+                      )}
                       {/* <Link href="/manage/dashboard" passHref>
                         <ListItem disablePadding component="a">
                           <ListItemButton>
@@ -515,23 +517,25 @@ export default function MiniDrawer() {
                   }}
                 >
                   <List>
-                    {SubMenu?.map((menu: any) => (
-                      <Link key={menu?.link} href={menu?.path} passHref>
-                        <ListItem disablePadding component="a">
-                          <ListItemButton>
-                            <ListItemIcon>
-                              <Image
-                                width={'26px'}
-                                height={'26px'}
-                                src={menu?.icon}
-                                alt={'icon'}
-                              />
-                            </ListItemIcon>
-                            <ListItemText primary={menu?.name} />
-                          </ListItemButton>
-                        </ListItem>
-                      </Link>
-                    ))}
+                    {SubMenu?.filter((item: any) => item?.visible).map(
+                      (menu: any) => (
+                        <Link key={menu?.link} href={menu?.path} passHref>
+                          <ListItem disablePadding component="a">
+                            <ListItemButton>
+                              <ListItemIcon>
+                                <Image
+                                  width={'26px'}
+                                  height={'26px'}
+                                  src={menu?.icon}
+                                  alt={'icon'}
+                                />
+                              </ListItemIcon>
+                              <ListItemText primary={menu?.name} />
+                            </ListItemButton>
+                          </ListItem>
+                        </Link>
+                      )
+                    )}
 
                     <ListItem disablePadding>
                       <ListItemButton onClick={handleLogout}>
