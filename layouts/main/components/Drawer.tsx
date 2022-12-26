@@ -67,7 +67,7 @@ const AppBar = styled(MuiAppBar, {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
   }),
-  [theme.breakpoints.down(768)]: {
+  [theme.breakpoints.down('sm')]: {
     backgroundColor: theme.palette.primary.main,
     borderRadius: '0 0 20px 20px',
     height: 'auto'
@@ -106,12 +106,12 @@ const StyledTypography = styled(Typography, {
     borderBottom: '3px solid #006453'
   }),
   whiteSpace: 'nowrap',
-  [theme.breakpoints.down(768)]: {
+  [theme.breakpoints.down('sm')]: {
     color: '#fff',
     fontSize: '12px',
     ...(active && {
       borderBottom: '3px solid #fff'
-    }),
+    })
   }
 }));
 
@@ -180,7 +180,7 @@ export default function MiniDrawer() {
 
   const modalOpen = Boolean(anchorEl);
   const id = modalOpen ? 'simple-popover' : undefined;
-  const smallScreen = useMediaQuery(theme.breakpoints.down(768));
+  const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   const [tabsList, setTabsList] = React.useState([
     {
