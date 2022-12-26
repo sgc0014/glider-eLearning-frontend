@@ -30,6 +30,7 @@ import { isEmpty } from 'lodash';
 import VideoSection from './components/VideoSection';
 import QuizSection from './components/QuizSection';
 import PdfSection from './components/pdfSection';
+import Link from 'next/link';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -166,6 +167,12 @@ export default function Courses() {
       </Box>
     );
   }
+
+  const parsedAttachment =
+    selectedLessons?.video?.attachment &&
+    typeof selectedLessons?.video?.attachment === 'string'
+      ? JSON.parse(selectedLessons?.video?.attachment)
+      : selectedLessons?.video?.attachment;
   return (
     <NewWrapper display={'flex'} gap={'10px'}>
       <Box flex={'70%'} width={'100%'}>
@@ -196,18 +203,19 @@ export default function Courses() {
               selectedLessons={selectedLessons}
             />
           ))}
-      </Box>
-      {/* <StyledBox2 p={'31px 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+          </Box>
+        <StyledBox2 p={'0 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
         <Box sx={{ width: '100%' }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
               value={value}
               onChange={handleChange}
               aria-label="basic tabs example"
+              variant="scrollable"
             >
-              <StyledTab label="Item One" />
-              <StyledTab label="Item Two" />
-              <StyledTab label="Item Three" />
+              <StyledTab label="Lecture Notes" />
+              {<StyledTab label="About Instructor" />}
+              {<StyledTab label="Lecture Handouts" />}
             </Tabs>
           </Box>
           <TabPanel value={value} index={0}>
@@ -228,14 +236,40 @@ export default function Courses() {
               </Button>
             </Box>
           </TabPanel>
+
           <TabPanel value={value} index={1}>
-            Item Two
+            <Box display={'flex'} flexDirection="column" gap={'15px'}>
+              {course?.instructors &&
+                course?.instructors.map((person: any) => (
+                  <Box key={person?.id} display={'flex'} flexDirection="column">
+                    <Box display={'flex'} gap={'10px'}>
+                      <Typography>Name:</Typography>
+                      <Typography>{person?.name}</Typography>
+                    </Box>
+                    <Box display={'flex'} gap={'10px'}>
+                      <Typography>Email:</Typography>
+                      <Typography>{person?.email}</Typography>
+                    </Box>
+                  </Box>
+                ))}
+            </Box>
           </TabPanel>
           <TabPanel value={value} index={2}>
-            Item Three
+            <Box display={'flex'} flexDirection={'column'} gap={'10px'}>
+              {parsedAttachment &&
+                parsedAttachment.map((attachment: any, index: any) => (
+                  <Link key={index} href={attachment?.url ?? '/'} passHref>
+                    <a target="_blank" rel="noopener noreferrer">
+                      <Button>
+                        {attachment?.filename ?? 'Download Lecture Notes'}
+                      </Button>
+                    </a>
+                  </Link>
+                ))}
+            </Box>
           </TabPanel>
         </Box>
-      </StyledBox2> */}
+      </StyledBox2>
     </NewWrapper>
   );
 }
