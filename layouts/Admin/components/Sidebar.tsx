@@ -82,22 +82,22 @@ export default function MiniDrawer() {
     {
       name: 'Courses',
       route: '/manage/dashboard',
-      icon: '/images/Courses.png'
+      icon: '/images/courses.svg'
     },
     {
       name: 'Recorded Session',
       route: '/manage/recorded-session',
-      icon: '/images/video.png'
+      icon: '/images/video2.svg'
     },
     {
       name: 'Settings',
       route: '/manage/settings',
-      icon: '/images/Settings.png'
+      icon: '/images/settings2.svg'
     },
     {
       name: 'User list',
       route: '/manage/userList',
-      icon: '/images/userList.png'
+      icon: '/images/userList.svg'
     }
   ];
 
@@ -119,7 +119,7 @@ export default function MiniDrawer() {
           {open && (
             <Box display={'flex'} gap={'15px'}>
               <Image
-                src={'/images/altLogo.png'}
+                src={'/images/altLogo.svg'}
                 width={'48px'}
                 height={'41px'}
                 objectFit={'contain'}
