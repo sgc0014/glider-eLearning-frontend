@@ -9,10 +9,8 @@ import { styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
 import CardList from 'components/CardList';
 import { useStoreState } from 'easy-peasy';
-import useFetchAdminRecordedSession from 'hooks/useFetchAdminRecordedSession';
 import useFetchCourse from 'hooks/useFetchCourse';
 import { useState } from 'react';
-import CourseCard from './component/courseCard';
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
   lineHeight: '29px',
@@ -57,7 +55,7 @@ export default function Courses() {
           <MenuItem value={'recordedSession'}>Recorded Session</MenuItem>
         </StyledSelect>
       </Box>
-      <CardList card={CourseCard} list={courses} />
+      <CardList list={courses} />
     </Box>
   );
 }
