@@ -94,6 +94,11 @@ export default function CustomDay({ value, setValue }: any) {
         InputProps={{
           endAdornment: <CalendarMonthIcon />
         }}
+        inputProps={{
+          style: {
+            padding: '13.5px 14px'
+          }
+        }}
       />
       <Popover
         id={id}

@@ -15,7 +15,11 @@ const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '24px',
   lineHeight: '29px',
   fontWeight: '600',
-  color: theme.palette.grey[100]
+  color: theme.palette.grey[100],
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '16px',
+    paddingLeft: '9px'
+  }
 }));
 const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
   // border: '1px solid #c4c4c4',
@@ -39,10 +43,10 @@ export default function Courses() {
         display={'flex'}
         alignItems={'center'}
         justifyContent={'space-between'}
-        mb={'46px'}
+        mb={{ xs: '25px', sm: '25px', md: '46px' }}
       >
         <StyledTypo>Glider Online courses</StyledTypo>
-        <StyledSelect
+        {/* <StyledSelect
           labelId="demo-simple-select-label"
           id="demo-simple-select"
           value={SelectedType}
@@ -53,7 +57,7 @@ export default function Courses() {
         >
           <MenuItem value={'Course'}>Course</MenuItem>
           <MenuItem value={'recordedSession'}>Recorded Session</MenuItem>
-        </StyledSelect>
+        </StyledSelect> */}
       </Box>
       <CardList list={courses} />
     </Box>

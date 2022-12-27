@@ -7,8 +7,8 @@ const StyledBox = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'collapse'
 })<any>(({ theme, collapse }) => ({
   marginTop: '110px',
-  [theme.breakpoints.down(768)]: {
-    marginTop: '200px'
+  [theme.breakpoints.down('sm')]: {
+    marginTop: '162px'
   }
 }));
 function Main({ children }: { children: React.ReactNode }) {

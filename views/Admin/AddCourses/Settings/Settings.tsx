@@ -249,55 +249,59 @@ function Settings() {
                           }}
                         />
                       </Grid>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Field
-                        name="instructors"
-                        fullWidth
-                        component={Autocomplete}
-                        options={instructors}
-                        getOptionLabel={(option: any) => option?.name}
-                        multiple
-                        onChange={(event: any, values: any) => {
-                          handleChangeInstructors(values);
-                          setFieldValue('instructors', values);
-                        }}
-                        renderOption={(
-                          props: any,
-                          option: any,
-                          { selected }: any
-                        ) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={selected}
+                      <Grid item xs={12}>
+                        <Field
+                          name="instructors"
+                          fullWidth
+                          component={Autocomplete}
+                          options={instructors}
+                          getOptionLabel={(option: any) => option?.name}
+                          multiple
+                          onChange={(event: any, values: any) => {
+                            handleChangeInstructors(values);
+                            setFieldValue('instructors', values);
+                          }}
+                          renderOption={(
+                            props: any,
+                            option: any,
+                            { selected }: any
+                          ) => (
+                            <li {...props}>
+                              <Checkbox
+                                icon={icon}
+                                checkedIcon={checkedIcon}
+                                style={{ marginRight: 8 }}
+                                checked={selected}
+                              />
+                              <Box display={'flex'} flexDirection="column">
+                                <span style={{ fontWeight: 500 }}>
+                                  {option.name}
+                                </span>
+                                <Typography
+                                  variant="body2"
+                                  color="textSecondary"
+                                >
+                                  {option?.email}
+                                </Typography>
+                              </Box>
+                            </li>
+                          )}
+                          renderInput={(params: any) => (
+                            <MuiTextField
+                              {...params}
+                              // We have to manually set the corresponding fields on the input component
+                              name="instructors"
+                              error={
+                                touched['instructors'] &&
+                                !!errors['instructors']
+                              }
+                              helperText={errors['instructors']}
+                              label="Choose your instructor"
+                              variant="outlined"
                             />
-                            <Box display={'flex'} flexDirection="column">
-                              <span style={{ fontWeight: 500 }}>
-                                {option.name}
-                              </span>
-                              <Typography variant="body2" color="textSecondary">
-                                {option?.email}
-                              </Typography>
-                            </Box>
-                          </li>
-                        )}
-                        renderInput={(params: any) => (
-                          <MuiTextField
-                            {...params}
-                            // We have to manually set the corresponding fields on the input component
-                            name="instructors"
-                            error={
-                              touched['instructors'] && !!errors['instructors']
-                            }
-                            helperText={errors['instructors']}
-                            label="Choose your instructor"
-                            variant="outlined"
-                          />
-                        )}
-                      />
+                          )}
+                        />
+                      </Grid>
                     </Grid>
                   </Grid>
                   <Grid container item xs={6} spacing={4}>

@@ -32,7 +32,10 @@ const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
 const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '16px',
   lineHeight: '19.36px',
-  fontWeight: '600'
+  fontWeight: '600',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '11px'
+  }
 }));
 function CardList({ card, list }: IProps) {
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(
@@ -60,7 +63,7 @@ function CardList({ card, list }: IProps) {
             key={index}
             sx={{
               width: '100%',
-              '@media(min-width: 40rem) ': {
+              '@media(min-width: 20rem) ': {
                 width: '50%'
               },
               '@media(min-width: 56rem)': {
@@ -68,7 +71,7 @@ function CardList({ card, list }: IProps) {
               },
               cursor: 'pointer'
             }}
-            padding={'1em'}
+            padding={{ xs: '9px', sm: '9px', md: '1em' }}
           >
             <Link
               href={`/${!item?.sessionTime ? 'courses' : 'recorded-session'}/${
@@ -116,7 +119,7 @@ function CardList({ card, list }: IProps) {
                 >
                   <Box
                     display={'flex'}
-                    mb={'17px'}
+                    mb={{ xs: '0', sm: 0, md: '17px' }}
                     justifyContent={'space-between'}
                   >
                     <StyledTypo color={'primary'}>
@@ -127,12 +130,16 @@ function CardList({ card, list }: IProps) {
                     </StyledTypo1>
                   </Box>
                   <Box
-                    mt={'34px'}
+                    mt={{ xs: '5px', sm: '5px', md: '34px' }}
                     display={'flex'}
                     justifyContent={'space-between'}
                     alignItems={'center'}
                   >
-                    <StyledTypo2 color={'grey.100'} sx={{ width: '50%' }}>
+                    <StyledTypo2
+                      color={'grey.100'}
+                      width={{ xs: '100%', sm: '100%' }}
+                      sx={{ width: '50%' }}
+                    >
                       {item?.title ?? ''} |
                     </StyledTypo2>
 
@@ -142,6 +149,7 @@ function CardList({ card, list }: IProps) {
                         textUnderlineOffset: '4px',
                         cursor: 'pointer'
                       }}
+                      display={{ xs: 'none', sm: 'none' }}
                       color={'primary'}
                     >
                       See More Details

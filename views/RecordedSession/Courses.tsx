@@ -219,6 +219,11 @@ export default function Courses() {
             InputProps={{
               endAdornment: <SearchIcon />
             }}
+            inputProps={{
+              style: {
+                padding: '13.5px 14px'
+              }
+            }}
             value={search}
             onChange={(e: any) => {
               setSearch(e.target.value);

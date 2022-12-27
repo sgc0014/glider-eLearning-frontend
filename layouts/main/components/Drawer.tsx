@@ -12,11 +12,7 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
 import { CSSObject, Theme, styled, useTheme } from '@mui/material/styles';
 import * as React from 'react';
 
-import {
-  Button as MuiButton,
-  Popover,
-  useMediaQuery
-} from '@mui/material';
+import { Button as MuiButton, Popover, useMediaQuery } from '@mui/material';
 import { UserRole } from 'constant';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import Image from 'next/image';
@@ -71,7 +67,7 @@ const AppBar = styled(MuiAppBar, {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen
   }),
-  [theme.breakpoints.down(768)]: {
+  [theme.breakpoints.down('sm')]: {
     backgroundColor: theme.palette.primary.main,
     borderRadius: '0 0 20px 20px',
     height: 'auto'
@@ -110,9 +106,12 @@ const StyledTypography = styled(Typography, {
     borderBottom: '3px solid #006453'
   }),
   whiteSpace: 'nowrap',
-  [theme.breakpoints.down(768)]: {
+  [theme.breakpoints.down('sm')]: {
     color: '#fff',
-    fontSize: '12px'
+    fontSize: '12px',
+    ...(active && {
+      borderBottom: '3px solid #fff'
+    })
   }
 }));
 
@@ -124,25 +123,6 @@ export default function MiniDrawer() {
 
   const [open, setOpen] = React.useState(true);
 
-  const [tabsList, setTabsList] = React.useState([
-    {
-      name: 'Courses',
-      path: '/',
-      icon: '/images/topbar/course.svg',
-      active: false,
-      visible: true
-    },
-    {
-      name: 'Recorded Session',
-      icon: '/images/topbar/recorded.svg',
-      active: false,
-      visible: true,
-      path: '/recorded-session'
-    }
-  ]);
-  {
-    console.log('userProfile', userProfile);
-  }
   const SubMenu = [
     {
       name: 'Dashboard',
@@ -200,7 +180,24 @@ export default function MiniDrawer() {
 
   const modalOpen = Boolean(anchorEl);
   const id = modalOpen ? 'simple-popover' : undefined;
-  const smallScreen = useMediaQuery(theme.breakpoints.down(768));
+  const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
+  const [tabsList, setTabsList] = React.useState([
+    {
+      name: 'Courses',
+      path: '/',
+      icon: smallScreen ? '/images/course.svg' : '/images/topbar/course.svg',
+      active: false,
+      visible: true
+    },
+    {
+      name: 'Recorded Session',
+      icon: smallScreen ? '/images/record.svg' : '/images/topbar/recorded.svg',
+      active: false,
+      visible: true,
+      path: '/recorded-session'
+    }
+  ]);
   const { signOutSuccess } = useStoreActions((actions: any) => actions.auth);
 
   const handleLogout = () => {
@@ -218,25 +215,56 @@ export default function MiniDrawer() {
               width={'100%'}
               display={'flex'}
               flexDirection={'column'}
-              gap={'30px'}
-              paddingBottom={'20px'}
+              p={'10px'}
             >
+              <Box display={'flex'} gap={'15px'}>
+                <Image
+                  src={'/images/altLogo.svg'}
+                  width={'48px'}
+                  height={'41px'}
+                  objectFit={'contain'}
+                  alt={'logo'}
+                />
+                <Link href={`/`} passHref>
+                  <Typography
+                    sx={{
+                      fontWeight: 400,
+                      fontsize: '16px',
+                      lineheight: '19px',
+                      color: '#fff',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Glider
+                    <br /> Consultancy
+                  </Typography>
+                </Link>
+              </Box>
               <Box
                 width={'100%'}
                 display={'flex'}
-                justifyContent={'space-around'}
                 flexWrap={'wrap'}
+                alignItems={'center'}
+                justifyContent={'center'}
+                mt={'30px'}
               >
-                <List style={{ display: 'flex' }}>
+                <Box
+                  style={{
+                    display: 'flex',
+                    width: '100%',
+                    alignItems: 'center',
+                    gap: '30px'
+                  }}
+                  justifyContent={'center'}
+                >
                   {tabsList
                     .filter((item) => item?.visible)
                     .map((tab, index) => (
                       <Link key={index} href={tab?.path} passHref>
-                        <ListItem disablePadding sx={{ display: 'block' }}>
+                        <Box>
                           <StyledListItemButton
                             sx={{
-                              minHeight: 48,
-                              px: 2.5
+                              padding: 0
                             }}
                             disableRipple
                           >
@@ -249,8 +277,8 @@ export default function MiniDrawer() {
                             >
                               <Image
                                 src={tab?.icon}
-                                width={'27px'}
-                                height={'28px'}
+                                width={'20px'}
+                                height={'20px'}
                               />
                             </ListItemIcon>
                             <ListItemText
@@ -261,24 +289,16 @@ export default function MiniDrawer() {
                               }
                             />
                           </StyledListItemButton>
-                        </ListItem>
+                        </Box>
                       </Link>
                     ))}
-                </List>
-                <Box pl={'30px'} display={'flex'} gap={'34px'}>
-                  {/* <Image
-                    src={'/notify.svg'}
-                    alt={'notify'}
-                    width={'38px'}
-                    height={'38px'}
-                  /> */}
                   <Button onClick={handleClick}>
                     <Box display={'flex'} gap={'9px'} alignItems={'center'}>
                       <Image
                         src={'/avatar.svg'}
                         alt={'notify'}
-                        width={'56px'}
-                        height={'56px'}
+                        width={smallScreen ? '34px' : '56px'}
+                        height={smallScreen ? '34px' : '56px'}
                       />
                       <Image
                         src={'/images/topbar/arrow.svg'}
