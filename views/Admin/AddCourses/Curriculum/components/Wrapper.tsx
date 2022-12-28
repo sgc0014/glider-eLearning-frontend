@@ -50,8 +50,11 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
             openModal={openModal}
             acceptText={'Confirm'}
             rejectText={'Cancel'}
-            title={'Are you sure you want to delete the lesson?'}
-            handleConfirm={() => handleDelete()}
+            title={'Are you sure you want to delete the content?'}
+            handleConfirm={() => {
+              handleDelete();
+              setOpenModal(false);
+            }}
           />
           <Field>
             {({ form }: any) => (

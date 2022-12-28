@@ -16,7 +16,14 @@ import Video from './components/Video';
 import Wrapper from './components/Wrapper';
 
 import { TextField } from 'formik-mui';
-import { isArray, isEmpty, orderBy, random, uniqueId } from 'lodash';
+import {
+  difference,
+  isArray,
+  isEmpty,
+  orderBy,
+  random,
+  uniqueId
+} from 'lodash';
 import { useRouter } from 'next/router';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -126,7 +133,7 @@ function Curriculum() {
                     text: Yup.string().required('Answer is required')
                   })
                 ),
-                explanation: Yup.string().required('Explanation is required')
+                explanation: Yup.string()
               })
             )
           })
@@ -211,11 +218,64 @@ function Curriculum() {
             }
           );
 
-          setActiveChapter(null);
+          // setActiveChapter(null);
         } else {
           if (activeLesson !== null) {
             const oldLessons: any = values.lessons;
+            let oldQuiz: any = oldLessons[activeLesson].quiz;
+            let removedQuestions = [];
+            console.log('selected', oldLessons[activeLesson]);
+            if (!oldLessons[activeLesson].isCreate) {
+              let allLessons: any = [];
 
+              course?.chapters.map((chapter: any) => {
+                allLessons = [...allLessons, ...chapter.lessons];
+                return chapter;
+              });
+              let lesson = allLessons?.find(
+                (el: any) => el?.id === oldLessons[activeLesson]?.id
+              );
+
+              if (lesson) {
+                console.log(
+                  'lesson',
+                  lesson,
+                  lesson?.quiz.questions,
+                  oldQuiz.questions,
+                  lesson?.quiz.questions?.map((el: any) => el?.id),
+                  oldQuiz.questions?.map((el: any) => el?.id)
+                );
+                removedQuestions = difference(
+                  lesson?.quiz.questions?.map((el: any) => el?.id),
+                  oldQuiz.questions?.map((el: any) => el?.id)
+                );
+
+                const newQuestions = oldQuiz.questions?.map((question: any) => {
+                  let removedAnswers: any = [];
+                  let selectedQuestion = lesson?.quiz.questions?.find(
+                    (el: any) => el?.id === question?.id
+                  );
+
+                  if (selectedQuestion) {
+                    console.log(
+                      'selectedQuestion',
+                      selectedQuestion,
+                      selectedQuestion?.answers?.map((el: any) => el?.id),
+                      question.answers?.map((el: any) => el?.id)
+                    );
+                    removedAnswers = difference(
+                      selectedQuestion?.answers?.map((el: any) => el?.id),
+                      question.answers?.map((el: any) => el?.id)
+                    );
+                  }
+                  question['removedAnswers'] = removedAnswers;
+                  return question;
+                });
+                oldQuiz['questions'] = newQuestions;
+                oldQuiz['removedQuestions'] = removedQuestions;
+              }
+              console.log('oldQuiz', oldQuiz);
+            }
             lessonMutation.mutate(
               {
                 chapterId: oldLessons[activeLesson].chapterId,
@@ -228,7 +288,7 @@ function Curriculum() {
                 video: oldLessons[activeLesson].video ?? null,
                 pdf: oldLessons[activeLesson].pdf ?? null,
                 type: oldLessons[activeLesson].type ?? null,
-                quiz: oldLessons[activeLesson].quiz ?? null
+                quiz: oldQuiz ?? null
               },
               {
                 onSuccess: (data: any) => {
@@ -404,6 +464,8 @@ function Curriculum() {
                               chapterDeleteSuccess(
                                 values.chapters[activeChapter]
                               );
+                              setActiveChapter(null);
+                              setActiveLesson(null);
                             } else {
                               chapterDeleteMutation.mutate(
                                 values.chapters[activeChapter],
@@ -411,7 +473,7 @@ function Curriculum() {
                                   onSuccess: (data: any) => {
                                     console.log('data', data);
                                     openAlert({
-                                    severity: 'success',
+                                      severity: 'success',
                                       message: 'Chapter deleted.'
                                     });
                                     chapterDeleteSuccess(
