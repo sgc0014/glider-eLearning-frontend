@@ -411,7 +411,7 @@ function Curriculum() {
                         display={'flex'}
                         flexDirection={'column'}
                         gap={'10px'}
-                        height={'69vh'}
+                        height={'60vh'}
                         overflow={'auto'}
                       >
                         {values.chapters.map((item: any, index: any) => (
