@@ -78,22 +78,22 @@ function Settings() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          {/* <Tab label="General" {...a11yProps(0)} /> */}
-          <Tab label="Security" {...a11yProps(0)} />
-          <Tab label="Company Profile" {...a11yProps(1)} />
-          <Tab label="Social Profiles" {...a11yProps(2)} />
+          <Tab label="General" {...a11yProps(0)} />
+          <Tab label="Security" {...a11yProps(1)} />
+          <Tab label="Company" {...a11yProps(2)} />
+          <Tab label="Social Profiles" {...a11yProps(3)} />
         </Tabs>
       </Box>
-      {/* <TabPanel value={value} index={0}>
-        <GeneralProfile userProfile={userProfile} />
-      </TabPanel> */}
       <TabPanel value={value} index={0}>
-        <Security />
+        <GeneralProfile userProfile={userProfile} />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        <CompanyProfile userProfile={userProfile} />
+        <Security />
       </TabPanel>
       <TabPanel value={value} index={2}>
+        <CompanyProfile userProfile={userProfile} />
+      </TabPanel>
+      <TabPanel value={value} index={3}>
         <SocialProfile userProfile={userProfile} />
       </TabPanel>
     </Box>
