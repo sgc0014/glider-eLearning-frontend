@@ -149,12 +149,17 @@ export default function Courses() {
       ></Box>
       <Box
         display={'flex'}
-        alignItems={'center'}
         justifyContent={'space-between'}
         mb={'46px'}
+        flexDirection={{ xs: 'column', sm: 'column', md: 'row' }}
       >
-        <Box display={'flex'} alignItems={'center'} gap={'17px'}>
-          <Box>
+        <Box
+          display={'flex'}
+          alignItems={'center'}
+          gap={'17px'}
+          flexWrap={'wrap'}
+        >
+          <Box width={{ xs: '100%', sm: '100%', md: 'auto' }}>
             <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
               Select Date
             </InputLabel>
@@ -162,7 +167,7 @@ export default function Courses() {
               <CustomDay value={date} setValue={setDate} />
             </FormControl>
           </Box>
-          <Box>
+          <Box width={{ xs: '100%', sm: '100%', md: 'auto' }}>
             <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
               Select Instructors
             </InputLabel>
@@ -174,7 +179,8 @@ export default function Courses() {
                 onChange={(e: any) => {
                   setInstructor(e.target.value);
                 }}
-                sx={{ width: '240px', height: '51px' }}
+                sx={{ minWidth: '240px', height: '51px' }}
+                fullWidth
                 MenuProps={MenuProps}
               >
                 {instructors.map((user: any) => (
@@ -185,7 +191,7 @@ export default function Courses() {
               </StyledSelect>
             </FormControl>
           </Box>
-          <Box>
+          <Box width={{ xs: '100%', sm: '100%', md: 'auto' }}>
             <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
               Select Session Time
             </InputLabel>
@@ -197,7 +203,8 @@ export default function Courses() {
                 onChange={(e: any) => {
                   setSession(e.target.value);
                 }}
-                sx={{ width: '240px', height: '51px' }}
+                sx={{ minWidth: '240px', height: '51px' }}
+                fullWidth
                 MenuProps={MenuProps}
                 placeholder="Morning"
               >
@@ -210,7 +217,10 @@ export default function Courses() {
             </FormControl>
           </Box>
         </Box>
-        <Box>
+        <Box
+          width={{ xs: '100%', sm: '100%', md: 'auto' }}
+          mt={{ xs: '17px', sm: '17px' }}
+        >
           <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
             Search Recorded Session
           </InputLabel>
@@ -225,6 +235,7 @@ export default function Courses() {
               }
             }}
             value={search}
+            fullWidth
             onChange={(e: any) => {
               setSearch(e.target.value);
             }}
