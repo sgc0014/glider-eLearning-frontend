@@ -52,6 +52,7 @@ interface IProps {
   url?: any;
   multiple?: any;
   imageViewWithFile?: any;
+  minHeight?: any;
 }
 function Upload({
   title,
@@ -65,7 +66,8 @@ function Upload({
   imageView = false,
   url,
   multiple = false,
-  imageViewWithFile = false
+  imageViewWithFile = false,
+  minHeight
 }: IProps) {
   const inputRef: any = React.useRef();
 
@@ -105,9 +107,7 @@ function Upload({
       onComplete(multipleUrl);
     } else {
       if (file) {
-       
         if (imageView || imageViewWithFile) {
-
           const imgUrl = URL.createObjectURL(file);
           console.log(imgUrl);
           setPreview(imgUrl);
@@ -180,7 +180,7 @@ function Upload({
           {imageView ? (
             <Box
               width={'100%'}
-              height={'109px'}
+              height={minHeight ?? '109px'}
               borderRadius={'5px'}
               sx={{ background: '#00645366' }}
               display={'flex'}
@@ -239,7 +239,6 @@ function Upload({
                 border={'0.5px dashed #006453'}
                 mt={'12px'}
               >
-               
                 {imageViewWithFile && preview ? (
                   <Box
                     minWidth={'392px'}

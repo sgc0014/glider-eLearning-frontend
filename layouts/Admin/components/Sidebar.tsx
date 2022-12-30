@@ -135,8 +135,7 @@ export default function MiniDrawer() {
                     cursor: 'pointer'
                   }}
                 >
-                  Glider
-                  <br /> Consultancy
+                 Glider Healthcare  <br /> Consulting
                 </Typography>
               </Link>
             </Box>
