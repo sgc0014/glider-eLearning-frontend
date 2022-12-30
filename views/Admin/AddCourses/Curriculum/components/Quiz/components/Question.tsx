@@ -198,7 +198,9 @@ export const Answer = ({
     <Grid container alignItems={'center'}>
       <Grid item xs={6}>
         <FormLabel>
-          <StyledTypo1>Choice {activeAnswer + 1} </StyledTypo1>
+          <StyledTypo1>
+           Answer {String.fromCharCode(activeAnswer + 1 + 64)}
+          </StyledTypo1>
         </FormLabel>
       </Grid>
       <Grid item xs={6}>
