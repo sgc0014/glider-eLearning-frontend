@@ -7,9 +7,12 @@ import {
   Typography
 } from '@mui/material';
 import { TypographyProps } from '@mui/system';
+import { useMutation } from '@tanstack/react-query';
+import { userLessonUpdate } from 'api/api';
+import { useStoreActions } from 'easy-peasy';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const StyledTypo3 = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '16px',
@@ -80,7 +83,14 @@ const StyledBox = styled(Box, {
   }
 }));
 
-function CollapseCard({ chapter, setSelectedLessons, selectedLessons }: any) {
+function CollapseCard({
+  chapter,
+  setSelectedLessons,
+  selectedLessons,
+  setSelectedChapter,
+  course,
+  setNotes
+}: any) {
   const [collapse, setCollapse] = React.useState(true);
   return (
     <Box minWidth={'381px'}>
@@ -121,6 +131,10 @@ function CollapseCard({ chapter, setSelectedLessons, selectedLessons }: any) {
                 collapse={collapse}
                 setSelectedLessons={setSelectedLessons}
                 selectedLessons={selectedLessons}
+                chapter={chapter}
+                setSelectedChapter={setSelectedChapter}
+                course={course}
+                setNotes={setNotes}
               />
             ))}
         </Box>
@@ -132,9 +146,60 @@ export const Chapter = ({
   collapse,
   lesson,
   setSelectedLessons,
-  selectedLessons
+  selectedLessons,
+  chapter,
+  setSelectedChapter,
+  course,
+  setNotes
 }: any) => {
   const router = useRouter();
+
+  const [completed, setCompleted] = useState(false);
+
+  const { openAlert } = useStoreActions((actions: any) => actions.alert);
+  const { updateLesson } = useStoreActions((actions: any) => actions.courses);
+
+  useEffect(() => {
+    if (lesson) {
+      setCompleted(lesson?.isCompleted);
+    }
+  }, [lesson]);
+
+  const lessonUpdate: any = useMutation({
+    mutationFn: (params) => {
+      return userLessonUpdate(params);
+    }
+  });
+
+  const handleCompleted = () => {
+    setCompleted(!completed);
+
+    lessonUpdate.mutate(
+      {
+        courseId: course?.id,
+        chapterId: chapter?.id,
+        lessonId: selectedLessons?.id,
+        isCompleted: !completed
+      },
+      {
+        onSuccess: (data: any) => {
+          updateLesson({
+            courseId: course?.id,
+            chapterId: chapter?.id,
+            lessonId: selectedLessons?.id,
+            isCompleted: !completed
+          });
+        },
+        onError: (data: any) => {
+          openAlert({
+            severity: 'error',
+            message: 'Something went wrong'
+          });
+        }
+      }
+    );
+  };
+
   return (
     <StyledBox
       collapse={collapse}
@@ -145,6 +210,8 @@ export const Chapter = ({
       p={'18px'}
       active={lesson?.id === selectedLessons?.id}
       onClick={() => {
+        setSelectedChapter(chapter);
+        setNotes(lesson?.notes ?? '');
         if (lesson.type === 'video') {
           setSelectedLessons(lesson);
         } else if (lesson?.type === 'quiz') {
@@ -156,7 +223,9 @@ export const Chapter = ({
     >
       <Checkbox
         color={'primary'}
-        checked={lesson?.id === selectedLessons?.id ?? false}
+        checked={completed ?? false}
+        value={completed}
+        onChange={handleCompleted}
       />
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>
