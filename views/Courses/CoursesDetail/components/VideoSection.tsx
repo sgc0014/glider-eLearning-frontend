@@ -74,7 +74,12 @@ const StyledPlayer = styled(ReactPlayer)`
     left: 0;
   }
 `;
-function VideoSection({ selectedLessons, setSelectedLessons }: any) {
+function VideoSection({
+  selectedLessons,
+  setSelectedLessons,
+  lessonUpdate,
+  selectedChapter
+}: any) {
   const [value, setValue] = React.useState(0);
   const [notes, setNotes] = React.useState('');
   const videoPlayer = React.useRef();
@@ -98,34 +103,37 @@ function VideoSection({ selectedLessons, setSelectedLessons }: any) {
       !isEmpty(course.chapters[0].lessons[0].video?.videoUrl)
     ) {
       setSelectedLessons(course.chapters[0].lessons[0]);
+      setNotes(course.chapters[0].lessons[0]?.notes)
     }
-    const localNote = localStorage.getItem('savedNote');
-
-    const savedNote =
-      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
-    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
-    if (noteExists !== -1) {
-      setNotes(savedNote[noteExists].note);
-    }
+   
   }, [course]);
   const handleSaveNotes = () => {
-    const localNote = localStorage.getItem('savedNote');
-    const savedNote =
-      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
-    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
-    if (noteExists !== -1) {
-      savedNote[noteExists].note = notes;
-    } else {
-      savedNote.push({
-        id: courseId,
-        note: notes
-      });
-    }
-    localStorage.setItem('savedNote', JSON.stringify(savedNote));
-    openAlert({
-      severity: 'success',
-      message: 'Note saved.'
-    });
+    lessonUpdate.mutate(
+      {
+        courseId: course?.id,
+
+        chapterId: selectedChapter?.id,
+
+        lessonId: selectedLessons?.id,
+
+        notes: notes
+      },
+      {
+        onSuccess: (data: any) => {
+          openAlert({
+            severity: 'success',
+            message: 'Note saved.'
+          });
+        },
+        onError: (data: any) => {
+          console.log(data);
+          openAlert({
+            severity: 'error',
+            message: 'Something went wrong'
+          });
+        }
+      }
+    );
   };
 
   const parsedAttachment =

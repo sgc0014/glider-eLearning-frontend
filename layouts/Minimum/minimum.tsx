@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import CustomAlert from 'components/CustomAlert';
 import Image from 'next/image';
 import React from 'react';
@@ -6,7 +6,7 @@ import React from 'react';
 function Minimum({ children }: { children: React.ReactNode }) {
   return (
     <React.Fragment>
-       <CustomAlert />
+      <CustomAlert />
       <Box
         display={'flex'}
         justifyContent={'center'}
@@ -15,13 +15,13 @@ function Minimum({ children }: { children: React.ReactNode }) {
         boxShadow={' 0px 4px 4px rgba(0, 0, 0, 0.25)'}
       >
         <Image
-          src={'/images/logo.png'}
-          width={'99px'}
-          height={'57px'}
-          layout={'fixed'}
+          src={'/images/newLogo.jpg'}
+          width={'115px'}
+          height={'70px'}
+          objectFit={'contain'}
           alt={'logo'}
-          objectFit={'cover'}
         />
+       
       </Box>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         {children}

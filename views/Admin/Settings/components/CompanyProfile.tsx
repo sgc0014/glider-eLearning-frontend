@@ -133,7 +133,7 @@ function CompanyProfile({ userProfile: { company } }: any) {
                   <Upload
                     id={'logo'}
                     title={'Logo'}
-                    imageViewWithFile={true}
+                    imageView={true}
                     url={values?.logoPreview}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('logoUrl', key);
@@ -141,13 +141,14 @@ function CompanyProfile({ userProfile: { company } }: any) {
                     }}
                     infoText={''}
                     quickInfo={''}
+                    minHeight={'145px'}
                   />
                 </Grid>
                 <Grid item xs={6}>
                   <Upload
                     id={'favicon'}
                     url={values?.favIcoPreview}
-                    imageViewWithFile={true}
+                    imageView={true}
                     title={'Fav Icon'}
                     onComplete={({ preview, key }: any) => {
                       setFieldValue('faviconUrl', key);
@@ -155,6 +156,8 @@ function CompanyProfile({ userProfile: { company } }: any) {
                     }}
                     infoText={''}
                     quickInfo={''}
+                    minHeight={'145px'}
+
                   />
                 </Grid>
               </Grid>

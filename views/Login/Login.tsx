@@ -1,4 +1,13 @@
-import { Box, Button, FormGroup, FormLabel, Typography } from '@mui/material';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
+import {
+  Box,
+  Button,
+  FormGroup,
+  FormLabel,
+  IconButton,
+  Typography,
+  InputAdornment
+} from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { signIn } from 'api/api';
 import { useStoreActions } from 'easy-peasy';
@@ -6,7 +15,7 @@ import { Field, Form, Formik } from 'formik';
 import { TextField } from 'formik-mui';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 
 function Login() {
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
@@ -18,6 +27,11 @@ function Login() {
     }
   });
   const router = useRouter();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => setShowPassword(!showPassword);
+  const handleMouseDownPassword = () => setShowPassword(!showPassword);
   return (
     <Box
       display={'flex'}
@@ -95,7 +109,20 @@ function Login() {
                     name={`password`}
                     inputProps={{ style: { background: '#D9D9D9' } }}
                     fullWidth
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            aria-label="toggle password visibility"
+                            onClick={handleClickShowPassword}
+                            onMouseDown={handleMouseDownPassword}
+                          >
+                            {showPassword ? <Visibility /> : <VisibilityOff />}
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }}
                   />
                 </FormGroup>
                 <Box textAlign={'right'}>

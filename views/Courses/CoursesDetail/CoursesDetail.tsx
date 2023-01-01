@@ -31,6 +31,8 @@ import VideoSection from './components/VideoSection';
 import QuizSection from './components/QuizSection';
 import PdfSection from './components/pdfSection';
 import Link from 'next/link';
+import { useMutation } from '@tanstack/react-query';
+import { userLessonUpdate } from 'api/api';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -100,6 +102,8 @@ export default function Courses() {
   const [loading, setLoading] = React.useState(true);
 
   const [selectedLessons, setSelectedLessons] = React.useState<any>(null);
+  const [selectedChapter, setSelectedChapter] = React.useState<any>(null);
+
   const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -115,6 +119,12 @@ export default function Courses() {
 
   const { userProfile } = useStoreState((state: any) => state.auth);
 
+  const lessonUpdate: any = useMutation({
+    mutationFn: (params) => {
+      return userLessonUpdate(params);
+    }
+  });
+
   React.useEffect(() => {
     if (
       !isEmpty(course) &&
@@ -122,38 +132,39 @@ export default function Courses() {
       !isEmpty(course.chapters[0].lessons)
     ) {
       setSelectedLessons(course.chapters[0].lessons[0]);
-      setLoading(false);
-    }
-    const localNote = localStorage.getItem('savedNote');
 
-    const savedNote =
-      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
-    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
-    if (noteExists !== -1) {
-      if (userProfile?.id === savedNote?.userId) {
-        setNotes(savedNote[noteExists].note);
-      }
+      setNotes(course.chapters[0].lessons[0]?.notes);
+
+      setLoading(false);
     }
   }, [course]);
   const handleSaveNotes = () => {
-    const localNote = localStorage.getItem('savedNote');
-    const savedNote =
-      localNote && typeof localNote === 'string' ? JSON.parse(localNote) : [];
-    const noteExists = savedNote.findIndex((el: any) => el?.id === courseId);
-    if (noteExists !== -1) {
-      savedNote[noteExists].note = notes;
-    } else {
-      savedNote.push({
-        id: courseId,
-        note: notes,
-        userId: userProfile?.id
-      });
-    }
-    localStorage.setItem('savedNote', JSON.stringify(savedNote));
-    openAlert({
-      severity: 'success',
-      message: 'Note saved.'
-    });
+    lessonUpdate.mutate(
+      {
+        courseId: course?.id,
+
+        chapterId: selectedChapter?.id,
+
+        lessonId: selectedLessons?.id,
+
+        notes: notes
+      },
+      {
+        onSuccess: (data: any) => {
+          openAlert({
+            severity: 'success',
+            message: 'Note saved.'
+          });
+        },
+        onError: (data: any) => {
+          console.log(data);
+          openAlert({
+            severity: 'error',
+            message: 'Something went wrong'
+          });
+        }
+      }
+    );
   };
   if (loading) {
     return (
@@ -185,6 +196,8 @@ export default function Courses() {
           <VideoSection
             selectedLessons={selectedLessons}
             setSelectedLessons={setSelectedLessons}
+            lessonUpdate={lessonUpdate}
+            selectedChapter={selectedChapter}
           />
         ) : (
           <PdfSection
@@ -201,10 +214,13 @@ export default function Courses() {
               chapter={chapter}
               key={chapter?.id}
               selectedLessons={selectedLessons}
+              setSelectedChapter={setSelectedChapter}
+              course={course}
+              setNotes={setNotes}
             />
           ))}
-          </Box>
-        <StyledBox2 p={'0 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
+      </Box>
+      <StyledBox2 p={'0 26px'} border={'1px solid rgba(0, 0, 0, 0.1)'}>
         <Box sx={{ width: '100%' }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs

@@ -41,7 +41,7 @@ function SocialProfile({ userProfile: { company } }: any) {
         twitterUrl: company?.twitterUrl ?? '',
         instagramUrl: company?.instagramUrl ?? '',
         youtubeUrl: company?.youtubeUrl ?? '',
-        linkedinUrl: company?.linkedinUrl ?? '',
+        tiktokUrl: company?.tiktokUrl ?? '',
         privacy: company?.privacy ?? null,
         term: company?.term ?? null
       }}
@@ -116,13 +116,13 @@ function SocialProfile({ userProfile: { company } }: any) {
                 <Grid item xs={12}>
                   <Box>
                     <FormLabel>
-                      <StyledTypo1>Linkedin</StyledTypo1>
+                      <StyledTypo1>Tiktok</StyledTypo1>
                     </FormLabel>
                   </Box>
                   <Field
                     component={TextField}
                     fullWidth
-                    name="linkedinUrl"
+                    name="tiktokUrl"
                     placeholder="Enter your link here"
                   />
                 </Grid>

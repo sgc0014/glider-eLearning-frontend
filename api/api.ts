@@ -26,6 +26,11 @@ export const fetchUserCourse = async () => {
   return data;
 };
 
+export const userLessonUpdate = async (params: any) => {
+  const { data } = await instance.post('users/lesson/add-update', params);
+  return data;
+};
+
 export const fetchCourseDetails = async (id: string) => {
   const { data } = await instance.get(`/course/${id}/details`);
   return data;
