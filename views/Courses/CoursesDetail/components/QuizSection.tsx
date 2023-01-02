@@ -59,40 +59,14 @@ function QuizSection({
 
   useEffect(() => {
     if (selectedLessons && userCourseInfo) {
-      let finalQuiz = selectedLessons?.quiz;
-      const exist = userCourseInfo?.quiz.find(
-        (el: any) => el?.quizId === selectedLessons?.quizId
-      );
-      if (exist) {
-        let newQuestion = finalQuiz.questions.map((oldquestion: any) => {
-          const qnData = exist.question.find(
-            (el: any) => el?.questionId === oldquestion?.id
-          );
-          let selectedAnswer: any = [];
-          console.log('qnData', qnData, oldquestion?.id);
-
-          if (qnData) {
-            selectedAnswer = JSON.parse(qnData?.answer) ?? [];
-          }
-          return {
-            ...oldquestion,
-            userAnswer: oldquestion?.answers.filter((ans: any) =>
-              selectedAnswer?.includes(ans?.id)
-            )
-          };
-        });
-        finalQuiz['questions'] = newQuestion;
-        setQuizEnd(true);
-      }
-      setQuiz(finalQuiz);
+      setQuiz(selectedLessons?.quiz);
+      setQuizEnd(selectedLessons?.quiz?.quizComplete);
     }
   }, [selectedLessons, userCourseInfo]);
 
   let currentQuestion =
     quiz?.questions && quiz?.questions[currentQuestionIndex];
   console.log('currentQuestion', currentQuestion, selectedLessons, quiz);
-
- 
 
   const addQuiz: any = useMutation({
     mutationFn: (params) => {
@@ -113,7 +87,7 @@ function QuizSection({
       let formattedQuiz = quiz;
 
       const newQuestion = formattedQuiz.questions.map((question: any) => {
-        let answer = question?.userAnswer.map((el: any) => el?.id);
+        let answer = question?.userAnswer?.map((el: any) => el?.id);
         return {
           id: question?.id,
           answer: JSON.stringify(answer)
@@ -170,7 +144,7 @@ function QuizSection({
       }
     }
     oldQuiz.questions[currentQuestionIndex] = question;
-  
+
     setQuiz({ ...oldQuiz });
   };
 

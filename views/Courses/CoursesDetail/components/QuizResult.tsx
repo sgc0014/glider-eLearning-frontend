@@ -57,7 +57,7 @@ function QuizResult({ quiz, resetQuiz }: any) {
   const calculateTotalRight = () => {
     let right = 0;
     quiz?.questions.forEach((question: any) => {
-      const isWrong = question?.userAnswer.find(
+      const isWrong = question?.userAnswer?.find(
         (answer: any) => !answer?.isCorrect
       );
 
