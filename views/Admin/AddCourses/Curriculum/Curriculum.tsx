@@ -222,9 +222,8 @@ function Curriculum() {
         } else {
           if (activeLesson !== null) {
             const oldLessons: any = values.lessons;
-            let oldQuiz: any = oldLessons[activeLesson].quiz;
+            let oldQuiz: any = oldLessons[activeLesson]?.quiz;
             let removedQuestions = [];
-            console.log('selected', oldLessons[activeLesson]);
             if (!oldLessons[activeLesson].isCreate) {
               let allLessons: any = [];
 
@@ -236,41 +235,36 @@ function Curriculum() {
                 (el: any) => el?.id === oldLessons[activeLesson]?.id
               );
 
-              if (lesson) {
-                console.log(
-                  'lesson',
-                  lesson,
-                  lesson?.quiz.questions,
-                  oldQuiz.questions,
-                  lesson?.quiz.questions?.map((el: any) => el?.id),
-                  oldQuiz.questions?.map((el: any) => el?.id)
-                );
+              if (lesson && lesson.quiz) {
+                console.log('lesson', lesson);
                 removedQuestions = difference(
-                  lesson?.quiz.questions?.map((el: any) => el?.id),
-                  oldQuiz.questions?.map((el: any) => el?.id)
+                  lesson?.quiz?.questions?.map((el: any) => el?.id),
+                  oldQuiz?.questions?.map((el: any) => el?.id)
                 );
 
-                const newQuestions = oldQuiz.questions?.map((question: any) => {
-                  let removedAnswers: any = [];
-                  let selectedQuestion = lesson?.quiz.questions?.find(
-                    (el: any) => el?.id === question?.id
-                  );
+                const newQuestions = oldQuiz?.questions?.map(
+                  (question: any) => {
+                    let removedAnswers: any = [];
+                    let selectedQuestion = lesson?.quiz?.questions?.find(
+                      (el: any) => el?.id === question?.id
+                    );
 
-                  if (selectedQuestion) {
-                    console.log(
-                      'selectedQuestion',
-                      selectedQuestion,
-                      selectedQuestion?.answers?.map((el: any) => el?.id),
-                      question.answers?.map((el: any) => el?.id)
-                    );
-                    removedAnswers = difference(
-                      selectedQuestion?.answers?.map((el: any) => el?.id),
-                      question.answers?.map((el: any) => el?.id)
-                    );
+                    if (selectedQuestion) {
+                      console.log(
+                        'selectedQuestion',
+                        selectedQuestion,
+                        selectedQuestion?.answers?.map((el: any) => el?.id),
+                        question.answers?.map((el: any) => el?.id)
+                      );
+                      removedAnswers = difference(
+                        selectedQuestion?.answers?.map((el: any) => el?.id),
+                        question?.answers?.map((el: any) => el?.id)
+                      );
+                    }
+                    question['removedAnswers'] = removedAnswers;
+                    return question;
                   }
-                  question['removedAnswers'] = removedAnswers;
-                  return question;
-                });
+                );
                 oldQuiz['questions'] = newQuestions;
                 oldQuiz['removedQuestions'] = removedQuestions;
               }
