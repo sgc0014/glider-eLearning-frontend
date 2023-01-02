@@ -241,9 +241,10 @@ function Curriculum() {
                   lesson?.quiz?.questions?.map((el: any) => el?.id),
                   oldQuiz?.questions?.map((el: any) => el?.id)
                 );
-
+                let error = false;
                 const newQuestions = oldQuiz?.questions?.map(
                   (question: any) => {
+                    //validate answer length
                     let removedAnswers: any = [];
                     let selectedQuestion = lesson?.quiz?.questions?.find(
                       (el: any) => el?.id === question?.id
@@ -262,9 +263,23 @@ function Curriculum() {
                       );
                     }
                     question['removedAnswers'] = removedAnswers;
+                   
+                    if (question?.answers.length < 2) {
+                      error = true;
+                    }
                     return question;
                   }
                 );
+                console.log(error);
+                if (error) {
+                  openAlert({
+                    severity: 'error',
+                    message: 'Atleast 2 answers required for all questions.'
+                  });
+                  setSubmitting(false);
+                  return;
+                }
+
                 oldQuiz['questions'] = newQuestions;
                 oldQuiz['removedQuestions'] = removedQuestions;
               }
