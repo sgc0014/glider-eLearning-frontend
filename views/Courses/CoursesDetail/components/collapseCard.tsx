@@ -170,25 +170,26 @@ export const Chapter = ({
       return userLessonUpdate(params);
     }
   });
-
-  const handleCompleted = () => {
+  console.log(lesson);
+  const handleCompleted = (id: any) => {
     setCompleted(!completed);
+    console.log(lesson);
 
     lessonUpdate.mutate(
       {
         courseId: course?.id,
         chapterId: chapter?.id,
-        lessonId: selectedLessons?.id,
+        lessonId: id,
         isCompleted: !completed
       },
       {
         onSuccess: (data: any) => {
-          updateLesson({
-            courseId: course?.id,
-            chapterId: chapter?.id,
-            lessonId: selectedLessons?.id,
-            isCompleted: !completed
-          });
+          // updateLesson({
+          //   courseId: course?.id,
+          //   chapterId: chapter?.id,
+          //   lessonId: selectedLessons?.id,
+          //   isCompleted: !completed
+          // });
         },
         onError: (data: any) => {
           openAlert({
@@ -211,7 +212,8 @@ export const Chapter = ({
       active={lesson?.id === selectedLessons?.id}
       onClick={() => {
         setSelectedChapter(chapter);
-        setNotes(lesson?.notes ?? '');
+        console.log('selectedLessonsselectedLessons', lesson);
+
         if (lesson.type === 'video') {
           setSelectedLessons(lesson);
         } else if (lesson?.type === 'quiz') {
@@ -225,7 +227,7 @@ export const Chapter = ({
         color={'primary'}
         checked={completed ?? false}
         value={completed}
-        onChange={handleCompleted}
+        onChange={() => handleCompleted(lesson?.id)}
       />
       <Box flex={'70%'} display={'flex'} flexDirection={'column'} gap={'9px'}>
         <StyledTypo5>

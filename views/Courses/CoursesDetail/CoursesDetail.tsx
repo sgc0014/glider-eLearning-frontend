@@ -26,13 +26,13 @@ import React from 'react';
 import { useRouter } from 'next/router';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import { useStoreActions, useStoreState } from 'easy-peasy';
-import { isEmpty } from 'lodash';
+import { groupBy, isEmpty } from 'lodash';
 import VideoSection from './components/VideoSection';
 import QuizSection from './components/QuizSection';
 import PdfSection from './components/pdfSection';
 import Link from 'next/link';
-import { useMutation } from '@tanstack/react-query';
-import { userLessonUpdate } from 'api/api';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { fetchUserCourseDetails, userLessonUpdate } from 'api/api';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -101,6 +101,7 @@ export default function Courses() {
   const [notes, setNotes] = React.useState('');
   const [loading, setLoading] = React.useState(true);
 
+  const [selectedCourse, setSelectedCourse] = React.useState<any>(null);
   const [selectedLessons, setSelectedLessons] = React.useState<any>(null);
   const [selectedChapter, setSelectedChapter] = React.useState<any>(null);
 
@@ -110,7 +111,7 @@ export default function Courses() {
   };
 
   const router = useRouter();
-  const courseId = router.query.slug;
+  const courseId: any = router.query.slug;
 
   const { isLoading } = useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
@@ -125,23 +126,59 @@ export default function Courses() {
     }
   });
 
+  const { data: userCourseInfo } = useQuery({
+    queryFn: () => {
+      return fetchUserCourseDetails(courseId);
+    },
+
+    enabled:
+      course && !isEmpty(courseId) && String(courseId) !== String(course?.id),
+    refetchOnWindowFocus: false
+  });
+
+  React.useEffect(() => {
+    if (!isEmpty(course) && userCourseInfo) {
+      let newCourse = course;
+      const newChapters = newCourse.chapters.map((chapter: any) => {
+        const newLesson = chapter.lessons.map((lesson: any) => {
+          const exist = userCourseInfo?.lesson.find(
+            (el: any) => el?.lessonId === lesson?.id
+          );
+          delete exist?.id
+          return {
+            ...lesson,
+            ...exist
+          };
+        });
+        return {
+          ...chapter,
+          lessons: newLesson
+        };
+      });
+      newCourse['chapters'] = newChapters;
+      console.log('finalllll', newCourse);
+
+      setSelectedCourse(newCourse);
+    }
+  }, [course, userCourseInfo]);
+  console.log('selectedCourse', selectedCourse,selectedLessons);
   React.useEffect(() => {
     if (
-      !isEmpty(course) &&
-      !isEmpty(course.chapters) &&
-      !isEmpty(course.chapters[0].lessons)
+      !isEmpty(selectedCourse) &&
+      !isEmpty(selectedCourse.chapters) &&
+      !isEmpty(selectedCourse.chapters[0].lessons)
     ) {
-      setSelectedLessons(course.chapters[0].lessons[0]);
+      setSelectedLessons(selectedCourse.chapters[0].lessons[0]);
 
-      setNotes(course.chapters[0].lessons[0]?.notes);
+      setNotes(selectedCourse.chapters[0].lessons[0]?.notes);
 
       setLoading(false);
     }
-  }, [course]);
+  }, [selectedCourse]);
   const handleSaveNotes = () => {
     lessonUpdate.mutate(
       {
-        courseId: course?.id,
+        courseId: selectedCourse?.id,
 
         chapterId: selectedChapter?.id,
 
@@ -191,6 +228,7 @@ export default function Courses() {
           <QuizSection
             selectedLessons={selectedLessons}
             setSelectedLessons={setSelectedLessons}
+            userCourseInfo={userCourseInfo}
           />
         ) : selectedLessons && selectedLessons?.type === 'video' ? (
           <VideoSection
@@ -207,15 +245,15 @@ export default function Courses() {
         )}
       </Box>
       <Box flex={'30%'}>
-        {course?.chapters &&
-          course.chapters.map((chapter: any) => (
+        {selectedCourse?.chapters &&
+          selectedCourse.chapters.map((chapter: any) => (
             <CollapseCard
               setSelectedLessons={setSelectedLessons}
               chapter={chapter}
               key={chapter?.id}
               selectedLessons={selectedLessons}
               setSelectedChapter={setSelectedChapter}
-              course={course}
+              course={selectedCourse}
               setNotes={setNotes}
             />
           ))}
@@ -255,8 +293,8 @@ export default function Courses() {
 
           <TabPanel value={value} index={1}>
             <Box display={'flex'} flexDirection="column" gap={'15px'}>
-              {course?.instructors &&
-                course?.instructors.map((person: any) => (
+              {selectedCourse?.instructors &&
+                selectedCourse?.instructors.map((person: any) => (
                   <Box key={person?.id} display={'flex'} flexDirection="column">
                     <Box display={'flex'} gap={'10px'}>
                       <Typography>Name:</Typography>
