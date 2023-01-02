@@ -137,70 +137,73 @@ export default function Courses() {
   });
 
   React.useEffect(() => {
-    if (!isEmpty(course) && userCourseInfo) {
+    if (!isEmpty(course)) {
       let newCourse = course;
-      const newChapters = newCourse.chapters.map((chapter: any) => {
-        const newLesson = chapter.lessons.map((lesson: any) => {
-          const exist = userCourseInfo?.lesson.find(
-            (el: any) => el?.lessonId === lesson?.id
-          );
-          let prefillId = exist?.id;
-          delete exist?.id;
-          console.log(
-            'prefill',
-            {
+      if (userCourseInfo) {
+        const newChapters = newCourse.chapters.map((chapter: any) => {
+          const newLesson = chapter.lessons.map((lesson: any) => {
+            const exist = userCourseInfo?.lesson.find(
+              (el: any) => el?.lessonId === lesson?.id
+            );
+            let prefillId = exist?.id;
+            delete exist?.id;
+            console.log(
+              'prefill',
+              {
+                ...lesson,
+                ...exist,
+                prefillId
+              },
+              exist
+            );
+            return {
               ...lesson,
               ...exist,
               prefillId
-            },
-            exist
-          );
+            };
+          });
+          const newLessonQuiz = newLesson.map((lesson: any) => {
+            let finalQuiz = lesson?.quiz;
+            const exist = userCourseInfo?.quiz.find(
+              (el: any) => el?.quizId === lesson?.quizId
+            );
+            let quizComplete = false;
+
+            if (exist) {
+              let newQuestion = finalQuiz.questions.map((oldquestion: any) => {
+                const qnData = exist.question.find(
+                  (el: any) => el?.questionId === oldquestion?.id
+                );
+                let selectedAnswer: any = [];
+                console.log('qnData', qnData, oldquestion?.id);
+
+                if (qnData) {
+                  selectedAnswer = JSON.parse(qnData?.answer) ?? [];
+                  quizComplete = true;
+                }
+                return {
+                  ...oldquestion,
+                  userAnswer: oldquestion?.answers.filter((ans: any) =>
+                    selectedAnswer?.includes(ans?.id)
+                  )
+                };
+              });
+              finalQuiz['questions'] = newQuestion;
+              finalQuiz['quizComplete'] = quizComplete;
+            }
+            lesson['quiz'] = finalQuiz;
+
+            return lesson;
+          });
+          console.log('newLessonQuiz', newLessonQuiz);
           return {
-            ...lesson,
-            ...exist,
-            prefillId
+            ...chapter,
+            lessons: newLessonQuiz
           };
         });
-        const newLessonQuiz = newLesson.map((lesson: any) => {
-          let finalQuiz = lesson?.quiz;
-          const exist = userCourseInfo?.quiz.find(
-            (el: any) => el?.quizId === lesson?.quizId
-          );
-          let quizComplete = false;
+        newCourse['chapters'] = newChapters;
+      }
 
-          if (exist) {
-            let newQuestion = finalQuiz.questions.map((oldquestion: any) => {
-              const qnData = exist.question.find(
-                (el: any) => el?.questionId === oldquestion?.id
-              );
-              let selectedAnswer: any = [];
-              console.log('qnData', qnData, oldquestion?.id);
-
-              if (qnData) {
-                selectedAnswer = JSON.parse(qnData?.answer) ?? [];
-                quizComplete = true;
-              }
-              return {
-                ...oldquestion,
-                userAnswer: oldquestion?.answers.filter((ans: any) =>
-                  selectedAnswer?.includes(ans?.id)
-                )
-              };
-            });
-            finalQuiz['questions'] = newQuestion;
-            finalQuiz['quizComplete'] = quizComplete;
-          }
-          lesson['quiz'] = finalQuiz;
-
-          return lesson;
-        });
-        console.log('newLessonQuiz', newLessonQuiz);
-        return {
-          ...chapter,
-          lessons: newLessonQuiz
-        };
-      });
-      newCourse['chapters'] = newChapters;
       console.log('finalllll', newCourse);
 
       setSelectedCourse(newCourse);
@@ -213,9 +216,11 @@ export default function Courses() {
       !isEmpty(selectedCourse.chapters) &&
       !isEmpty(selectedCourse.chapters[0].lessons)
     ) {
-      setSelectedLessons(selectedCourse.chapters[0].lessons[0]);
+      if (!selectedLessons) {
+        setSelectedLessons(selectedCourse.chapters[0].lessons[0]);
 
-      setNotes(selectedCourse.chapters[0].lessons[0]?.notes);
+        setNotes(selectedCourse.chapters[0].lessons[0]?.notes);
+      }
 
       setLoading(false);
     }
@@ -276,6 +281,7 @@ export default function Courses() {
             selectedLessons={selectedLessons}
             setSelectedLessons={setSelectedLessons}
             userCourseInfo={userCourseInfo}
+            chapter={selectedChapter}
           />
         ) : selectedLessons && selectedLessons?.type === 'video' ? (
           <VideoSection
