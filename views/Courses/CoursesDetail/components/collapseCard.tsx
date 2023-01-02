@@ -215,14 +215,10 @@ export const Chapter = ({
         setSelectedChapter(chapter);
         console.log('selectedLessonsselectedLessons', lesson);
         setNotes(lesson.notes);
-
-        if (lesson.type === 'video') {
-          setSelectedLessons(lesson);
-        } else if (lesson?.type === 'quiz') {
-          setSelectedLessons(lesson);
-        } else {
-          setSelectedLessons(lesson);
-        }
+        // if (!lesson?.isCompleted) {
+        //   handleCompleted(lesson?.id);
+        // }
+        setSelectedLessons(lesson);
       }}
     >
       <Checkbox

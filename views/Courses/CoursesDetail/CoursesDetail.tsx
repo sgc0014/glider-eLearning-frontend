@@ -161,9 +161,43 @@ export default function Courses() {
             prefillId
           };
         });
+        const newLessonQuiz = newLesson.map((lesson: any) => {
+          let finalQuiz = lesson?.quiz;
+          const exist = userCourseInfo?.quiz.find(
+            (el: any) => el?.quizId === lesson?.quizId
+          );
+          let quizComplete = false;
+
+          if (exist) {
+            let newQuestion = finalQuiz.questions.map((oldquestion: any) => {
+              const qnData = exist.question.find(
+                (el: any) => el?.questionId === oldquestion?.id
+              );
+              let selectedAnswer: any = [];
+              console.log('qnData', qnData, oldquestion?.id);
+
+              if (qnData) {
+                selectedAnswer = JSON.parse(qnData?.answer) ?? [];
+                quizComplete = true;
+              }
+              return {
+                ...oldquestion,
+                userAnswer: oldquestion?.answers.filter((ans: any) =>
+                  selectedAnswer?.includes(ans?.id)
+                )
+              };
+            });
+            finalQuiz['questions'] = newQuestion;
+            finalQuiz['quizComplete'] = quizComplete;
+          }
+          lesson['quiz'] = finalQuiz;
+
+          return lesson;
+        });
+        console.log('newLessonQuiz', newLessonQuiz);
         return {
           ...chapter,
-          lessons: newLesson
+          lessons: newLessonQuiz
         };
       });
       newCourse['chapters'] = newChapters;
@@ -196,7 +230,8 @@ export default function Courses() {
         lessonId: selectedLessons?.id,
 
         notes: notes,
-        id: selectedLessons?.prefillId ?? null
+        id: selectedLessons?.prefillId ?? null,
+        isCompleted: selectedLessons?.completed ?? false
       },
       {
         onSuccess: (data: any) => {
