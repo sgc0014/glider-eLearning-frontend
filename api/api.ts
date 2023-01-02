@@ -29,9 +29,21 @@ export const userLessonUpdate = async (params: any) => {
   const { data } = await instance.post('users/lesson/add-update', params);
   return data;
 };
+export const addQuizLesson = async (params: any) => {
+  const { data } = await instance.post('users/quiz/add', params);
+  return data;
+};
+export const deleteUserQuizLesson = async (params: any) => {
+  const { data } = await instance.post(`users/quiz/${params?.id}/delete`);
+  return data;
+};
 
 export const fetchCourseDetails = async (id: string) => {
   const { data } = await instance.get(`/course/${id}/details`);
+  return data;
+};
+export const fetchUserCourseDetails = async (id: string) => {
+  const { data } = await instance.get(`/users/course/${id}/view`);
   return data;
 };
 
