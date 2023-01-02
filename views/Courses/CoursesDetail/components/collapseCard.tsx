@@ -180,7 +180,8 @@ export const Chapter = ({
         courseId: course?.id,
         chapterId: chapter?.id,
         lessonId: id,
-        isCompleted: !completed
+        isCompleted: !completed,
+        id: selectedLessons?.prefillId ?? null
       },
       {
         onSuccess: (data: any) => {
@@ -213,6 +214,7 @@ export const Chapter = ({
       onClick={() => {
         setSelectedChapter(chapter);
         console.log('selectedLessonsselectedLessons', lesson);
+        setNotes(lesson.notes);
 
         if (lesson.type === 'video') {
           setSelectedLessons(lesson);

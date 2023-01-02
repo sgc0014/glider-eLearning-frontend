@@ -80,10 +80,11 @@ function VideoSection({
   selectedLessons,
   setSelectedLessons,
   lessonUpdate,
-  selectedChapter
+  selectedChapter,
+  notes,
+  setNotes
 }: any) {
   const [value, setValue] = React.useState(0);
-  const [notes, setNotes] = React.useState('');
   const [selectedCourse, setSelectedCourse] = React.useState<any>(null);
 
   const videoPlayer = React.useRef();

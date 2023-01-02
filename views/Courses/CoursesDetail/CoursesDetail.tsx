@@ -144,10 +144,21 @@ export default function Courses() {
           const exist = userCourseInfo?.lesson.find(
             (el: any) => el?.lessonId === lesson?.id
           );
-          delete exist?.id
+          let prefillId = exist?.id;
+          delete exist?.id;
+          console.log(
+            'prefill',
+            {
+              ...lesson,
+              ...exist,
+              prefillId
+            },
+            exist
+          );
           return {
             ...lesson,
-            ...exist
+            ...exist,
+            prefillId
           };
         });
         return {
@@ -161,7 +172,7 @@ export default function Courses() {
       setSelectedCourse(newCourse);
     }
   }, [course, userCourseInfo]);
-  console.log('selectedCourse', selectedCourse,selectedLessons);
+  console.log('selectedCourse', selectedCourse, selectedLessons, notes);
   React.useEffect(() => {
     if (
       !isEmpty(selectedCourse) &&
@@ -184,7 +195,8 @@ export default function Courses() {
 
         lessonId: selectedLessons?.id,
 
-        notes: notes
+        notes: notes,
+        id: selectedLessons?.prefillId ?? null
       },
       {
         onSuccess: (data: any) => {
@@ -236,6 +248,8 @@ export default function Courses() {
             setSelectedLessons={setSelectedLessons}
             lessonUpdate={lessonUpdate}
             selectedChapter={selectedChapter}
+            notes={notes}
+            setNotes={setNotes}
           />
         ) : (
           <PdfSection

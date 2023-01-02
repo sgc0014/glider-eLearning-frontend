@@ -170,13 +170,7 @@ function QuizSection({
       }
     }
     oldQuiz.questions[currentQuestionIndex] = question;
-    // localStorage.setItem(
-    //   'localQuiz',
-    //   JSON.stringify({
-    //     userId: userProfile?.id,
-    //     quiz: oldQuiz
-    //   })
-    // );
+  
     setQuiz({ ...oldQuiz });
   };
 
@@ -193,7 +187,6 @@ function QuizSection({
     oldQuiz['questions'] = newQuestions;
     setQuiz(oldQuiz);
     setQuizEnd(false);
-    // localStorage.removeItem('localQuiz');
   };
   return (
     <Fragment>
