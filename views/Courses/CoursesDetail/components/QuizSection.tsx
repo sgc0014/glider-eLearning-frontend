@@ -6,7 +6,7 @@ import {
   TypographyProps
 } from '@mui/material';
 import { Box, styled } from '@mui/system';
-import { useStoreState } from 'easy-peasy';
+import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Fragment, useEffect, useState } from 'react';
 import { QuestionType } from 'constant';
 import QuizResult from './QuizResult';
@@ -45,7 +45,8 @@ const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
 function QuizSection({
   selectedLessons,
   setSelectedLessons,
-  userCourseInfo
+  userCourseInfo,
+  chapter
 }: any) {
   const { userProfile } = useStoreState((state: any) => state.auth);
   const router = useRouter();
@@ -58,7 +59,7 @@ function QuizSection({
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   useEffect(() => {
-    if (selectedLessons && userCourseInfo) {
+    if (selectedLessons) {
       setQuiz(selectedLessons?.quiz);
       setQuizEnd(selectedLessons?.quiz?.quizComplete);
     }
@@ -79,6 +80,8 @@ function QuizSection({
     }
   });
 
+  const { updateLesson } = useStoreActions((actions: any) => actions.courses);
+
   const handleNextQuestion = () => {
     if (currentQuestionIndex + 1 !== quiz?.questions.length) {
       setCurrentQuestionIndex((prev) => prev + 1);
@@ -93,12 +96,30 @@ function QuizSection({
           answer: JSON.stringify(answer)
         };
       });
-      addQuiz.mutate({
-        lessonId: selectedLessons?.id,
-        quizId: quiz?.id,
-        courseId: Number(courseId),
-        questions: newQuestion
-      });
+      addQuiz.mutate(
+        {
+          lessonId: selectedLessons?.id,
+          quizId: quiz?.id,
+          courseId: Number(courseId),
+          questions: newQuestion
+        },
+        {
+          onSuccess: (data: any) => {
+            updateLesson({
+              lessonId: selectedLessons?.id,
+              quizId: quiz?.id,
+              courseId: Number(courseId),
+              isCompleted: true,
+              chapterId: chapter?.id,
+              quizComplete: true,
+              quiz: {
+                ...quiz,
+                quizComplete: true
+              }
+            });
+          }
+        }
+      );
       setQuizEnd(true);
     }
   };
