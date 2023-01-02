@@ -85,7 +85,7 @@ function SocialProfile({ userProfile: { company } }: any) {
                     placeholder="Enter your link here"
                   />
                 </Grid>
-                <Grid item xs={12}>
+                {/* <Grid item xs={12}>
                   <Box pb={'10px'}>
                     <FormLabel>
                       <StyledTypo1>Twitter</StyledTypo1>
@@ -97,7 +97,7 @@ function SocialProfile({ userProfile: { company } }: any) {
                     name="twitterUrl"
                     placeholder="Enter your link here"
                   />
-                </Grid>
+                </Grid> */}
               </Grid>
               <Grid xs={12} container item spacing={2}>
                 <Grid item xs={12}>

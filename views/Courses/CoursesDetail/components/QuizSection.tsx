@@ -10,6 +10,9 @@ import { useStoreState } from 'easy-peasy';
 import { Fragment, useEffect, useState } from 'react';
 import { QuestionType } from 'constant';
 import QuizResult from './QuizResult';
+import { useMutation } from '@tanstack/react-query';
+import { addQuizLesson, deleteUserQuizLesson } from 'api/api';
+import { useRouter } from 'next/router';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '16px',
@@ -39,43 +42,89 @@ const StyledTypo4 = styled(Typography)<TypographyProps>(({ theme }) => ({
   lineHeight: '14px',
   fontWeight: '400'
 }));
-function QuizSection({ selectedLessons, setSelectedLessons }: any) {
+function QuizSection({
+  selectedLessons,
+  setSelectedLessons,
+  userCourseInfo
+}: any) {
   const { userProfile } = useStoreState((state: any) => state.auth);
+  const router = useRouter();
+  const courseId: any = router.query.slug;
 
-  const [quiz, setQuiz] = useState(selectedLessons?.quiz);
+  const [quiz, setQuiz] = useState<any>(null);
   const [quizEnd, setQuizEnd] = useState(false);
   const [disablePrev, setDisablePrev] = useState(true);
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  let currentQuestion =
-    quiz?.questions && quiz?.questions[currentQuestionIndex];
-  console.log('currentQuestion', currentQuestion, selectedLessons);
 
   useEffect(() => {
-    if (selectedLessons) {
-      setQuiz(selectedLessons?.quiz);
+    if (selectedLessons && userCourseInfo) {
+      let finalQuiz = selectedLessons?.quiz;
+      const exist = userCourseInfo?.quiz.find(
+        (el: any) => el?.quizId === selectedLessons?.quizId
+      );
+      if (exist) {
+        let newQuestion = finalQuiz.questions.map((oldquestion: any) => {
+          const qnData = exist.question.find(
+            (el: any) => el?.questionId === oldquestion?.id
+          );
+          let selectedAnswer: any = [];
+          console.log('qnData', qnData, oldquestion?.id);
+
+          if (qnData) {
+            selectedAnswer = JSON.parse(qnData?.answer) ?? [];
+          }
+          return {
+            ...oldquestion,
+            userAnswer: oldquestion?.answers.filter((ans: any) =>
+              selectedAnswer?.includes(ans?.id)
+            )
+          };
+        });
+        finalQuiz['questions'] = newQuestion;
+        setQuizEnd(true);
+      }
+      setQuiz(finalQuiz);
     }
-  }, [selectedLessons]);
-  useEffect(() => {
-    const localQuiz = localStorage.getItem('localQuiz');
-    const savedQuiz = localQuiz ? JSON.parse(localQuiz) : null;
-    console.log('userProfile', userProfile);
-    if (
-      savedQuiz &&
-      userProfile?.id === savedQuiz?.userId &&
-      savedQuiz?.quiz?.id === selectedLessons?.quiz?.id
-    ) {
-      setQuiz(savedQuiz?.quiz);
-    } else {
-      selectedLessons?.quiz;
+  }, [selectedLessons, userCourseInfo]);
+
+  let currentQuestion =
+    quiz?.questions && quiz?.questions[currentQuestionIndex];
+  console.log('currentQuestion', currentQuestion, selectedLessons, quiz);
+
+ 
+
+  const addQuiz: any = useMutation({
+    mutationFn: (params) => {
+      return addQuizLesson(params);
     }
-  }, [userProfile]);
+  });
+  const retakeQuiz: any = useMutation({
+    mutationFn: (params) => {
+      return deleteUserQuizLesson(params);
+    }
+  });
 
   const handleNextQuestion = () => {
     if (currentQuestionIndex + 1 !== quiz?.questions.length) {
       setCurrentQuestionIndex((prev) => prev + 1);
       setDisablePrev(false);
     } else {
+      let formattedQuiz = quiz;
+
+      const newQuestion = formattedQuiz.questions.map((question: any) => {
+        let answer = question?.userAnswer.map((el: any) => el?.id);
+        return {
+          id: question?.id,
+          answer: JSON.stringify(answer)
+        };
+      });
+      addQuiz.mutate({
+        lessonId: selectedLessons?.id,
+        quizId: quiz?.id,
+        courseId: Number(courseId),
+        questions: newQuestion
+      });
       setQuizEnd(true);
     }
   };
@@ -121,13 +170,7 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
       }
     }
     oldQuiz.questions[currentQuestionIndex] = question;
-    localStorage.setItem(
-      'localQuiz',
-      JSON.stringify({
-        userId: userProfile?.id,
-        quiz: oldQuiz
-      })
-    );
+  
     setQuiz({ ...oldQuiz });
   };
 
@@ -138,10 +181,12 @@ function QuizSection({ selectedLessons, setSelectedLessons }: any) {
       delete item?.userAnswer;
       return item;
     });
+    retakeQuiz.mutate({
+      id: quiz?.id
+    });
     oldQuiz['questions'] = newQuestions;
     setQuiz(oldQuiz);
     setQuizEnd(false);
-    localStorage.removeItem('localQuiz');
   };
   return (
     <Fragment>

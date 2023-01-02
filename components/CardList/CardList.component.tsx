@@ -75,7 +75,7 @@ function CardList({ card, list }: IProps) {
           >
             <Link
               href={`/${!item?.sessionTime ? 'courses' : 'recorded-session'}/${
-                !item?.sessionTime ? item?.slug ?? item?.id : item?.id
+                !item?.sessionTime ? item?.id ?? item?.id : item?.id
               }`}
               passHref
             >

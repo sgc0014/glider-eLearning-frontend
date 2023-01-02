@@ -12,6 +12,8 @@ import {
   TypographyProps
 } from '@mui/material';
 import { Box } from '@mui/system';
+import { useQuery } from '@tanstack/react-query';
+import { fetchUserCourseDetails } from 'api/api';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
 import { isArray, isEmpty } from 'lodash';
@@ -78,35 +80,73 @@ function VideoSection({
   selectedLessons,
   setSelectedLessons,
   lessonUpdate,
-  selectedChapter
+  selectedChapter,
+  notes,
+  setNotes
 }: any) {
   const [value, setValue] = React.useState(0);
-  const [notes, setNotes] = React.useState('');
+  const [selectedCourse, setSelectedCourse] = React.useState<any>(null);
+
   const videoPlayer = React.useRef();
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
 
   const router = useRouter();
-  const courseId = router.query.slug;
+  const courseId :any= router.query.slug;
 
   useFetchCourseDetails({ courseId: courseId });
   const { openAlert } = useStoreActions((actions: any) => actions.alert);
 
   const { chapters, course } = useStoreState((state: any) => state.courses);
-  React.useEffect(() => {
-    if (
-      !isEmpty(course) &&
-      !isEmpty(course.chapters) &&
-      !isEmpty(course.chapters[0].lessons) &&
-      !isEmpty(course.chapters[0].lessons[0].video) &&
-      !isEmpty(course.chapters[0].lessons[0].video?.videoUrl)
-    ) {
-      setSelectedLessons(course.chapters[0].lessons[0]);
-      setNotes(course.chapters[0].lessons[0]?.notes)
-    }
-   
-  }, [course]);
+
+  const { data: userCourseInfo } = useQuery({
+    queryFn: () => {
+      return fetchUserCourseDetails(courseId);
+    },
+
+    enabled:
+      course && !isEmpty(courseId) && String(courseId) !== String(course?.id),
+    refetchOnWindowFocus: false
+  });
+
+  // React.useEffect(() => {
+  //   if (!isEmpty(course) && userCourseInfo) {
+  //     let newCourse = course;
+  //     const newChapters = newCourse.chapters.map((chapter: any) => {
+  //       const newLesson = chapter.lessons.map((lesson: any) => {
+  //         const exist = userCourseInfo?.lesson.find(
+  //           (el: any) => el?.lessonId === lesson?.id
+  //         );
+  //         delete exist?.id
+  //         return {
+  //           ...lesson,
+  //           ...exist
+  //         };
+  //       });
+  //       return {
+  //         ...chapter,
+  //         lessons: newLesson
+  //       };
+  //     });
+  //     newCourse['chapters'] = newChapters;
+  //     console.log('finalllll', newCourse);
+
+  //     setSelectedCourse(newCourse);
+  //   }
+  // }, [course, userCourseInfo]);
+  // React.useEffect(() => {
+  //   if (
+  //     !isEmpty(selectedCourse) &&
+  //     !isEmpty(selectedCourse.chapters) &&
+  //     !isEmpty(selectedCourse.chapters[0].lessons)
+  //   ) {
+  //     setSelectedLessons(selectedCourse.chapters[0].lessons[0]);
+
+  //     setNotes(selectedCourse.chapters[0].lessons[0]?.notes);
+
+  //   }
+  // }, [selectedCourse]);
   const handleSaveNotes = () => {
     lessonUpdate.mutate(
       {
@@ -141,7 +181,7 @@ function VideoSection({
     typeof selectedLessons?.video?.attachment === 'string'
       ? JSON.parse(selectedLessons?.video?.attachment)
       : selectedLessons?.video?.attachment;
-  console.log('parsedAttachment', parsedAttachment);
+
   return (
     <Fragment>
       <Box

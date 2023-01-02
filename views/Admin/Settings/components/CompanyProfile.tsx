@@ -13,6 +13,7 @@ import Upload from 'components/Upload';
 import { useStoreActions } from 'easy-peasy';
 import { Field, Form, Formik } from 'formik';
 import { TextField } from 'formik-mui';
+import Link from 'next/link';
 import React from 'react';
 
 const StyledTypo1 = styled(Typography)<TypographyProps>(({ theme }) => ({
@@ -44,7 +45,11 @@ function CompanyProfile({ userProfile: { company } }: any) {
         logoUrl: company?.logoUrl ?? null,
         faviconUrl: company?.faviconUrl ?? null,
         logoPreview: company?.logo?.url ?? '',
-        favIcoPreview: company?.favicon?.url ?? ''
+        favIcoPreview: company?.favicon?.url ?? '',
+        privacy: company?.privacy ?? null,
+        terms: company?.terms ?? null,
+        privacyPreview: company?.privacyObj ?? '',
+        termsPreview: company?.termsObj ?? ''
       }}
       onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
         updateProfile.mutate(
@@ -54,7 +59,6 @@ function CompanyProfile({ userProfile: { company } }: any) {
           },
           {
             onSuccess: (data: any) => {
-
               updateCompanyState(data);
 
               openAlert({
@@ -130,6 +134,11 @@ function CompanyProfile({ userProfile: { company } }: any) {
               </Grid>
               <Grid xs={12} container item spacing={2}>
                 <Grid item xs={6}>
+                  <Box>
+                    <FormLabel>
+                      <StyledTypo1>Logo</StyledTypo1>
+                    </FormLabel>
+                  </Box>
                   <Upload
                     id={'logo'}
                     title={'Logo'}
@@ -145,6 +154,11 @@ function CompanyProfile({ userProfile: { company } }: any) {
                   />
                 </Grid>
                 <Grid item xs={6}>
+                  <Box>
+                    <FormLabel>
+                      <StyledTypo1>Favicon</StyledTypo1>
+                    </FormLabel>
+                  </Box>
                   <Upload
                     id={'favicon'}
                     url={values?.favIcoPreview}
@@ -157,8 +171,69 @@ function CompanyProfile({ userProfile: { company } }: any) {
                     infoText={''}
                     quickInfo={''}
                     minHeight={'145px'}
-
                   />
+                </Grid>
+              </Grid>
+              <Grid xs={12} container item spacing={2}>
+                <Grid item xs={6} container>
+                  <Grid item xs={12}>
+                    <Upload
+                      id={'privacyPreview'}
+                      title={'Privacy'}
+                      fileType="application/pdf"
+                      onComplete={({ preview, key, fileName }: any) => {
+                        setFieldValue('privacy', key);
+                        setFieldValue('privacyPreview', {
+                          filename: fileName,
+                          url: preview
+                        });
+                      }}
+                      infoText={''}
+                      quickInfo={''}
+                      minHeight={'145px'}
+                    />
+                  </Grid>
+                  {values.privacyPreview && (
+                    <Grid item xs={12}>
+                      <Link href={values.privacyPreview?.url} passHref>
+                        <a target="_blank" rel="noopener noreferrer">
+                          <Button>
+                            {values.privacyPreview.filename ?? 'Download PDF'}
+                          </Button>
+                        </a>
+                      </Link>
+                    </Grid>
+                  )}
+                </Grid>
+                <Grid item xs={6} container>
+                  <Grid item xs={12}>
+                    <Upload
+                      id={'termsPreview'}
+                      title={'Terms and condition'}
+                      onComplete={({ preview, key, fileName }: any) => {
+                        setFieldValue('terms', key);
+                        setFieldValue('termsPreview', {
+                          filename: fileName,
+                          url: preview
+                        });
+                      }}
+                      infoText={''}
+                      quickInfo={''}
+                      minHeight={'145px'}
+                      fileType="application/pdf"
+                    />
+                  </Grid>
+                  {values.termsPreview && (
+                    <Grid item xs={12}>
+                      <Link href={values.termsPreview?.url} passHref>
+                        <a target="_blank" rel="noopener noreferrer">
+                          <Button>
+                            {values.termsPreview?.filename ?? 'Download PDF'}
+                          </Button>
+                        </a>
+                      </Link>
+                    </Grid>
+                  )}
                 </Grid>
               </Grid>
               <Grid xs={12} item>
