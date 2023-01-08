@@ -84,35 +84,40 @@ export default function Courses() {
       value: 'Morning'
     },
     {
-      name: SessionTime.EARLY_MORNING,
-      title: '5 - 8 AM',
-      value: 'Early Morning'
-    },
-    {
-      name: SessionTime.LATE_MORNING,
+      name: SessionTime.EVENING,
       title: ' 5 - 12 AM',
-      value: 'Late Morning'
-    },
-    {
-      name: SessionTime.EARLY_AFTERNOON,
-      title: '11 - 12 AM',
-      value: 'Early Afternoon'
-    },
-    {
-      name: SessionTime.AFTERNOON,
-      title: ' 5 - 12 AM',
-      value: 'Afternoon'
-    },
-    {
-      name: SessionTime.LATE_AFTERNOON,
-      title: ' 5 - 12 AM',
-      value: 'Late Afternoon'
-    },
-    {
-      name: SessionTime.NIGHT,
-      title: ' 5 - 12 AM',
-      value: 'Night'
+      value: 'Evening'
     }
+    // {
+    //   name: SessionTime.EARLY_MORNING,
+    //   title: '5 - 8 AM',
+    //   value: 'Early Morning'
+    // },
+    // {
+    //   name: SessionTime.LATE_MORNING,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Late Morning'
+    // },
+    // {
+    //   name: SessionTime.EARLY_AFTERNOON,
+    //   title: '11 - 12 AM',
+    //   value: 'Early Afternoon'
+    // },
+    // {
+    //   name: SessionTime.AFTERNOON,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Afternoon'
+    // },
+    // {
+    //   name: SessionTime.LATE_AFTERNOON,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Late Afternoon'
+    // },
+    // {
+    //   name: SessionTime.NIGHT,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Night'
+    // }
   ];
   const reset = () => {
     setSearch(null);
