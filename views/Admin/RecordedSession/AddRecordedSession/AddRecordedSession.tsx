@@ -37,13 +37,18 @@ import moment from 'moment';
 
 import Upload from 'components/Upload';
 import { SessionTime, UserRole } from 'constant';
-import { createRecordedSession, updateRecordedSession } from 'api/api';
+import {
+  createRecordedSession,
+  updateRecordedSession,
+  deleteRecordedSession
+} from 'api/api';
 import useFetchAdminRecordedSessionDetails from 'hooks/useFetchAdminRecordedSessionDetails';
 import useFetchUsers from 'hooks/useUsersList';
 
 import Wrapper from './Wrapper';
 import * as Yup from 'yup';
 import { Close } from '@mui/icons-material';
+import ConfirmationDialog from 'components/Confirmation';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -87,9 +92,8 @@ function AddRecordedSession() {
   const { recordedSession } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
-  const { recordedSessionCreateSuccess } = useStoreActions(
-    (actions: any) => actions.adminRecordedSession
-  );
+  const { recordedSessionCreateSuccess, recordedSessionDeleteSuccess } =
+    useStoreActions((actions: any) => actions.adminRecordedSession);
   const { instructors } = useStoreState((actions: any) => actions.users);
 
   useFetchUsers({ role: UserRole.INSTRUCTOR });
@@ -123,36 +127,60 @@ function AddRecordedSession() {
       value: 'Morning'
     },
     {
-      name: SessionTime.EARLY_MORNING,
-      title: '5 - 8 AM',
-      value: 'Early Morning'
-    },
-    {
-      name: SessionTime.LATE_MORNING,
+      name: SessionTime.EVENING,
       title: ' 5 - 12 AM',
-      value: 'Late Morning'
-    },
-    {
-      name: SessionTime.EARLY_AFTERNOON,
-      title: '11 - 12 AM',
-      value: 'Early Afternoon'
-    },
-    {
-      name: SessionTime.AFTERNOON,
-      title: ' 5 - 12 AM',
-      value: 'Afternoon'
-    },
-    {
-      name: SessionTime.LATE_AFTERNOON,
-      title: ' 5 - 12 AM',
-      value: 'Late Afternoon'
-    },
-    {
-      name: SessionTime.NIGHT,
-      title: ' 5 - 12 AM',
-      value: 'Night'
+      value: 'Evening'
     }
+    // {
+    //   name: SessionTime.EARLY_MORNING,
+    //   title: '5 - 8 AM',
+    //   value: 'Early Morning'
+    // },
+    // {
+    //   name: SessionTime.LATE_MORNING,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Late Morning'
+    // },
+    // {
+    //   name: SessionTime.EARLY_AFTERNOON,
+    //   title: '11 - 12 AM',
+    //   value: 'Early Afternoon'
+    // },
+    // {
+    //   name: SessionTime.AFTERNOON,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Afternoon'
+    // },
+    // {
+    //   name: SessionTime.LATE_AFTERNOON,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Late Afternoon'
+    // },
+    // {
+    //   name: SessionTime.NIGHT,
+    //   title: ' 5 - 12 AM',
+    //   value: 'Night'
+    // }
   ];
+  const [openModal, setOpenModal] = React.useState(false);
+
+  const deleteMutation: any = useMutation({
+    mutationFn: (params) => {
+      return deleteRecordedSession(params);
+    }
+  });
+  const handleDelete = () => {
+    deleteMutation.mutate(recordedSession?.id, {
+      onSuccess: (data: any) => {
+        recordedSessionDeleteSuccess(recordedSession);
+        openAlert({
+          severity: 'success',
+          message: 'Recorded session deleted.'
+        });
+        router.push('/manage/recorded-session');
+      }
+    });
+  };
 
   return (
     <Fragment>
@@ -165,7 +193,7 @@ function AddRecordedSession() {
             ? instructors.find(
                 (el: any) => el?.id === recordedSession?.instructorId
               )
-            : '' ?? '',
+            : null ?? null,
           videoUrl: recordedSession?.videoUrl ?? '',
 
           sessionTime: {
@@ -204,7 +232,7 @@ function AddRecordedSession() {
                   handleClose();
                   openAlert({
                     severity: 'success',
-                    message: 'Course created.'
+                    message: 'Recorded session created.'
                   });
                   router.push('/manage/recorded-session');
                 }
@@ -253,7 +281,19 @@ function AddRecordedSession() {
             setFieldValue(`attachments`, JSON.stringify(parsedAttachment));
           };
           return (
-            <Wrapper submitForm={submitForm}>
+            <Wrapper
+              handleDelete={() => setOpenModal(true)}
+              submitForm={submitForm}
+            >
+              <ConfirmationDialog
+                setOpenModal={setOpenModal}
+                openModal={openModal}
+                acceptText={'Confirm'}
+                rejectText={'Cancel'}
+                title={'Are you sure you want to delete this recorded session?'}
+                handleConfirm={() => handleDelete()}
+              />
+
               <Card>
                 <Grid container spacing={2}>
                   <Grid item xs={12}>
