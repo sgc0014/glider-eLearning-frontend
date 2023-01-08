@@ -119,7 +119,7 @@ export default function MiniDrawer() {
           {open && (
             <Box display={'flex'} gap={'15px'}>
               <Image
-                src={'/images/newLogo.jpg'}
+                src={'/images/altLogo.svg'}
                 width={'48px'}
                 height={'41px'}
                 objectFit={'contain'}
@@ -135,7 +135,8 @@ export default function MiniDrawer() {
                     cursor: 'pointer'
                   }}
                 >
-                  Glider Healthcare <br /> Consulting
+                  Glider
+                  <br /> Consultancy
                 </Typography>
               </Link>
             </Box>

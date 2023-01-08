@@ -8,7 +8,17 @@ const adminCoursesModel = {
     state.courses = payload;
   }),
   courseCreateSuccess: action((state: any, payload) => {
-    state.courses.push(payload);
+    const courseExists = state.courses.findIndex(
+      (elem: any) => elem.id === payload.id
+    );
+    if (courseExists !== -1) {
+      state.courses[courseExists] = {
+        ...state.courses[courseExists],
+        ...payload
+      };
+    } else {
+      state.courses.push(payload);
+    }
   }),
   courseUpdateSuccess: action((state: any, payload) => {
     state.course = {
