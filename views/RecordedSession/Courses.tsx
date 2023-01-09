@@ -129,8 +129,10 @@ export default function Courses() {
     setSession(null);
     setDate(null);
   };
-  var runFilter = debounce(function () {
-    setFiltering(true);
+  var runFilter = debounce(function (search?) {
+    if (!search) {
+      setFiltering(true);
+    }
     filterMutation.mutate(
       {
         start,
@@ -151,12 +153,15 @@ export default function Courses() {
   }, 1000);
   useEffect(() => {
     runFilter();
-  }, [date, search, session, search, instructor]);
+  }, [date, session, instructor]);
+
+  useEffect(() => {
+    runFilter(search);
+  }, [search]);
 
   return (
     <Box>
-       {(filtering) && <Loader />
-      }
+      {filtering && <Loader />}
       {smUp && (
         <Box sx={{ display: { sm: 'none' } }} pt={'20px'} pb={'19px'}>
           <StyledTypo>Recorded Session</StyledTypo>
