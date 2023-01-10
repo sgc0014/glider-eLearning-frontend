@@ -17,6 +17,11 @@ const usersModel = {
       }
     }
   }),
+  fetchInstructorSuccess: action((state: any, payload) => {
+    if (!isEmpty(payload)) {
+      state.instructors = payload;
+    }
+  }),
   fetchSelectedStudentSuccess: action((state: any, payload) => {
     state.selectedStudents = payload;
   }),

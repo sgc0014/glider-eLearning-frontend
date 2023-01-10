@@ -238,7 +238,10 @@ export const updateCompany = async (params: any) => {
   });
   return data;
 };
-
+export const fetchInstructorsList = async (role?: any) => {
+  const { data } = await instance.get('/users/instructors/list/');
+  return data;
+};
 export const fetchUsersList = async (role?: any) => {
   const { data } = await instance.get('/users/list' + `?role=${role}`);
   return data;

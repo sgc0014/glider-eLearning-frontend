@@ -55,11 +55,18 @@ export default function Courses() {
   const { recordedSessions } = useStoreState(
     (actions: any) => actions.adminRecordedSession
   );
+  const { userProfile } = useStoreState((actions: any) => actions.auth);
   const { fetchRecordedSessionSuccess } = useStoreActions(
     (actions: any) => actions.adminRecordedSession
   );
 
-  useFetchUsers({ role: UserRole.INSTRUCTOR });
+  useFetchUsers({
+    role:
+      userProfile?.role === UserRole.MEMBER
+        ? userProfile?.role
+        : UserRole.INSTRUCTOR,
+    isRecorded: true
+  });
   const { instructors } = useStoreState((actions: any) => actions.users);
 
   const [date, setDate] = useState<Dayjs | null>(null);
@@ -204,11 +211,12 @@ export default function Courses() {
                 fullWidth
                 MenuProps={MenuProps}
               >
-                {instructors.map((user: any) => (
-                  <MenuItem key={user?.id} value={user?.id}>
-                    {user?.name}
-                  </MenuItem>
-                ))}
+                {instructors &&
+                  instructors.map((user: any) => (
+                    <MenuItem key={user?.id} value={user?.id}>
+                      {user?.name}
+                    </MenuItem>
+                  ))}
               </StyledSelect>
             </FormControl>
           </Box>
