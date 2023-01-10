@@ -89,6 +89,7 @@ function AddRecordedSession() {
   const id = router.query.slug;
 
   useFetchAdminRecordedSessionDetails({ courseId: id });
+
   const { recordedSession } = useStoreState(
     (state: any) => state.adminRecordedSession
   );
@@ -110,6 +111,7 @@ function AddRecordedSession() {
   });
 
   const [modalOpen, setModalOpen] = React.useState(false);
+
   const handleClose = () => {
     setModalOpen(false);
   };
@@ -182,28 +184,41 @@ function AddRecordedSession() {
     });
   };
 
+  const [loading, setLoading] = React.useState(false);
+
+  const getLoadingState = (loadState: boolean) => {
+    setLoading(loadState);
+  };
   return (
     <Fragment>
       <Formik
-        enableReinitialize={id ? true : false}
+        enableReinitialize={true}
         initialValues={{
-          title: recordedSession?.title ?? '',
+          title: (id ? recordedSession?.title : '') ?? '',
           fileName: '',
-          instructors: recordedSession?.instructorId
-            ? instructors.find(
-                (el: any) => el?.id === recordedSession?.instructorId
-              )
-            : null ?? null,
-          videoUrl: recordedSession?.videoUrl ?? '',
+          instructors:
+            (id
+              ? recordedSession?.instructorId
+                ? instructors.find(
+                    (el: any) => el?.id === recordedSession?.instructorId
+                  )
+                : null
+              : null) ?? null,
+          videoUrl: (id ? recordedSession?.videoUrl : '') ?? '',
 
-          sessionTime: {
-            name: SessionTime.MORNING,
-            title: '5 - 12 AM',
-            value: 'Morning'
-          },
-          postedDate: recordedSession?.postedDate ?? '',
-          description: recordedSession?.description ?? '',
-          attachments: recordedSession?.attachments ?? ''
+          sessionTime:
+            id && recordedSession?.sessionTime
+              ? allSession?.find(
+                  (elem: any) => elem?.name === recordedSession?.sessionTime
+                )
+              : {
+                  name: SessionTime.MORNING,
+                  title: '5 - 12 AM',
+                  value: 'Morning'
+                },
+          postedDate: (id ? recordedSession?.postedDate : '') ?? '',
+          description: (id ? recordedSession?.description : '') ?? '',
+          attachments: (id ? recordedSession?.attachments : []) ?? []
         }}
         validationSchema={Yup.object({
           title: Yup.string()
@@ -262,10 +277,10 @@ function AddRecordedSession() {
                 url: obj?.preview
               };
             });
-
+            console.log();
             setFieldValue(
               `attachments`,
-              values.attachments
+              values.attachments && typeof values.attachments === 'string'
                 ? JSON.stringify([...JSON.parse(values.attachments), ...newUrl])
                 : JSON.stringify(newUrl)
             );
@@ -284,6 +299,7 @@ function AddRecordedSession() {
             <Wrapper
               handleDelete={() => setOpenModal(true)}
               submitForm={submitForm}
+              loading={loading}
             >
               <ConfirmationDialog
                 setOpenModal={setOpenModal}
@@ -369,6 +385,7 @@ function AddRecordedSession() {
                       onComplete={handleUpload}
                       title={'Lecture handouts'}
                       multiple
+                      getLoadingState={getLoadingState}
                     />
                   </Grid>
                   <Grid item xs={6}>
