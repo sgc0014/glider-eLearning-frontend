@@ -79,7 +79,7 @@ function Dashboard() {
         <Grid container spacing={2}>
           {recordedSessions.map((course: any) => (
             <Grid key={course?.id} item xs={4}>
-              <AdminCourse course={course} />
+              <AdminCourse recordedSessions={true} course={course} />
             </Grid>
           ))}
         </Grid>
