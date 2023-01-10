@@ -157,7 +157,7 @@ function AddUser({
                         </Box>
                         <Field
                           component={TextField}
-                          disabled={isOnlyView}
+                          disabled={isOnlyView || activeId}
                           fullWidth
                           name="email"
                           placeholder="email"

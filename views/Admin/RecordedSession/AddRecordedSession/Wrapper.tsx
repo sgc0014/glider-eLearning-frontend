@@ -8,7 +8,14 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
+function Wrapper({
+  children,
+  title,
+  handleDelete,
+  values,
+  submitForm,
+  loading
+}: any) {
   return (
     <Box>
       <Box
@@ -44,6 +51,7 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
             }}
             variant="contained"
             color={'primary'}
+            disabled={loading}
           >
             Save
           </Button>
@@ -72,6 +80,8 @@ function Wrapper({ children, title, handleDelete, values, submitForm }: any) {
           }}
           variant="contained"
           color={'primary'}
+          disabled={loading}
+
         >
           Save
         </Button>

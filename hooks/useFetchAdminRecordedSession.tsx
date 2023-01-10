@@ -20,7 +20,9 @@ const useFetchAdminRecordedSession = ({ isAdmin }: any) => {
     onSuccess: (data) => {
       fetchRecordedSessionSuccess({ data: data });
     },
-    enabled: !filter && isEmpty(adminRecordedSession)
+    enabled:
+      !filter &&
+      (isEmpty(adminRecordedSession) || adminRecordedSession.length === 1)
   });
 
   return { isLoading, error, data };

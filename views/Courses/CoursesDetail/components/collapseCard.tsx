@@ -64,7 +64,7 @@ const StyledBox = styled(Box, {
     }
   }),
   '&:hover': {
-    background: theme.palette.primary.main,
+    background: '#006453c9',
     cursor: 'pointer',
     '& > span >svg': {
       fill: '#fff'
@@ -117,7 +117,11 @@ function CollapseCard({
 
         <Box mt={'2px'}>
           <StyledTypo4>
-            0/{chapter?.lessons && chapter?.lessons.length}
+            {(chapter?.lessons &&
+              chapter?.lessons.filter((lesson: any) => lesson?.isCompleted)
+                .length) ??
+              0}
+            /{chapter?.lessons && chapter?.lessons.length}
           </StyledTypo4>
         </Box>
       </Box>

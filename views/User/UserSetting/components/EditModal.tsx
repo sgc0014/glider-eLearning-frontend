@@ -69,9 +69,12 @@ function EditUser({ userProfile }: any) {
             onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
               createUserMutation.mutate(
                 {
-                  ...values,
+                  name: values?.name ?? '',
+                  description: values?.description ?? '',
+                  phonenumber: values?.phonenumber ?? '',
+                  address: values?.address ?? '',
                   role: UserRole.MEMBER,
-                  id: userProfile ? userProfile?.id : null
+                  id: values ? userProfile?.id : null
                 },
                 {
                   onSuccess: (data: any) => {
@@ -79,7 +82,7 @@ function EditUser({ userProfile }: any) {
                     updateProfileState(data);
                     openAlert({
                       severity: 'success',
-                      message: 'Password updated.'
+                      message: 'Profile updated.'
                     });
                     handleClose();
                   }
@@ -135,6 +138,7 @@ function EditUser({ userProfile }: any) {
                           fullWidth
                           name="email"
                           placeholder="email"
+                          disabled={true}
                         />
                       </Grid>
                       <Grid item xs={12}>

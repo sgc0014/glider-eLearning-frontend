@@ -7,7 +7,8 @@ import {
   SelectProps,
   TextField,
   Typography,
-  TypographyProps
+  TypographyProps,
+  useMediaQuery
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
@@ -25,11 +26,12 @@ import { useMutation } from '@tanstack/react-query';
 import { fetchRecordedSession } from 'api/api';
 import { debounce } from 'lodash';
 import useFetchUsers from 'hooks/useUsersList';
+import { useTheme } from '@emotion/react';
+import Loader from './loader';
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
-  fontSize: '24px',
-  lineHeight: '29px',
-  fontWeight: '600',
-  color: theme.palette.grey[100]
+  fontSize: '16px',
+  lineHeight: '19.36px',
+  fontWeight: '600'
 }));
 const StyledSelect = styled(Select)<SelectProps>(({ theme }) => ({
   // border: '1px solid #c4c4c4',
@@ -47,6 +49,8 @@ const MenuProps = {
   }
 };
 export default function Courses() {
+  const smUp = useMediaQuery('(max-width:600px)');
+
   useFetchAdminRecordedSession({ isAdmin: true });
   const { recordedSessions } = useStoreState(
     (actions: any) => actions.adminRecordedSession
@@ -62,6 +66,7 @@ export default function Courses() {
   const [session, setSession] = useState(null);
   const [search, setSearch] = useState(null);
   const [instructor, setInstructor] = useState(null);
+  const [filtering, setFiltering] = useState(false);
 
   const start = date && date.startOf('week');
   const end = date && date.endOf('week');
@@ -124,7 +129,10 @@ export default function Courses() {
     setSession(null);
     setDate(null);
   };
-  var runFilter = debounce(function () {
+  var runFilter = debounce(function (search?) {
+    if (!search) {
+      setFiltering(true);
+    }
     filterMutation.mutate(
       {
         start,
@@ -135,23 +143,31 @@ export default function Courses() {
       {
         onSuccess: (data: any) => {
           fetchRecordedSessionSuccess({ data: data, filter: true });
+          setFiltering(false);
         },
-        onError: () => {}
+        onError: () => {
+          setFiltering(false);
+        }
       }
     );
   }, 1000);
   useEffect(() => {
     runFilter();
-  }, [date, search, session, search, instructor]);
+  }, [date, session, instructor]);
+
+  useEffect(() => {
+    runFilter(search);
+  }, [search]);
 
   return (
     <Box>
-      <Box
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        mb={'46px'}
-      ></Box>
+      {filtering && <Loader />}
+      {smUp && (
+        <Box sx={{ display: { sm: 'none' } }} pt={'20px'} pb={'19px'}>
+          <StyledTypo>Recorded Session</StyledTypo>
+        </Box>
+      )}
+
       <Box
         display={'flex'}
         justifyContent={'space-between'}

@@ -51,30 +51,36 @@ function Login() {
           password: ''
         }}
         onSubmit={(values, { setSubmitting, setFieldValue, resetForm }) => {
-          mutation.mutate(values, {
-            onSuccess: (data: any) => {
-              openAlert({
-                severity: 'success',
-                message: 'Login successfully.'
-              });
-              signInSuccess({ ...data, router });
-              resetForm();
-
-              // router.push('/');
-              setSubmitting(false);
+          mutation.mutate(
+            {
+              username: values.username.trim(),
+              password: values.password.trim()
             },
-            onError: (data: any) => {
-              console.log(data);
-              openAlert({
-                severity: 'error',
-                message: 'Incorrect username or password'
-              });
+            {
+              onSuccess: (data: any) => {
+                openAlert({
+                  severity: 'success',
+                  message: 'Login successfully.'
+                });
+                signInSuccess({ ...data, router });
+                resetForm();
 
-              resetForm();
+                // router.push('/');
+                setSubmitting(false);
+              },
+              onError: (data: any) => {
+                console.log(data);
+                openAlert({
+                  severity: 'error',
+                  message: 'Incorrect username or password'
+                });
 
-              setSubmitting(false);
+                resetForm();
+
+                setSubmitting(false);
+              }
             }
-          });
+          );
         }}
       >
         {({ values, setFieldValue, submitForm, errors }) => {
