@@ -17,7 +17,8 @@ const StyledTypo2 = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.common.black,
   opacity: 0.6
 }));
-const AdminCourse = ({ course }: any) => {
+const AdminCourse = ({ course, recordedSessions }: any) => {
+  console.log('recordedSessions', recordedSessions);
   return (
     <Link
       href={
@@ -53,6 +54,24 @@ const AdminCourse = ({ course }: any) => {
                   ? course.image?.url
                   : '/images/placeholder.png'
               }
+            />
+          </Box>
+        ) : recordedSessions ? (
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+            height={'173px'}
+            bgcolor={'grey.500'}
+            borderRadius={'5px 5px 0 0'}
+          >
+            <Image
+              alt={'emty'}
+              width={'300px'}
+              height={'140px'}
+              objectFit={'contain'}
+              src={'/images/recordedSession.png'}
             />
           </Box>
         ) : (
