@@ -53,6 +53,7 @@ interface IProps {
   multiple?: any;
   imageViewWithFile?: any;
   minHeight?: any;
+  getLoadingState?: any;
 }
 function Upload({
   title,
@@ -67,12 +68,14 @@ function Upload({
   url,
   multiple = false,
   imageViewWithFile = false,
-  minHeight
+  minHeight,
+  getLoadingState = null
 }: IProps) {
   const inputRef: any = React.useRef();
 
   const [progress, setProgress] = useState(0);
   const [preview, setPreview] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!isEmpty(url) && url.includes('https')) {
@@ -84,6 +87,8 @@ function Upload({
 
   const handleChange = async (e: any) => {
     const file = e.target.files[0];
+    setLoading(true);
+
     if (multiple) {
       const multipleFiles = e.target.files;
       let multipleUrl = [];
@@ -104,6 +109,8 @@ function Upload({
         severity: 'success',
         message: 'File uploaded.'
       });
+      setLoading(false);
+
       onComplete(multipleUrl);
     } else {
       if (file) {
@@ -114,6 +121,7 @@ function Upload({
         }
         const { preview, key, fileName } = await uploadFile(file, setProgress);
         console.log('url', { preview, key, fileName });
+        setLoading(false);
 
         onComplete({ preview, key, fileName });
       }
@@ -164,6 +172,13 @@ function Upload({
   const handleDelete = () => {
     setPreview('');
   };
+
+  useEffect(() => {
+    if (getLoadingState) {
+      getLoadingState(loading);
+    }
+  }, [loading]);
+
   return (
     <Box>
       <label htmlFor={id ?? '123'} style={{ cursor: 'pointer' }}>
