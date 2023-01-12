@@ -89,7 +89,8 @@ function CollapseCard({
   selectedLessons,
   setSelectedChapter,
   course,
-  setNotes
+  setNotes,
+  setSelectedCourse
 }: any) {
   const [collapse, setCollapse] = React.useState(true);
   return (
@@ -139,6 +140,7 @@ function CollapseCard({
                 setSelectedChapter={setSelectedChapter}
                 course={course}
                 setNotes={setNotes}
+                setSelectedCourse={setSelectedCourse}
               />
             ))}
         </Box>
@@ -154,7 +156,8 @@ export const Chapter = ({
   chapter,
   setSelectedChapter,
   course,
-  setNotes
+  setNotes,
+  setSelectedCourse
 }: any) => {
   const router = useRouter();
 
@@ -174,10 +177,10 @@ export const Chapter = ({
       return userLessonUpdate(params);
     }
   });
-  console.log(lesson);
+  console.log(course, 'lesson');
+
   const handleCompleted = (id: any) => {
     setCompleted(!completed);
-    console.log(lesson);
 
     lessonUpdate.mutate(
       {
@@ -189,12 +192,24 @@ export const Chapter = ({
       },
       {
         onSuccess: (data: any) => {
-          // updateLesson({
-          //   courseId: course?.id,
-          //   chapterId: chapter?.id,
-          //   lessonId: selectedLessons?.id,
-          //   isCompleted: !completed
-          // });
+          const oldCourse = course;
+          const chapterIndex = oldCourse.chapters.findIndex(
+            (el: any) => el.id === chapter?.id
+          );
+          if (chapterIndex !== -1) {
+            const lessonIndex = oldCourse.chapters[
+              chapterIndex
+            ].lessons.findIndex((el: any) => el.id === id);
+
+            if (lessonIndex !== -1) {
+              oldCourse.chapters[chapterIndex].lessons[lessonIndex] = {
+                ...lesson,
+                isCompleted: !completed,
+                id: selectedLessons?.prefillId ?? null
+              };
+            }
+          }
+          setSelectedCourse({ ...oldCourse });
         },
         onError: (data: any) => {
           openAlert({

@@ -1,13 +1,7 @@
 import {
   BoxProps,
   Button,
-  Checkbox,
   CircularProgress,
-  Collapse,
-  Divider,
-  MenuItem,
-  Select,
-  SelectProps,
   Tab,
   TabProps,
   Tabs,
@@ -16,23 +10,21 @@ import {
   Typography,
   TypographyProps
 } from '@mui/material';
-import { makeStyles, styled } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 import { Box } from '@mui/system';
-import CardList from 'components/CardList';
-import Image from 'next/image';
-import ReactPlayer from 'react-player';
-import CollapseCard from './components/collapseCard';
-import React from 'react';
-import { useRouter } from 'next/router';
-import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
-import { useStoreActions, useStoreState } from 'easy-peasy';
-import { groupBy, isEmpty } from 'lodash';
-import VideoSection from './components/VideoSection';
-import QuizSection from './components/QuizSection';
-import PdfSection from './components/pdfSection';
-import Link from 'next/link';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { fetchUserCourseDetails, userLessonUpdate } from 'api/api';
+import { useStoreActions, useStoreState } from 'easy-peasy';
+import useFetchCourseDetails from 'hooks/useFetchCourseDetails';
+import { isEmpty } from 'lodash';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import React from 'react';
+import ReactPlayer from 'react-player';
+import QuizSection from './components/QuizSection';
+import VideoSection from './components/VideoSection';
+import CollapseCard from './components/collapseCard';
+import PdfSection from './components/pdfSection';
 
 const StyledTypo = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: '20px',
@@ -309,6 +301,7 @@ export default function Courses() {
               selectedLessons={selectedLessons}
               setSelectedChapter={setSelectedChapter}
               course={selectedCourse}
+              setSelectedCourse={setSelectedCourse}
               setNotes={setNotes}
             />
           ))}
