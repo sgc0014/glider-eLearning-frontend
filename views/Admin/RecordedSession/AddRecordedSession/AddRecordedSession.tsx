@@ -277,11 +277,15 @@ function AddRecordedSession() {
                 url: obj?.preview
               };
             });
-            console.log();
+            console.log('values', values);
+            const oldAttachment =
+              typeof values.attachments === 'string'
+                ? JSON.parse(values.attachments)
+                : values.attachments;
             setFieldValue(
               `attachments`,
-              values.attachments && typeof values.attachments === 'string'
-                ? JSON.stringify([...JSON.parse(values.attachments), ...newUrl])
+              values.attachments
+                ? JSON.stringify([...oldAttachment, ...newUrl])
                 : JSON.stringify(newUrl)
             );
           };

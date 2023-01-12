@@ -97,8 +97,12 @@ export const createRecordedSession = async (params: any) => {
 
 export const updateRecordedSession = async (params: any) => {
   let p = params;
+  console.log(p);
   if (p && p.attachments) {
-    let oldAttachment = JSON.parse(p.attachments);
+    let oldAttachment =
+      typeof p.attachments === 'string'
+        ? JSON.parse(p.attachments)
+        : p.attachments;
     const newAttachment = oldAttachment.map((attachment: any) => {
       delete attachment?.url;
       return attachment;
@@ -154,7 +158,10 @@ export const createLesson = async (params: any) => {
   const p = params;
   let oldVideo = p?.type === 'video' ? p?.video : null;
   if (oldVideo && oldVideo.attachment) {
-    let oldAttachment = JSON.parse(oldVideo.attachment);
+    let oldAttachment =
+      typeof oldVideo.attachment === 'string'
+        ? JSON.parse(oldVideo.attachment)
+        : oldVideo.attachment;
     const newAttachment = oldAttachment.map((attachment: any) => {
       delete attachment?.url;
       return attachment;
