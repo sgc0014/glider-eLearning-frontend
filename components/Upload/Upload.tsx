@@ -93,37 +93,63 @@ function Upload({
       const multipleFiles = e.target.files;
       let multipleUrl = [];
       setProgress(0);
+      let sizeLimitCrossed = false;
       for (let index = 0; index < multipleFiles.length; index++) {
         const element = multipleFiles[index];
-        let part = 100 / multipleFiles.length;
-        setProgress((prev) => prev + part);
-
-        const { preview, key, fileName } = await uploadFile(
-          element,
-          () => {},
-          true
-        );
-        multipleUrl.push({ preview, key, fileName });
-      }
-      openAlert({
-        severity: 'success',
-        message: 'File uploaded.'
-      });
-      setLoading(false);
-
-      onComplete(multipleUrl);
-    } else {
-      if (file) {
-        if (imageView || imageViewWithFile) {
-          const imgUrl = URL.createObjectURL(file);
-          console.log(imgUrl);
-          setPreview(imgUrl);
+        if (element.size > 5000000) {
+          sizeLimitCrossed = true;
+          break;
         }
-        const { preview, key, fileName } = await uploadFile(file, setProgress);
-        console.log('url', { preview, key, fileName });
+      }
+      if (!sizeLimitCrossed) {
+        for (let index = 0; index < multipleFiles.length; index++) {
+          const element = multipleFiles[index];
+          let part = 100 / multipleFiles.length;
+          setProgress((prev) => prev + part);
+
+          const { preview, key, fileName } = await uploadFile(
+            element,
+            () => {},
+            true
+          );
+          multipleUrl.push({ preview, key, fileName });
+        }
+        openAlert({
+          severity: 'success',
+          message: 'File uploaded.'
+        });
         setLoading(false);
 
-        onComplete({ preview, key, fileName });
+        onComplete(multipleUrl);
+      } else {
+        openAlert({
+          severity: 'error',
+          message: 'File cannot be larger than 5mb.'
+        });
+        setLoading(false);
+      }
+    } else {
+      if (file) {
+        if (file.size <= 5000000) {
+          if (imageView || imageViewWithFile) {
+            const imgUrl = URL.createObjectURL(file);
+            console.log(imgUrl);
+            setPreview(imgUrl);
+          }
+          const { preview, key, fileName } = await uploadFile(
+            file,
+            setProgress
+          );
+          setLoading(false);
+
+          onComplete({ preview, key, fileName });
+        } else {
+          openAlert({
+            severity: 'error',
+            message: 'File cannot be larger than 5mb.'
+          });
+          setLoading(false);
+        }
       }
     }
   };
