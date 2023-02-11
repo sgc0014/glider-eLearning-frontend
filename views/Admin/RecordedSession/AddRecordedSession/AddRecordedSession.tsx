@@ -279,7 +279,8 @@ function AddRecordedSession() {
             });
             console.log('values', values);
             const oldAttachment =
-              typeof values.attachments === 'string'
+              typeof values.attachments === 'string' &&
+              !!values.attachments.length
                 ? JSON.parse(values.attachments)
                 : values.attachments;
             setFieldValue(
@@ -290,7 +291,9 @@ function AddRecordedSession() {
             );
           };
           let parsedAttachment =
-            values.attachments && typeof values.attachments === 'string'
+            values.attachments &&
+            typeof values.attachments === 'string' &&
+            !!values.attachments.length
               ? JSON.parse(values.attachments)
               : values.attachments;
           console.log('parsedAttachments', parsedAttachment, values);
