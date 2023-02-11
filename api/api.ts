@@ -82,7 +82,7 @@ export const fetchRecordedSessionDetail = async (id: string) => {
 };
 export const createRecordedSession = async (params: any) => {
   let p = params;
-  if (p && p.attachments) {
+  if (p && p.attachments && !!p.attachments.length) {
     let oldAttachment = JSON.parse(p.attachments);
     const newAttachment = oldAttachment.map((attachment: any) => {
       delete attachment?.url;
@@ -90,6 +90,8 @@ export const createRecordedSession = async (params: any) => {
     });
 
     p.attachments = JSON.stringify(newAttachment);
+  } else {
+    p.attachments = '';
   }
   const { data } = await instance.post('/recorded-session/create', { ...p });
   return data;

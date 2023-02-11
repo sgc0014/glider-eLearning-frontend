@@ -120,7 +120,9 @@ function VideoSection() {
     });
   };
   const parsedAttachment =
-    course?.attachments && typeof course?.attachments === 'string'
+    course?.attachments &&
+    typeof course?.attachments === 'string' &&
+    !!course?.attachments.length
       ? JSON.parse(course?.attachments)
       : course?.attachments;
   console.log('parsedAttachment', parsedAttachment);

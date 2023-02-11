@@ -248,7 +248,7 @@ export default function Courses() {
         </Box>
         <Box
           width={{ xs: '100%', sm: '100%', md: 'auto' }}
-          mt={{ xs: '17px', sm: '17px' }}
+          mt={{ xs: '17px', sm: '17px', md: '0', lg: '0' }}
         >
           <InputLabel id="demo-simple-select-label" sx={{ fontSize: '13px' }}>
             Search Recorded Session
