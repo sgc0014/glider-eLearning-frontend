@@ -224,6 +224,8 @@ function AddRecordedSession() {
           title: Yup.string()
             .required('Title is required')
             .max(160, 'Maximum 160 characters allowed'),
+          videoUrl: Yup.string()
+            .required('Video is required'),
           description: Yup.string(),
           postedDate: Yup.string()
             .required('Date is required')
