@@ -125,9 +125,7 @@ function Curriculum() {
           .shape({
             questions: Yup.array().of(
               Yup.object().shape({
-                question: Yup.string()
-                  .required('Question is required')
-                  .max(260, 'Maximum 160 characters allowed'),
+                question: Yup.string().required('Question is required'),
                 answers: Yup.array().of(
                   Yup.object().shape({
                     text: Yup.string().required('Answer is required')
@@ -163,9 +161,7 @@ function Curriculum() {
       validationSchema={Yup.object({
         chapters: Yup.array().of(
           Yup.object().shape({
-            title: Yup.string()
-              .required('Title is required')
-              .max(160, 'Maximum 160 characters allowed')
+            title: Yup.string().required('Title is required')
           })
         ),
         lessons: Yup.array().of(
@@ -263,7 +259,7 @@ function Curriculum() {
                       );
                     }
                     question['removedAnswers'] = removedAnswers;
-                   
+
                     if (question?.answers.length < 2) {
                       error = true;
                     }

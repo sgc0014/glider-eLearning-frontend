@@ -117,16 +117,12 @@ function AddCourseModal() {
             description: ''
           }}
           validationSchema={Yup.object({
-            title: Yup.string()
-              .required('Title is required')
-              .max(160, 'Maximum 160 characters allowed'),
+            title: Yup.string().required('Title is required'),
             // instructors: Yup.string()
             //   .required('Instructor is required')
             //   .max(160, 'Maximum 160 characters allowed'),
             imageUrl: Yup.string(),
-            description: Yup.string()
-              .required('Description is required')
-              .max(160, 'Maximum 160 characters allowed')
+            description: Yup.string().required('Description is required')
           })}
           onSubmit={async (values, { resetForm }) => {
             try {
