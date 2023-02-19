@@ -221,15 +221,10 @@ function AddRecordedSession() {
           attachments: (id ? recordedSession?.attachments : []) ?? []
         }}
         validationSchema={Yup.object({
-          title: Yup.string()
-            .required('Title is required')
-            .max(160, 'Maximum 160 characters allowed'),
-          videoUrl: Yup.string()
-            .required('Video is required'),
+          title: Yup.string().required('Title is required'),
+          videoUrl: Yup.string().required('Video is required'),
           description: Yup.string(),
-          postedDate: Yup.string()
-            .required('Date is required')
-            .max(160, 'Maximum 160 characters allowed')
+          postedDate: Yup.string().required('Date is required')
         })}
         onSubmit={async (values: any, { resetForm }) => {
           try {
