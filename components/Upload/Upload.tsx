@@ -76,7 +76,7 @@ function Upload({
   const [progress, setProgress] = useState(0);
   const [preview, setPreview] = useState('');
   const [loading, setLoading] = useState(false);
-
+  const sizeLimit = 50000000;
   useEffect(() => {
     if (!isEmpty(url) && url.includes('https')) {
       setPreview(url);
@@ -96,7 +96,7 @@ function Upload({
       let sizeLimitCrossed = false;
       for (let index = 0; index < multipleFiles.length; index++) {
         const element = multipleFiles[index];
-        if (element.size > 5000000) {
+        if (element.size > sizeLimit) {
           sizeLimitCrossed = true;
           break;
         }
@@ -124,13 +124,13 @@ function Upload({
       } else {
         openAlert({
           severity: 'error',
-          message: 'File cannot be larger than 5mb.'
+          message: 'File cannot be larger than 50mb.'
         });
         setLoading(false);
       }
     } else {
       if (file) {
-        if (file.size <= 5000000) {
+        if (file.size <= sizeLimit) {
           if (imageView || imageViewWithFile) {
             const imgUrl = URL.createObjectURL(file);
             console.log(imgUrl);
@@ -146,7 +146,7 @@ function Upload({
         } else {
           openAlert({
             severity: 'error',
-            message: 'File cannot be larger than 5mb.'
+            message: 'File cannot be larger than 50mb.'
           });
           setLoading(false);
         }
