@@ -86,6 +86,7 @@ function AddUser({
               createUserMutation.mutate(
                 {
                   ...values,
+                  email: values.email.toLowerCase().trim(),
                   role: !isStudent ? UserRole.INSTRUCTOR : UserRole.MEMBER,
                   id: activeId ? activeId?.id : null
                 },
