@@ -9,6 +9,7 @@ import { useStore } from 'react-redux';
 import { wrapper } from 'store';
 import '../styles/globals.css';
 import theme from '../styles/theme';
+import '@react-pdf-viewer/core/lib/styles/index.css';
 
 function MyApp(props: any) {
   const { Component, pageProps } = props;

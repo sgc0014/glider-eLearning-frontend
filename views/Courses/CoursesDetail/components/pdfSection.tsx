@@ -2,6 +2,9 @@ import { Box, Button, Grid } from '@mui/material';
 import { isArray } from 'lodash';
 import Link from 'next/link';
 import React from 'react';
+import { Viewer, Worker } from '@react-pdf-viewer/core';
+
+import '@react-pdf-viewer/core/lib/styles/index.css';
 
 function PdfSection({ selectedLessons, setSelectedLessons }: any) {
   const parsedAttachment =
@@ -10,6 +13,7 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
       ? JSON.parse(selectedLessons?.pdf?.attachment)
       : selectedLessons?.pdf?.attachment;
   console.log('parsedAttachment', parsedAttachment, parsedAttachment[0]);
+
   return (
     <Box height={'90vh'}>
       {selectedLessons?.pdf?.attachment && (
@@ -20,7 +24,7 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
             alignItems="flex-start"
             style={{ marginBottom: '10px' }}
           ></Grid>
-          <p
+          {/* <p
             id="transition-modal-description"
             style={{ width: '100%', height: '100%' }}
           >
@@ -34,7 +38,14 @@ function PdfSection({ selectedLessons, setSelectedLessons }: any) {
                 src={parsedAttachment[0]?.url}
               />
             )}
-          </p>
+          </p> */}
+          {parsedAttachment && !!parsedAttachment.length && (
+            <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.4.120/build/pdf.worker.js">
+              <div style={{ height: '750px' }}>
+                <Viewer fileUrl={parsedAttachment[0]?.url} />
+              </div>
+            </Worker>
+          )}
         </div>
       )}
     </Box>
